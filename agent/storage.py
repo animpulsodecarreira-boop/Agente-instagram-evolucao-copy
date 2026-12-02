@@ -13,6 +13,7 @@ Limites do plano grátis do KV: 1 GB no total, 1.000 gravações/dia, 100.000 le
 Cada arquivo é gravado com prazo de validade (MIDIA_TTL_DIAS, padrão 14): o próprio KV apaga o que ficou velho.
 """
 import base64
+import json
 import os
 import time
 from pathlib import Path
@@ -127,6 +128,41 @@ def delete_post(post_id):
         if r.status_code == 200:
             total += 1
     return total
+
+
+# --- fila dos updates do Telegram (gravada pelo Worker do webhook) ---------------------------------
+# O Worker recebe o update e grava em tg/updates/<update_id>; o workflow "Verificar aprovações" lê,
+# trata e apaga. Assim os botões e comandos respondem em segundos, e o cron de 5 min é só a reserva.
+UPDATES_PREFIX = "tg/updates/"
+
+
+def queue_enabled():
+    """A fila precisa só das credenciais do KV (não depende da URL pública das mídias)."""
+    return all(os.getenv(k, "").strip() for k in ("CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID", "CF_API_TOKEN"))
+
+
+def list_updates():
+    """Lê a fila em ordem de chegada. Devolve [(chave, update)]."""
+    itens = []
+    for chave in list(_chaves(UPDATES_PREFIX)):
+        r = _req("GET", _api("/values/" + quote(chave, safe="")), headers=_auth())
+        if r.status_code == 404:   # venceu o TTL entre listar e ler
+            continue
+        if r.status_code != 200:
+            raise RuntimeError(f"Não consegui ler {chave} do KV: {_erro(r)}")
+        try:
+            itens.append((chave, json.loads(r.text)))
+        except ValueError:
+            print(f"[fila] update ilegível em {chave}; apagando")
+            delete_update(chave)
+    itens.sort(key=lambda par: par[0])
+    return itens
+
+
+def delete_update(chave):
+    r = _req("DELETE", _api("/values/" + quote(chave, safe="")), headers=_auth())
+    if r.status_code not in (200, 404):
+        raise RuntimeError(f"Não consegui apagar {chave} do KV: {_erro(r)}")
 
 
 def verify_public(post_id, filename, expected_size=None, espera=None):

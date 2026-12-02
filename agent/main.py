@@ -899,19 +899,48 @@ def cmd_poll(_args):
         # Outro bot (por exemplo, um bot novo no BotFather): os update_id recomeçam do zero.
         print("[poll] o bot mudou; recomeçando o offset do zero")
         offset = 0
-    _save_state(bot_id=bot_id, offset=offset)
+        state.pop("last_command_msg", None)
+        _save_state(bot_id=bot_id, offset=offset, last_command_msg=0)
+    else:
+        _save_state(bot_id=bot_id, offset=offset)
     print(f"[poll] offset salvo: {offset}")
-    try:
-        updates = tg.get_updates(offset)
-    except RuntimeError as e:
-        if "HTTP 409" in str(e):  # o bot está com webhook ativo: getUpdates fica bloqueado
-            print("[poll] o bot está com um webhook ativo; a aprovação por polling fica desligada. "
-                  "Nada a fazer (use um bot só deste projeto ou desative o webhook).")
+
+    # O próprio Telegram diz se o bot está em modo webhook. Com webhook, a fonte é a fila do KV
+    # (gravada pelo Worker); sem webhook, é o getUpdates a cada 5 minutos.
+    info = tg.webhook_info()
+    webhook = (info or {}).get("url") or ""
+    if webhook:
+        print(f"[poll] webhook ativo: {webhook}")
+        if info.get("last_error_message"):
+            print(f"[poll] último erro do webhook: {info['last_error_message']}")
+
+    fila = None
+    if webhook and storage.queue_enabled():
+        try:
+            fila = storage.list_updates()
+            print(f"[poll] fila do webhook: {len(fila)} atualização(ões) "
+                  f"(ids: {[u['update_id'] for _, u in fila]})")
+        except Exception as e:
+            print(f"[poll] não consegui ler a fila do KV: {e}")
+    if fila is None:
+        if webhook:
+            print("[poll] o bot está com webhook ativo e a fila do KV não está disponível. "
+                  "Nada a fazer (configure o Worker do Telegram ou desative o webhook).")
             return
-        raise
-    print(f"[poll] atualizações recebidas do Telegram: {len(updates)} (ids: {[u['update_id'] for u in updates]})")
+        try:
+            updates = tg.get_updates(offset)
+        except RuntimeError as e:
+            if "HTTP 409" in str(e):  # webhook ativo, mas a fila do KV não está disponível
+                print("[poll] o bot está com webhook ativo e a fila do KV não está disponível. "
+                      "Nada a fazer (configure o Worker do Telegram ou desative o webhook).")
+                return
+            raise
+        fila = [(None, u) for u in updates]
+        print(f"[poll] atualizações recebidas do Telegram: {len(fila)} "
+              f"(ids: {[u['update_id'] for u in updates]})")
+
     last_cmd = int(state.get("last_command_msg") or 0)
-    for u in updates:
+    for chave, u in fila:
         uid = u["update_id"]
         cb = u.get("callback_query") or {}
         msg = u.get("message") or cb.get("message") or {}
@@ -945,9 +974,17 @@ def cmd_poll(_args):
             print(f"[poll] update {uid} falhou: {e}")
             _report(chat, msg.get("message_id"), f"⚠️ Não consegui concluir este comando ({str(e)[:300]}).\n"
                                                  f"Tente de novo ou use o Plano B no GitHub.")
-        # Só avança o offset depois de tratar o update. Se o job morrer antes, o Telegram reentrega;
-        # estados "publishing"/"published" e o last_command_msg impedem repetição.
-        _save_state(offset=uid + 1)
+        finally:
+            # Fila do KV: apaga só depois de tratar. Se o job morrer antes, o próximo poll reprocessa
+            # (e os estados "publishing"/"published" + last_command_msg evitam repetição).
+            # getUpdates: avança o offset, que é o "já tratei" do próprio Telegram.
+            if chave:
+                try:
+                    storage.delete_update(chave)
+                except Exception as e:
+                    print(f"[poll] não consegui apagar o update {uid} da fila: {e}")
+            else:
+                _save_state(offset=uid + 1)
     print("[poll] fim")
 
 

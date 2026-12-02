@@ -74,7 +74,30 @@ Para geração de texto, cadastre também `GEMINI_API_KEY`. Telegram e Instagram
 
 `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são necessários para a revisão pelo Telegram. `IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram.
 
-> **Use um bot só deste projeto.** O Telegram aceita um único webhook por bot: se o mesmo bot já for usado por outro agente, os botões de um projeto caem no fluxo do outro. Com o bot dedicado e **sem webhook**, o workflow **Verificar aprovações** lê os toques a cada 5 minutos: `ap`/`po` publicam, `rj` rejeitam, `re` publicam o Reel, `rr` descartam o Reel, e os botões "Gerar outro" e "Criar Reel" disparam os workflows correspondentes.
+> **Use um bot só deste projeto.** O Telegram aceita um único webhook por bot: se o mesmo bot já for usado por outro agente, os botões de um projeto caem no fluxo do outro. Esta cópia recebe os toques de dois jeitos:
+>
+> - **Com o Worker do webhook (recomendado):** o Worker recebe o update, grava na fila `tg/updates/*` do KV e dispara o workflow **Verificar aprovações**; a resposta chega em segundos.
+> - **Sem Worker (reserva):** o mesmo workflow lê os toques pelo `getUpdates` a cada 5 minutos.
+>
+> Em ambos os casos a lógica é a mesma: `ap`/`po` publicam, `rj` rejeitam, `re` publicam o Reel, `rr` descartam o Reel, e os botões "Gerar outro" e "Criar Reel" disparam os workflows correspondentes.
+
+### Aprovação instantânea com o Worker do Telegram (opcional)
+1. No Cloudflare, crie um Worker (ex.: `agente-copy-telegram`) e cole [`cloudflare/telegram-worker.js`](cloudflare/telegram-worker.js).
+2. Em **Settings → Bindings**, adicione um **KV Namespace** com o nome `MIDIA` apontando para o mesmo namespace das mídias.
+3. Em **Settings → Variables and Secrets**, cadastre:
+
+   | Nome | Valor |
+   |---|---|
+   | `GITHUB_REPO` | `animpulsodecarreira-boop/Agente-instagram-evolucao-copy` |
+   | `GITHUB_TOKEN` | PAT fine-grained com **Actions: Read and write** neste repositório (secret) |
+   | `WEBHOOK_SECRET` | o mesmo valor do secret `WEBHOOK_SECRET` no GitHub (secret) |
+   | `WEBHOOK_PATH` | opcional, padrão `/tg` |
+
+4. Crie o secret `WEBHOOK_SECRET` no GitHub (**Settings → Secrets and variables → Actions**) com um valor aleatório.
+5. Rode **Actions → Telegram webhook → Run workflow** com `acao = ativar` e `url = https://SEU-WORKER.workers.dev/tg`.
+6. Teste: mande `/status` no bot. Em segundos deve aparecer uma execução de **Verificar aprovações** e a resposta no chat.
+
+Se o Worker falhar, o cron de 5 minutos continua pegando o que ficou na fila. Para voltar ao modo simples, rode **Telegram webhook → desativar**.
 
 ### Comandos no Telegram
 Além dos botões, o bot atende comandos de texto (o `Verificar aprovações` também lê mensagens). Envie **/ajuda** para ver a lista atualizada:
@@ -93,7 +116,7 @@ Além dos botões, o bot atende comandos de texto (o `Verificar aprovações` ta
 | `/insights [tudo\|coletar\|relatorio]` | coleta/mostra métricas |
 | `/limpar` | simula a limpeza de mídias antigas (não apaga) |
 
-Os comandos só são aceitos no seu `TELEGRAM_CHAT_ID` e disparam os mesmos workflows do GitHub. Como o poll roda a cada 5 minutos, a resposta pode levar até 5 minutos; os botões das prévias continuam funcionando na hora seguinte ao toque.
+Os comandos só são aceitos no seu `TELEGRAM_CHAT_ID` e disparam os mesmos workflows do GitHub. Com o Worker do webhook, a resposta é quase imediata; sem ele, o poll roda a cada 5 minutos e a resposta pode levar até 5 minutos.
 
 > **Lembrete antes de produção:** substitua e revogue todas as credenciais provisórias usadas no MVP, incluindo `GEMINI_API_KEY` e `CF_API_TOKEN`.
 
