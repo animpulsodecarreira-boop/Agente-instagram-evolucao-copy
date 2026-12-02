@@ -115,7 +115,14 @@ jobs:
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
           git add -A -- "queue/$POST_ID" history.json temas.json temas.md
-          git diff --cached --quiet || (git commit -m "novo post" && git pull --rebase && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "novo post"
+            # O render deixa arquivos temporários fora do commit intencional.
+            git stash push --include-untracked -m "temporários da geração" || true
+            git pull --rebase
+            git stash drop || true
+            git push
+          fi
       - name: Avisar no Telegram se algo falhou
         if: failure() && inputs.skip_telegram != true
         env:
