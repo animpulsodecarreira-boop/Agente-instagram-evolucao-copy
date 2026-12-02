@@ -1,4 +1,4 @@
 # Lembretes do MVP
 
-- Antes de concluir o projeto para produção, substituir a chave gratuita e a rota `openrouter/free` por uma configuração de produção aprovada. Revogar a chave de MVP no OpenRouter e atualizar o Secret `OPENROUTER_API_KEY` no GitHub.
-- Confirmar novamente o custo, os limites, a disponibilidade do modelo e as políticas de privacidade antes de manter a automação ativa.
+- Antes de concluir o projeto para produção, revisar o uso da chave gratuita do Gemini, os limites do modelo e as políticas de privacidade. Se trocar de projeto ou provedor, revogar a chave de MVP e atualizar o Secret `GEMINI_API_KEY` no GitHub.
+- A camada gratuita da Gemini tem cotas limitadas e pode usar o conteúdo enviado para melhorar produtos; não enviar dados de clientes ou informações confidenciais.

@@ -81,7 +81,7 @@ jobs:
         timeout-minutes: 15
         env:
           PYTHONUNBUFFERED: "1"
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FUNNEL: ${{ steps.f.outputs.funnel }}

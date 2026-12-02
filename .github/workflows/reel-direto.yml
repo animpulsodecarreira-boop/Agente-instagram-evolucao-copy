@@ -63,7 +63,7 @@ jobs:
         timeout-minutes: 20
         env:
           PYTHONUNBUFFERED: "1"
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TTS_VOZ: ${{ vars.TTS_VOZ }}
           TTS_GRAVE: ${{ vars.TTS_GRAVE }}
           TTS_MODELO: ${{ vars.TTS_MODELO }}

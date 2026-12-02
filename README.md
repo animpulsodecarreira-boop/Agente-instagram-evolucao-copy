@@ -2,7 +2,7 @@
 
 Todo dia útil às 08:00 (Brasília) o agente:
 1. escolhe a etapa do funil (topo / meio / fundo) pela agenda da semana (`agent/config.py`);
-2. pede ao **OpenRouter** o carrossel e a legenda usando a rota de modelos gratuitos (sem repetir temas já usados);
+2. pede ao **Gemini** o carrossel e a legenda (sem repetir temas já usados);
 3. gera as imagens 1080x1350 com a sua marca (sem IA de imagem);
 4. envia tudo para o seu **Telegram** com os botões **✅ Aprovar** e **❌ Rejeitar**;
 5. ao aprovar, publica o carrossel no Instagram (verificação a cada ~10 min).
@@ -18,12 +18,14 @@ O Instagram só publica a partir de links públicos das imagens. Crie um reposit
 suba esta pasta e ative **Settings → Actions → General → Workflow permissions → Read and write**.
 > Atenção: as artes dos posts ficam visíveis no repositório. Não coloque nada confidencial aqui.
 
-### 2) Chave do OpenRouter (rota gratuita)
-Crie uma conta em https://openrouter.ai e gere uma API key. O agente chama somente `openrouter/free`,
-que seleciona modelos gratuitos; não configuramos fallback para modelos pagos. A disponibilidade,
-os limites e os modelos podem mudar, então uma falha por limite pode exigir tentar novamente depois.
-Não cadastre créditos para manter o uso sem cobrança. Enviamos instruções de marca e temas para um
-provedor remoto; não envie dados de clientes ou informações confidenciais.
+### 2) Chave do Gemini (grátis)
+Entre em https://aistudio.google.com → **Get API key**. Guarde a chave.
+Os nomes de modelos do Gemini mudam rápido; por isso o agente usa os aliases
+`gemini-flash-latest` e `gemini-flash-lite-latest`. Se der erro de modelo, troque pelos nomes
+atuais da sua conta na variável `GEMINI_MODELS`.
+No plano gratuito o Google pode usar o que você envia para melhorar os produtos dele.
+Como só enviamos instruções de marca e temas públicos, isso não é problema; **nunca coloque dados de clientes**.
+
 ### 3) Bot do Telegram (grátis)
 1. No Telegram, fale com **@BotFather** → `/newbot` → guarde o **token**.
 2. Abra uma conversa com o seu bot e mande qualquer mensagem (ex.: "oi").
@@ -43,13 +45,20 @@ provedor remoto; não envie dados de clientes ou informações confidenciais.
 ### 5) Segredos no GitHub
 **Settings → Secrets and variables → Actions → New repository secret**:
 
+Para o primeiro teste de geração e revisão pelo Telegram, cadastre `GEMINI_API_KEY`,
+`TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`. Não é necessário configurar a publicação do Instagram
+antes de validar esse fluxo.
+
 | Nome | Valor |
 |---|---|
-| `OPENROUTER_API_KEY` | chave do passo 2 |
+| `GEMINI_API_KEY` | chave do passo 2 (geração de texto e narração) |
 | `TELEGRAM_BOT_TOKEN` | token do passo 3 |
 | `TELEGRAM_CHAT_ID` | seu chat id |
 | `IG_ACCESS_TOKEN` | token do passo 4 |
 | `IG_USER_ID` | id da conta do Instagram |
+
+`IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram. Para validar o MVP,
+rode **Actions → Gerar post → Run workflow** e confira o rascunho no Telegram.
 
 ### 6) Teste
 **Actions → Gerar post → Run workflow** (escolha "topo"). Em ~3 minutos chega no Telegram.
@@ -72,4 +81,5 @@ python -m agent.main preview --mock      # gera imagens de exemplo em queue/_pre
 - O GitHub pode atrasar execuções agendadas em alguns minutos.
 - Repositórios públicos sem atividade por 60 dias têm os agendamentos pausados (os próprios posts contam como atividade).
 - Revise sempre antes de aprovar: o agente é um rascunhador, a decisão final é sua.
-- O plano gratuito do OpenRouter tem limites e disponibilidade variável; se a cota acabar, o agente avisa no Telegram se falhar.
+- Se o plano gratuito do Gemini estourar a cota, o agente tenta o modelo seguinte e avisa no Telegram se falhar.
+- No nível gratuito, a Google informa que pode usar o conteúdo enviado para melhorar seus produtos; não envie dados de clientes ou informações confidenciais.

@@ -18,7 +18,8 @@ import requests
 
 from . import telegram_io as tg
 from .estilo import GUIA_REEL
-from .config import BANNED_PHRASES, BRAND_NAME, HISTORY_FILE, KEYWORDS, PILLARS
+from .config import BANNED_PHRASES, BRAND_NAME, GEMINI_MODELS, HISTORY_FILE, KEYWORDS, PILLARS
+from .generate import API, _extract
 
 TZ = ZoneInfo("America/Sao_Paulo")
 ROTEIROS_FILE = HISTORY_FILE.parent / "roteiros.json"
@@ -108,9 +109,39 @@ def _estilos(qtd, hist):
 
 # ---------------- Gemini ----------------
 def _gemini(prompt):
-    """Compatibilidade histórica: gera roteiro JSON usando OpenRouter gratuito."""
-    from .openrouter import generate_json
-    return generate_json(prompt, SYSTEM, schema=SCHEMA, deadline=DEADLINE, max_tokens=8192, temperature=0.9)
+    """Chama o Gemini com paciência: sobrecarga e lentidão passam para o próximo modelo, e há até 3 voltas."""
+    key = os.environ["GEMINI_API_KEY"]
+    inicio, erros = time.time(), []
+    for volta in range(3):
+        for model in GEMINI_MODELS:
+            sobra = DEADLINE - (time.time() - inicio)
+            if sobra < 25:
+                raise RuntimeError("Gemini falhou (tempo esgotado): " + " | ".join(erros[-4:])[-600:])
+            body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA,
+                                         "temperature": 0.9, "maxOutputTokens": 8192}}
+            try:
+                r = requests.post(API.format(model=model), params={"key": key}, json=body,
+                                  timeout=(15, max(20, min(90, sobra - 5))))
+            except requests.exceptions.RequestException as e:
+                erros.append(f"{model}/volta{volta + 1}: {type(e).__name__}")
+                print(f"[roteiros] {erros[-1]}", flush=True)
+                continue
+            if r.status_code == 200:
+                texto, why = _extract(r.json())
+                if texto:
+                    try:
+                        return json.loads(texto)
+                    except ValueError:
+                        why = "JSON inválido"
+                erros.append(f"{model}/volta{volta + 1}: {why}")
+            else:
+                erros.append(f"{model}/volta{volta + 1}: HTTP {r.status_code}")
+            print(f"[roteiros] {erros[-1]}", flush=True)
+        if volta < 2:
+            time.sleep(20 * (volta + 1))
+    raise RuntimeError("Gemini falhou: " + " | ".join(erros[-4:])[-600:])
 
 
 # ---------------- texto ----------------

@@ -16,7 +16,8 @@ import requests
 from playwright.sync_api import sync_playwright
 
 from .estilo import GUIA_REEL
-from .config import ASSETS, BANNED_PHRASES, BRAND_NAME, LINK_LABEL
+from .config import ASSETS, BANNED_PHRASES, BRAND_NAME, GEMINI_MODELS, LINK_LABEL
+from .generate import API, _extract
 from .reel_texto import rich
 from .render_v2 import STORY_FIT_JS, STORY_JS, THEMES, clean, css
 
@@ -91,9 +92,39 @@ function swap(){$$('.l1').forEach(e=>e.style.opacity=0);}
 
 # ---------------- roteiro (Gemini) ----------------
 def _gemini_json(prompt, system=None, schema=None, deadline=None, max_tokens=4096):
-    from .openrouter import generate_json
-    return generate_json(prompt, system or SYSTEM, schema=schema or SCHEMA,
-                         deadline=deadline or DEADLINE, max_tokens=max_tokens)
+    key = os.environ["GEMINI_API_KEY"]
+    inicio, erros = time.time(), []
+    limite = deadline or DEADLINE
+    for volta in range(2):
+        for model in GEMINI_MODELS:
+            sobra = limite - (time.time() - inicio)
+            if sobra < 25:
+                raise RuntimeError("Gemini (roteiro do Reel) sem tempo: " + " | ".join(erros[-3:])[-400:])
+            body = {"systemInstruction": {"parts": [{"text": system or SYSTEM}]},
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema or SCHEMA,
+                                         "temperature": 0.8, "maxOutputTokens": max_tokens}}
+            try:
+                r = requests.post(API.format(model=model), params={"key": key}, json=body,
+                                  timeout=(15, max(20, min(75, sobra - 5))))
+            except requests.exceptions.RequestException as e:
+                erros.append(f"{model}: {type(e).__name__}")
+                print(f"[reel-gancho] {erros[-1]}", flush=True)
+                continue
+            if r.status_code == 200:
+                texto, why = _extract(r.json())
+                if texto:
+                    try:
+                        return json.loads(texto)
+                    except ValueError:
+                        why = "JSON inválido"
+                erros.append(f"{model}: {why}")
+            else:
+                erros.append(f"{model}: HTTP {r.status_code}")
+            print(f"[reel-gancho] {erros[-1]}", flush=True)
+        if volta == 0:
+            time.sleep(15)
+    raise RuntimeError("Gemini (roteiro do Reel) falhou: " + " | ".join(erros[-3:])[-400:])
 
 
 def _txt(t):

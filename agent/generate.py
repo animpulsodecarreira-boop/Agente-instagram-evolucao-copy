@@ -9,12 +9,11 @@ from zoneinfo import ZoneInfo
 import requests
 
 from .estilo import GUIA_POSTS
-from .config import (BANNED_PHRASES, BRAND_NAME, CTAS, FORMATS, FUNNEL, HISTORY_FILE, HOOKS,
+from .config import (BANNED_PHRASES, BRAND_NAME, CTAS, FORMATS, FUNNEL, GEMINI_MODELS, HISTORY_FILE, HOOKS,
                      KEYWORDS, MAX_HASHTAGS, MAX_SLIDES, MIN_SLIDES, MISSIONS, OFFER, STORY_FORMATS, STORY_MODES,
                      STORY_MODE_TEXT, THEMES, PILLARS, LEVE_BANNED, LEVE_HOOKS, LEVE_THEMES)
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-from .openrouter import generate_json
 
 SYSTEM = f"""Você é o estrategista de conteúdo de Instagram da marca "{BRAND_NAME}", consultoria de posicionamento
 profissional no LinkedIn para pessoas em transição/recolocação. Escreva em português do Brasil, tom humano,
@@ -199,10 +198,71 @@ def _extract(data):
 
 
 def call_gemini(prompt):
-    """Gera os dados do post com o roteador de modelos gratuitos do OpenRouter."""
-    _glog("solicitando JSON ao OpenRouter (rota gratuita)")
-    return generate_json(prompt, SYSTEM, schema=SCHEMA, deadline=GEMINI_DEADLINE,
-                         max_tokens=MAX_OUTPUT_TOKENS, temperature=0.9)
+    """Chama o Gemini com paciência: sobrecarga (503/429) e lentidão passam para o PRÓXIMO MODELO (mudar o perfil de
+    pensamento não adianta nada nesse caso); resposta vazia/cortada ou erro 400 passam para o próximo perfil.
+    Se todos falharem, espera um pouco e dá outra volta, até o tempo total esgotar."""
+    global _T0
+    key = os.environ["GEMINI_API_KEY"]
+    start = _T0 = time.time()
+    errors, so_google = [], True  # so_google: todas as falhas foram sobrecarga/lentidão do lado do Google
+
+    def sobra():
+        return GEMINI_DEADLINE - (time.time() - start)
+
+    def falhar(motivo):
+        resumo = " | ".join(errors[-6:])[-900:]
+        raise RuntimeError(f"Gemini falhou ({motivo}): {resumo}")
+
+    for rodada in range(GEMINI_RODADAS):
+        for model in GEMINI_MODELS:
+            pi, sobrecargas = 0, 0
+            while pi < len(THINKING_PROFILES):
+                if sobra() < 25:
+                    falhar("tempo esgotado" + (", instabilidade do Google" if so_google else ""))
+                profile = THINKING_PROFILES[pi]
+                gen = {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.9,
+                       "maxOutputTokens": MAX_OUTPUT_TOKENS}
+                if profile:
+                    gen["thinkingConfig"] = profile
+                body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen}
+                tag = f"{model}/perfil{pi}/volta{rodada + 1}"
+                try:
+                    r = requests.post(API.format(model=model), params={"key": key}, json=body,
+                                      timeout=(15, max(20, min(120, sobra() - 5))))
+                except requests.exceptions.RequestException as e:  # timeout, conexão caiu etc.
+                    errors.append(f"{tag}: {type(e).__name__}")
+                    _glog(errors[-1] + " (sem resposta; passando para o próximo modelo)")
+                    break
+                if r.status_code == 200:
+                    text, why = _extract(r.json())
+                    if text:
+                        try:
+                            post = json.loads(text)
+                            _glog(f"ok em {tag}")
+                            return post
+                        except json.JSONDecodeError as e:
+                            why = f"JSON inválido ({e})"
+                    so_google = False
+                    errors.append(f"{tag}: {why}")
+                    _glog(errors[-1])
+                    pi += 1  # resposta vazia/cortada: o próximo perfil pede menos pensamento
+                    continue
+                errors.append(f"{tag}: HTTP {r.status_code} {r.text[:120]}")
+                _glog(errors[-1])
+                if r.status_code in SOBRECARGA:
+                    sobrecargas += 1
+                    if sobrecargas < 2:
+                        time.sleep(6)  # picos de demanda às vezes passam em segundos: uma segunda chance no mesmo modelo
+                        continue
+                    break  # continua sobrecarregado: próximo modelo
+                so_google = False
+                pi += 1  # ex.: 400 (o modelo não aceita esse perfil de pensamento): tenta o próximo perfil
+        if rodada < GEMINI_RODADAS - 1 and sobra() > 90:
+            espera = 20 * (rodada + 1)
+            _glog(f"todos os modelos falharam na volta {rodada + 1}; esperando {espera}s")
+            time.sleep(espera)
+    falhar("todas as tentativas" + (", instabilidade do Google" if so_google else ""))
 
 
 def validate_story(st, kind):
