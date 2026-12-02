@@ -41,6 +41,9 @@ jobs:
               curl -s --max-time 20 "$API/deleteWebhook"
               echo ;;
           esac
+          echo "--- bot ---"
+          curl -s --max-time 20 "$API/getMe"
+          echo
           echo "--- estado atual do webhook ---"
           curl -s --max-time 20 "$API/getWebhookInfo"
           echo

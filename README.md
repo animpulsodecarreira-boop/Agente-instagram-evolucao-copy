@@ -74,6 +74,8 @@ Para geração de texto, cadastre também `GEMINI_API_KEY`. Telegram e Instagram
 
 `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são necessários para a revisão pelo Telegram. `IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram.
 
+> **Use um bot só deste projeto.** O Telegram aceita um único webhook por bot: se o mesmo bot já for usado por outro agente, os botões de um projeto caem no fluxo do outro. Com o bot dedicado e **sem webhook**, o workflow **Verificar aprovações** lê os toques a cada 5 minutos: `ap`/`po` publicam, `rj` rejeitam, `re` publicam o Reel, `rr` descartam o Reel, e os botões "Gerar outro" e "Criar Reel" disparam os workflows correspondentes.
+
 > **Lembrete antes de produção:** substitua e revogue todas as credenciais provisórias usadas no MVP, incluindo `GEMINI_API_KEY` e `CF_API_TOKEN`.
 
 ### 6) Teste

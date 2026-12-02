@@ -18,6 +18,8 @@ import traceback
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import requests
+
 from . import storage
 from . import telegram_io as tg
 from .config import PILLARS, QUEUE, STATE_FILE, STORY_FORMATS, THEMES
@@ -279,6 +281,23 @@ def _report(chat, msg, text):
         except Exception as e:  # mensagem antiga/apagada não pode derrubar o robô
             print(f"[poll] não consegui editar a mensagem do Telegram ({e}); enviando aviso novo")
     tg.notify(text)
+
+
+def _dispatch_workflow(workflow, inputs):
+    """Dispara outro workflow do Actions (botões "Gerar outro" e "Criar Reel").
+    Usa o GITHUB_TOKEN do job: o workflow que chama precisa da permissão actions: write."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if not repo or not token:
+        raise RuntimeError("este job não tem GITHUB_TOKEN com permissão actions: write para disparar outro workflow")
+    r = requests.post(
+        f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches",
+        json={"ref": os.getenv("REPO_BRANCH", "main"), "inputs": inputs},
+        headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}"},
+        timeout=30,
+    )
+    if r.status_code not in (201, 204):
+        raise RuntimeError(f"GitHub Actions: HTTP {r.status_code} {r.text[:200]}")
 
 
 def _apagar_sobras(post_id):
@@ -618,8 +637,70 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
     meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _process_dispatch(action, post_id, chat, msg, cb_id):
+    """Botões que criam trabalho: "Gerar outro" (generate.yml) e "Criar Reel" (reel.yml)."""
+    meta_file = QUEUE / post_id / "post.json"
+    if not meta_file.exists():
+        print(f"[poll] post {post_id} NÃO existe em queue/")
+        if cb_id:
+            tg.answer(cb_id, "Post não encontrado.")
+        _report(chat, msg, f"⚠️ Não encontrei o post {post_id} no repositório.")
+        return
+    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    if action == "gn":
+        if meta.get("status") != "pending":
+            if cb_id:
+                tg.answer(cb_id, f"Já processado ({meta.get('status')}).")
+            return
+        try:
+            _dispatch_workflow("generate.yml", {"outro": post_id})
+        except Exception as e:
+            print(f"[poll] não consegui disparar a geração: {e}")
+            if cb_id:
+                tg.answer(cb_id, "Não consegui gerar outro.")
+            _report(chat, msg, f"⚠️ Não consegui gerar outro post no lugar de {post_id}:\n{str(e)[:400]}\n\n"
+                               f"Plano B: Actions → Gerar post → informe {post_id} em 'outro'.")
+            return
+        if cb_id:
+            tg.answer(cb_id, "Gerando outro post...")
+        _report(chat, msg, f"🔄 Gerando um post novo no lugar de {post_id}. A prévia chega aqui quando ficar pronta.")
+        return
+    state = meta.get("reel_status")
+    if meta.get("status") == "rejected":
+        if cb_id:
+            tg.answer(cb_id, "Post rejeitado.")
+        _report(chat, msg, f"ℹ️ O post {post_id} foi rejeitado; não vou criar o Reel.")
+        return
+    if state in ("pending", "published"):
+        if cb_id:
+            tg.answer(cb_id, f"Reel já processado ({state}).")
+        _report(chat, msg, f"ℹ️ O Reel do post {post_id} está '{state}'. Nada foi feito.")
+        return
+    try:
+        _dispatch_workflow("reel.yml", {"post_id": post_id})
+    except Exception as e:
+        print(f"[poll] não consegui disparar o Reel: {e}")
+        if cb_id:
+            tg.answer(cb_id, "Não consegui criar o Reel.")
+        _report(chat, msg, f"⚠️ Não consegui criar o Reel de {post_id}:\n{str(e)[:400]}\n\n"
+                           f"Plano B: Actions → Criar Reel → informe {post_id}.")
+        return
+    if cb_id:
+        tg.answer(cb_id, "Criando o Reel...")
+    _report(chat, msg, f"🎞 Criando o Reel do post {post_id}. A prévia chega aqui quando ficar pronta.")
+
+
 def process_action(action, post_id, chat=None, msg=None, retry=False, cb_id=None):
-    """Aplica aprovar/só post/rejeitar a um post. retry=True permite reprocessar um post que falhou."""
+    """Aplica aprovar/só post/rejeitar a um post. retry=True permite reprocessar um post que falhou.
+    Os botões "Gerar outro" (gn) e "Criar Reel" (gr) só disparam o workflow correspondente."""
+    if not re.fullmatch(r"\d{8}-\d{4}", post_id or ""):
+        print(f"[poll] post_id inválido: {post_id!r}")
+        if cb_id:
+            tg.answer(cb_id, "Post inválido.")
+        _report(chat, msg, f"⚠️ Número de post inválido: {post_id}")
+        return
+    if action in ("gn", "gr"):
+        return _process_dispatch(action, post_id, chat, msg, cb_id)
     if action in ("re", "rr"):
         return process_reel(action, post_id, chat, msg, cb_id)
     from .instagram import permalink, publish_carousel
@@ -674,7 +755,14 @@ def cmd_poll(_args):
     print(f"[poll] posts no repositório: {posts or 'nenhum'}")
     # Sem offset salvo: pede tudo o que o Telegram ainda não confirmou. Seguro porque cada post só é
     # processado uma vez (o status muda de 'pending'). Só confirma os toques no FINAL da execução.
-    updates = tg.get_updates(0)
+    try:
+        updates = tg.get_updates(0)
+    except RuntimeError as e:
+        if "HTTP 409" in str(e):  # o bot está com webhook ativo: getUpdates fica bloqueado
+            print("[poll] o bot está com um webhook ativo; a aprovação por polling fica desligada. "
+                  "Nada a fazer (use um bot só deste projeto ou desative o webhook).")
+            return
+        raise
     print(f"[poll] atualizações recebidas do Telegram: {len(updates)} (ids: {[u['update_id'] for u in updates]})")
     max_id = None
     for u in updates:
@@ -688,6 +776,9 @@ def cmd_poll(_args):
             continue
         action, _, post_id = cb["data"].partition(":")
         print(f"[poll] toque encontrado: ação={action} post={post_id}")
+        if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
+            print(f"[poll] ação desconhecida: {action!r}")
+            continue
         process_action(action, post_id, cb["message"]["chat"]["id"], cb["message"]["message_id"], cb_id=cb["id"])
     if max_id is not None:
         tg.get_updates(max_id + 1)  # confirma os toques já tratados

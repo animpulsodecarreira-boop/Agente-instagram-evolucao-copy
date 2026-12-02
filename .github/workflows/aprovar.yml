@@ -42,7 +42,13 @@ jobs:
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
           git add -A queue 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "estado do agente" && git pull --rebase && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "estado do agente"
+            git stash push --include-untracked -m "temporários da aprovação" || true
+            git pull --rebase
+            git stash drop || true
+            git push
+          fi
       - name: Avisar no Telegram se algo falhou
         if: failure()
         env:

@@ -1,31 +1,36 @@
 name: Verificar aprovações
-# Com o webhook ativo, os toques chegam na hora pelo Worker e este fluxo NÃO roda sozinho.
-# Use-o só como reserva: primeiro rode "Telegram webhook -> desativar", depois este fluxo manualmente.
+# Lê os toques nos botões do Telegram a cada 5 minutos e publica o que foi aprovado.
+# Funciona quando o bot NÃO tem webhook configurado (um bot só pode ter um webhook).
+# Se o bot tiver webhook, a execução termina sem erro avisando que o polling está desligado.
 on:
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # permite os botões "Gerar outro" e "Criar Reel" dispararem os outros workflows
 concurrency:
   group: agente
   cancel-in-progress: false
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests playwright
+      - run: pip install -r requirements.txt
       - name: Processar aprovações e publicar
-        timeout-minutes: 4
+        timeout-minutes: 6
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m agent.main poll
       - name: Salvar estado
         if: always()
@@ -33,4 +38,10 @@ jobs:
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
           git add -A queue state.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "estado do agente" && git pull --rebase && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "estado do agente"
+            git stash push --include-untracked -m "temporários da aprovação" || true
+            git pull --rebase
+            git stash drop || true
+            git push
+          fi
