@@ -117,7 +117,10 @@ def prune(days=10):
         except ValueError:
             continue
         info = json.loads(meta.read_text(encoding="utf-8"))
-        if when < limit and info.get("status") != "pending":
+        # Preserva tudo que ainda pode virar publicação: carrossel pendente e Reel pendente
+        # (inclusive posts "reel_only", que têm status próprio).
+        vivos = ("pending", "publishing", "unknown")
+        if when < limit and info.get("status") not in vivos and info.get("reel_status") not in vivos:
             if (info.get("media_base") or info.get("reel_url")) and storage.enabled():
                 try:
                     storage.delete_post(d.name)  # as mídias saem também do armazenamento externo
@@ -274,13 +277,67 @@ def publish_stories(post_id, n):
 
 
 def _report(chat, msg, text):
+    """Atualiza o cartão do Telegram (ou manda uma mensagem nova). Nunca derruba o fluxo:
+    o estado real fica no post.json, não na conversa."""
+    text = tg.redact(text)
     if chat is not None and msg is not None:
         try:
             tg.mark_message(chat, msg, text)
             return
         except Exception as e:  # mensagem antiga/apagada não pode derrubar o robô
             print(f"[poll] não consegui editar a mensagem do Telegram ({e}); enviando aviso novo")
-    tg.notify(text)
+    try:
+        tg.notify(text)
+    except Exception as e:
+        print(f"[poll] não consegui avisar no Telegram ({e})")
+
+
+def _save_meta(meta_file, meta):
+    """Grava o post.json de forma atômica: um job interrompido não deixa JSON pela metade."""
+    tmp = meta_file.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, meta_file)
+
+
+def _load_state():
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_state(**mudancas):
+    """Guarda o offset do Telegram (e o que mais precisar sobreviver entre execuções)."""
+    data = _load_state()
+    data.update(mudancas)
+    tmp = STATE_FILE.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, STATE_FILE)
+
+
+def _url_publica(url, tentativas=2):
+    """Confere se a mídia ainda está no ar antes de pedir a publicação. Evita marcar como
+    'failed' um post cuja mídia só expirou no armazenamento externo."""
+    detalhe = "sem resposta"
+    for i in range(tentativas):
+        try:
+            r = requests.get(url, timeout=60, stream=True, allow_redirects=True,
+                             headers={"User-Agent": "agente-instagram/1.0"})
+        except requests.exceptions.RequestException as e:
+            detalhe = f"falha de conexão ({type(e).__name__})"
+        else:
+            try:
+                ctype = r.headers.get("Content-Type", "")
+                # 200 já basta; o GitHub entrega arquivos binários como application/octet-stream.
+                if r.status_code == 200 and not ctype.startswith("text/"):
+                    return True, f"HTTP 200, {ctype or 'sem tipo'}"
+                detalhe = f"HTTP {r.status_code} ({ctype or 'sem tipo'})"
+            finally:
+                r.close()
+        if i + 1 < tentativas:
+            time.sleep(3)
+    return False, detalhe
 
 
 def _dispatch_workflow(workflow, inputs):
@@ -608,6 +665,12 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
         return
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
     state = meta.get("reel_status")
+    if action == "re" and meta.get("status") == "pending":
+        if cb_id:
+            tg.answer(cb_id, "Aprove o post antes.")
+        _report(chat, msg, f"ℹ️ O carrossel {post_id} ainda está pendente.\n"
+                           f"Aprove ou rejeite o post primeiro; depois o Reel pode ser publicado.")
+        return
     if state not in ("pending", "failed"):
         print(f"[reel] Reel do post {post_id} está '{state}', nada a fazer")
         if cb_id:
@@ -616,25 +679,46 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
         return
     if action == "rr":
         meta["reel_status"] = "rejected"
+        _save_meta(meta_file, meta)
         if cb_id:
             tg.answer(cb_id, "Reel descartado.")
         _report(chat, msg, f"🗑 Reel do post {post_id} descartado. Nada foi publicado.")
-    else:
-        if cb_id:
-            tg.answer(cb_id, "Publicando o Reel...")
-        try:
-            if not meta.get("reel_url") and not (QUEUE / post_id / "reel.mp4").exists():
-                raise RuntimeError("o arquivo reel.mp4 não está no repositório (espere um instante e tente de novo)")
-            capa = meta.get("reel_capa_url") or (f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.getenv('REPO_BRANCH', 'main')}/queue/{post_id}/reel_capa.png" if (QUEUE / post_id / "reel_capa.png").exists() else None)
-            media_id = publish_reel(meta.get("reel_url") or raw_url(post_id, "reel.mp4"), reel_caption(meta), cover_url=capa)
-            meta["reel_status"], meta["reel_media_id"] = "published", media_id
-            _report(chat, msg, f"✅ Reel do post {post_id} publicado!\n{permalink(media_id)}")
-        except Exception as e:
-            meta["reel_status"] = "failed"
-            print(f"[reel] FALHA ao publicar: {e}")
-            _report(chat, msg, f"⚠️ Falha ao publicar o Reel de {post_id}:\n{str(e)[:700]}\n\n"
-                               f"Para tentar de novo: Actions → Aprovar post → informe {post_id} e a ação re.")
-    meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        return
+    if cb_id:
+        tg.answer(cb_id, "Publicando o Reel...")
+    if not meta.get("reel_url") and not (QUEUE / post_id / "reel.mp4").exists():
+        _report(chat, msg, f"⚠️ O arquivo reel.mp4 do post {post_id} não está no repositório (espere um instante e tente de novo).")
+        return
+    video_url = meta.get("reel_url") or raw_url(post_id, "reel.mp4")
+    ok, detalhe = _url_publica(video_url)
+    if not ok:
+        meta["reel_status"], meta["reel_erro"] = "expired", f"vídeo indisponível: {detalhe}"
+        _save_meta(meta_file, meta)
+        _report(chat, msg, f"⚠️ O vídeo do Reel {post_id} não está mais disponível ({detalhe}).\n"
+                           f"Use 🎞 Criar Reel novamente para gerar outro.")
+        return
+    # Marca antes de publicar: um job interrompido não faz o poll publicar o Reel duas vezes.
+    meta["reel_status"] = "publishing"
+    meta["reel_publish_started_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+    _save_meta(meta_file, meta)
+    try:
+        capa = meta.get("reel_capa_url") or (f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.getenv('REPO_BRANCH', 'main')}/queue/{post_id}/reel_capa.png" if (QUEUE / post_id / "reel_capa.png").exists() else None)
+        media_id = publish_reel(video_url, reel_caption(meta), cover_url=capa)
+    except Exception as e:
+        meta["reel_status"] = "failed"
+        _save_meta(meta_file, meta)
+        print(f"[reel] FALHA ao publicar: {e}")
+        _report(chat, msg, f"⚠️ Falha ao publicar o Reel de {post_id}:\n{str(e)[:700]}\n\n"
+                           f"Se o Instagram não mostra o Reel, tente de novo: Actions → Aprovar post → informe {post_id} e a ação re.")
+        return
+    meta["reel_status"], meta["reel_media_id"] = "published", media_id
+    _save_meta(meta_file, meta)
+    try:
+        link = permalink(media_id)
+    except Exception as e:
+        print(f"[reel] Reel publicado, mas não consegui o link: {e}")
+        link = ""
+    _report(chat, msg, f"✅ Reel do post {post_id} publicado!" + (f"\n{link}" if link else ""))
 
 
 def _process_dispatch(action, post_id, chat, msg, cb_id):
@@ -648,9 +732,15 @@ def _process_dispatch(action, post_id, chat, msg, cb_id):
         return
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
     if action == "gn":
-        if meta.get("status") != "pending":
+        if meta.get("gn_at"):
+            if cb_id:
+                tg.answer(cb_id, "Já pedi um post novo.")
+            _report(chat, msg, f"ℹ️ Já pedi um post novo no lugar de {post_id}. Aguarde a prévia.")
+            return
+        if meta.get("status") not in ("pending", "failed", "expired"):
             if cb_id:
                 tg.answer(cb_id, f"Já processado ({meta.get('status')}).")
+            _report(chat, msg, f"ℹ️ O post {post_id} está '{meta.get('status')}'. Nada foi feito.")
             return
         try:
             _dispatch_workflow("generate.yml", {"outro": post_id})
@@ -661,17 +751,24 @@ def _process_dispatch(action, post_id, chat, msg, cb_id):
             _report(chat, msg, f"⚠️ Não consegui gerar outro post no lugar de {post_id}:\n{str(e)[:400]}\n\n"
                                f"Plano B: Actions → Gerar post → informe {post_id} em 'outro'.")
             return
+        meta["gn_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+        _save_meta(meta_file, meta)
         if cb_id:
             tg.answer(cb_id, "Gerando outro post...")
         _report(chat, msg, f"🔄 Gerando um post novo no lugar de {post_id}. A prévia chega aqui quando ficar pronta.")
         return
     state = meta.get("reel_status")
+    if meta.get("gr_at"):
+        if cb_id:
+            tg.answer(cb_id, "O Reel já está sendo criado.")
+        _report(chat, msg, f"ℹ️ O Reel do post {post_id} já está sendo criado. Aguarde a prévia.")
+        return
     if meta.get("status") == "rejected":
         if cb_id:
             tg.answer(cb_id, "Post rejeitado.")
         _report(chat, msg, f"ℹ️ O post {post_id} foi rejeitado; não vou criar o Reel.")
         return
-    if state in ("pending", "published"):
+    if state in ("pending", "published", "publishing"):
         if cb_id:
             tg.answer(cb_id, f"Reel já processado ({state}).")
         _report(chat, msg, f"ℹ️ O Reel do post {post_id} está '{state}'. Nada foi feito.")
@@ -685,6 +782,8 @@ def _process_dispatch(action, post_id, chat, msg, cb_id):
         _report(chat, msg, f"⚠️ Não consegui criar o Reel de {post_id}:\n{str(e)[:400]}\n\n"
                            f"Plano B: Actions → Criar Reel → informe {post_id}.")
         return
+    meta["gr_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+    _save_meta(meta_file, meta)
     if cb_id:
         tg.answer(cb_id, "Criando o Reel...")
     _report(chat, msg, f"🎞 Criando o Reel do post {post_id}. A prévia chega aqui quando ficar pronta.")
@@ -718,45 +817,92 @@ def process_action(action, post_id, chat=None, msg=None, retry=False, cb_id=None
         print(f"[poll] post {post_id} está '{meta['status']}', nada a fazer")
         if cb_id:
             tg.answer(cb_id, f"Já processado ({meta['status']}).")
+        if meta["status"] == "publishing":
+            _report(chat, msg, f"⏳ O post {post_id} começou a ser publicado, mas o job terminou antes de confirmar.\n"
+                               f"Confira o Instagram. Se não saiu, edite queue/{post_id}/post.json e troque "
+                               f"\"status\" para \"pending\" (ou use 🔄 Gerar outro).")
+        else:
+            _report(chat, msg, f"ℹ️ O post {post_id} já está '{meta['status']}'. Nada foi feito.")
         return
     if action == "rj":
         meta["status"] = "rejected"
+        _save_meta(meta_file, meta)
         print(f"[poll] post {post_id} rejeitado")
         if cb_id:
             tg.answer(cb_id, "Rejeitado.")
         _report(chat, msg, f"❌ Post {post_id} rejeitado. Nada foi publicado.")
-    elif action in ("ap", "po"):
+        return
+    if action not in ("ap", "po"):
+        print(f"[poll] ação desconhecida para post: {action!r}")
         if cb_id:
-            tg.answer(cb_id, "Aprovado! Publicando...")
-        try:
-            urls = [raw_url(post_id, f"slide{i}.png") for i in range(1, meta["slides"] + 1)]
-            print(f"[poll] publicando {len(urls)} imagens, primeira: {urls[0]}")
-            media_id = publish_carousel(urls, meta["caption"])
-            meta["status"], meta["media_id"] = "published", media_id
-            report = f"✅ Post {post_id} publicado!\n{permalink(media_id)}"
-            if action == "ap" and meta.get("stories"):
-                done, notes = publish_stories(post_id, meta["stories"])
-                meta["stories_published"] = done
-                report += f"\n🎬 Stories: {done}/{meta['stories']} publicados"
-                if notes:
-                    report += "\n" + "\n".join(notes)
-            _report(chat, msg, report)
-        except Exception as e:
-            meta["status"] = "failed"
-            print(f"[poll] FALHA ao publicar: {e}")
-            _report(chat, msg, f"⚠️ Falha ao publicar {post_id}:\n{str(e)[:700]}\n\nPara tentar de novo: Actions → Aprovar post → informe {post_id}.")
-    meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+            tg.answer(cb_id, "Ação desconhecida.")
+        return
+    if cb_id:
+        tg.answer(cb_id, "Aprovado! Publicando...")
+    urls = [raw_url(post_id, f"slide{i}.png") for i in range(1, meta["slides"] + 1)]
+    ok, detalhe = _url_publica(urls[0])
+    if not ok:
+        meta["status"], meta["erro"] = "expired", f"mídia indisponível: {detalhe}"
+        _save_meta(meta_file, meta)
+        print(f"[poll] mídia do post {post_id} indisponível: {detalhe}")
+        _report(chat, msg, f"⚠️ A mídia do post {post_id} não está mais disponível ({detalhe}).\n\n"
+                           f"Use 🔄 Gerar outro para criar um post novo com essa mesma ideia.")
+        return
+    # "publishing" fica gravado ANTES da chamada que publica: se o job morrer no meio,
+    # nenhum poll seguinte publica o mesmo post de novo.
+    meta["status"] = "publishing"
+    meta["publish_started_at"] = datetime.now(TZ).isoformat(timespec="seconds")
+    _save_meta(meta_file, meta)
+    try:
+        print(f"[poll] publicando {len(urls)} imagens, primeira: {urls[0]}")
+        media_id = publish_carousel(urls, meta["caption"])
+    except Exception as e:
+        meta["status"] = "failed"
+        _save_meta(meta_file, meta)
+        print(f"[poll] FALHA ao publicar: {e}")
+        _report(chat, msg, f"⚠️ Falha ao publicar {post_id}:\n{str(e)[:700]}\n\n"
+                           f"Se o Instagram não mostra o post, tente de novo: Actions → Aprovar post → informe {post_id}.")
+        return
+    # Salva o resultado da publicação antes de qualquer coisa que possa falhar (permalink, stories, Telegram).
+    meta["status"], meta["media_id"] = "published", media_id
+    _save_meta(meta_file, meta)
+    try:
+        link = permalink(media_id)
+    except Exception as e:
+        print(f"[poll] post publicado, mas não consegui o link: {e}")
+        link = ""
+    report = f"✅ Post {post_id} publicado!" + (f"\n{link}" if link else "")
+    if action == "ap" and meta.get("stories"):
+        done, notes = publish_stories(post_id, meta["stories"])
+        meta["stories_published"] = done
+        _save_meta(meta_file, meta)
+        report += f"\n🎬 Stories: {done}/{meta['stories']} publicados"
+        if notes:
+            report += "\n" + "\n".join(notes)
+    _report(chat, msg, report)
 
 
 def cmd_poll(_args):
     me = tg.get_me()
     print(f"[poll] bot: @{me.get('username')}")
-    posts = {p.parent.name: json.loads(p.read_text(encoding="utf-8")).get("status") for p in sorted(QUEUE.glob("*/post.json"))}
+    posts = {}
+    for p in sorted(QUEUE.glob("*/post.json")):
+        try:
+            posts[p.parent.name] = json.loads(p.read_text(encoding="utf-8")).get("status")
+        except Exception:
+            posts[p.parent.name] = "ilegível"
     print(f"[poll] posts no repositório: {posts or 'nenhum'}")
-    # Sem offset salvo: pede tudo o que o Telegram ainda não confirmou. Seguro porque cada post só é
-    # processado uma vez (o status muda de 'pending'). Só confirma os toques no FINAL da execução.
+    state = _load_state()
+    bot_id = me.get("id")
+    offset = int(state.get("offset") or 0)
+    if state.get("bot_id") not in (None, bot_id):
+        # Outro bot (por exemplo, um bot novo no BotFather): os update_id recomeçam do zero.
+        print("[poll] o bot mudou; recomeçando o offset do zero")
+        offset = 0
+    _save_state(bot_id=bot_id, offset=offset)
+    print(f"[poll] offset salvo: {offset}")
     try:
-        updates = tg.get_updates(0)
+        updates = tg.get_updates(offset)
     except RuntimeError as e:
         if "HTTP 409" in str(e):  # o bot está com webhook ativo: getUpdates fica bloqueado
             print("[poll] o bot está com um webhook ativo; a aprovação por polling fica desligada. "
@@ -764,24 +910,31 @@ def cmd_poll(_args):
             return
         raise
     print(f"[poll] atualizações recebidas do Telegram: {len(updates)} (ids: {[u['update_id'] for u in updates]})")
-    max_id = None
     for u in updates:
-        max_id = u["update_id"]
-        cb = u.get("callback_query")
-        if not cb:
-            print(f"[poll] update {u['update_id']} ignorado (não é toque em botão)")
-            continue
-        if str(cb["message"]["chat"]["id"]) != str(tg.chat_id()):
-            print(f"[poll] toque ignorado: chat {cb['message']['chat']['id']} não é o seu")
-            continue
-        action, _, post_id = cb["data"].partition(":")
-        print(f"[poll] toque encontrado: ação={action} post={post_id}")
-        if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
-            print(f"[poll] ação desconhecida: {action!r}")
-            continue
-        process_action(action, post_id, cb["message"]["chat"]["id"], cb["message"]["message_id"], cb_id=cb["id"])
-    if max_id is not None:
-        tg.get_updates(max_id + 1)  # confirma os toques já tratados
+        uid = u["update_id"]
+        cb = u.get("callback_query") or {}
+        msg = cb.get("message") or {}
+        chat = (msg.get("chat") or {}).get("id")
+        data = cb.get("data") or ""
+        try:
+            if not cb:
+                print(f"[poll] update {uid} ignorado (não é toque em botão)")
+            elif str(chat) != str(tg.chat_id()):
+                print(f"[poll] toque ignorado: chat {chat} não é o seu")
+            else:
+                action, _, post_id = data.partition(":")
+                print(f"[poll] toque encontrado: ação={action} post={post_id}")
+                if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
+                    print(f"[poll] ação desconhecida: {action!r}")
+                else:
+                    process_action(action, post_id, chat, msg.get("message_id"), cb_id=cb.get("id"))
+        except Exception as e:
+            print(f"[poll] update {uid} falhou: {e}")
+            _report(chat, msg.get("message_id"), f"⚠️ Não consegui concluir este toque ({str(e)[:300]}).\n"
+                                                 f"Tente de novo ou use o Plano B no GitHub.")
+        # Só avança o offset depois de tratar o toque. Se o job morrer antes, o Telegram reentrega;
+        # estados "publishing"/"published" impedem que a reentrega publique duas vezes.
+        _save_state(offset=uid + 1)
     print("[poll] fim")
 
 

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   approve:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,26 +28,29 @@ jobs:
           python-version: "3.12"
       - run: pip install requests playwright
       - name: Aprovar e publicar
-        timeout-minutes: 10
+        timeout-minutes: 25
         env:
+          POST_ID: ${{ inputs.post_id }}
+          ACTION: ${{ inputs.action }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python -m agent.main approve --post-id "${{ inputs.post_id }}" --action "${{ inputs.action }}"
+        run: python -m agent.main approve --post-id "$POST_ID" --action "$ACTION"
       - name: Salvar estado
         if: always()
         run: |
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
-          git add -A queue 2>/dev/null || true
+          git add -A -- 'queue/*/post.json' state.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "estado do agente"
-            git stash push --include-untracked -m "temporários da aprovação" || true
-            git pull --rebase
-            git stash drop || true
-            git push
+            for i in 1 2 3; do
+              git -c rebase.autoStash=true pull --rebase && git push && break
+              echo "push falhou (tentativa $i); repetindo"
+              sleep 5
+            done
           fi
       - name: Avisar no Telegram se algo falhou
         if: failure()
