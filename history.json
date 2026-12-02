@@ -1,17 +1,5 @@
 [
   {
-    "topic": "3 erros comuns ao descrever suas entregas no LinkedIn e como corrigir cada um",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 1,
-    "format": "erro_correcao",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "convidar a salvar para consultar antes de mexer no perfil",
-    "keyword": "TITULO",
-    "cover": "Você sente que ninguém entende direito o que você faz no LinkedIn?",
-    "opener": "Reescrever as seções do perfil costuma gerar dúvidas: o que entra e o que fica de fora?"
-  },
-  {
     "topic": "Como funciona o método de análise e reestruturação da consultoria",
     "funnel": "meio",
     "theme": "azul",
@@ -1745,5 +1733,22 @@
     "story_title": "Mudar de área não é jogar fora o que você aprendeu.",
     "pillar": "transicao",
     "angle": "habilidades transferíveis"
+  },
+  {
+    "topic": "Como lidar com distrações e recuperar o foco no trabalho",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "format": "erro_correcao",
+    "hook": "pergunta direta que gera identificação",
+    "cta": "convidar a comentar a palavra-chave {kw}",
+    "keyword": "CHECK",
+    "cover": "Abriu a aba do trabalho e, quando viu, estava olhando preços de passagem?",
+    "opener": "Você prometeu que ia focar na tarefa mais importante da manhã. Dez minutos depois, estava comparando modelos de cafeteir",
+    "story_format": "nota",
+    "story_mode": "paralela",
+    "story_title": "Café frio",
+    "pillar": "produtividade",
+    "angle": "como lidar com distrações"
   }
 ]

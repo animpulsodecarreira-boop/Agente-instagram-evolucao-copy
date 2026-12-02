@@ -1,0 +1,50 @@
+{
+  "topic": "Como lidar com distrações e recuperar o foco no trabalho",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Abriu a aba do trabalho e, quando viu, estava olhando preços de passagem?",
+      "body": "Acontece com todo mundo. Veja o que fazer."
+    },
+    {
+      "kind": "versus",
+      "title": "Quando bate a vontade de checar o celular",
+      "left": "Deixar o aparelho virado para cima na mesa",
+      "right": "Guardar na gaveta fora do alcance dos olhos",
+      "right_label": "MELHOR"
+    },
+    {
+      "kind": "versus",
+      "title": "Na hora de organizar as tarefas do dia",
+      "left": "Tentar fazer dez coisas ao mesmo tempo",
+      "right": "Escolher duas prioridades reais e focar nelas",
+      "right_label": "MELHOR"
+    },
+    {
+      "kind": "versus",
+      "title": "Quando a mente começa a vagar no meio da tarde",
+      "left": "Ficar forçando a leitura da mesma linha por uma hora",
+      "right": "Parar cinco minutos para tomar uma água e respirar",
+      "right_label": "MELHOR"
+    },
+    {
+      "kind": "list",
+      "title": "Resumo para o seu dia render mais",
+      "items": [
+        "Aba aberta só é útil se for do assunto atual",
+        "Celular longe dos olhos reduz a tentação",
+        "Pausas curtas ajudam o cérebro a resetar",
+        "Menos multitasking, mais conclusão de tarefas"
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Qual distração mais acaba com o seu ritmo?",
+      "body": "Comente a palavra CHECK para receber mais dicas de rotina e foco por aqui.",
+      "show_link": false
+    }
+  ]
+}

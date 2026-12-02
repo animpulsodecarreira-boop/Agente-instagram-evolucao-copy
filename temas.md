@@ -50,12 +50,12 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
+| como lidar com distrações | 1 | 2026-12-02 |
 | fechar o dia com clareza | 1 | 2026-11-02 |
 | metas pequenas | 1 | 2026-12-01 |
 | pausas e energia | 1 | 2026-11-26 |
 | prioridades da semana | 1 | 2026-11-26 |
 | rotina de busca de emprego | 1 | 2026-11-19 |
-| como lidar com distrações | 0 | - |
 
 ## Comunicação e presença no trabalho
 
