@@ -17,11 +17,10 @@ jobs:
           code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${REPO}/actions/workflows/nao-existe.yml/dispatches" \
+            "https://api.github.com/repos/${REPO}/actions/workflows/verificar.yml/dispatches" \
             -d '{"ref":"main"}')
           echo "HTTP ${code}"
           cat /tmp/out
           echo
-          if [ "$code" = "403" ]; then echo "SEM permissão actions: write"; exit 1; fi
-          if [ "$code" = "404" ]; then echo "permissão OK (workflow inexistente respondeu 404)"; exit 0; fi
-          echo "resposta inesperada"; exit 1
+          [ "$code" = "204" ] || { echo "disparo falhou"; exit 1; }
+          echo "disparo aceito; o run de 'Verificar instalação' deve aparecer como workflow_dispatch"
