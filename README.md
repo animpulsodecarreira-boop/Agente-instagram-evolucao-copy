@@ -76,6 +76,25 @@ Para geração de texto, cadastre também `GEMINI_API_KEY`. Telegram e Instagram
 
 > **Use um bot só deste projeto.** O Telegram aceita um único webhook por bot: se o mesmo bot já for usado por outro agente, os botões de um projeto caem no fluxo do outro. Com o bot dedicado e **sem webhook**, o workflow **Verificar aprovações** lê os toques a cada 5 minutos: `ap`/`po` publicam, `rj` rejeitam, `re` publicam o Reel, `rr` descartam o Reel, e os botões "Gerar outro" e "Criar Reel" disparam os workflows correspondentes.
 
+### Comandos no Telegram
+Além dos botões, o bot atende comandos de texto (o `Verificar aprovações` também lê mensagens). Envie **/ajuda** para ver a lista atualizada:
+
+| Comando | O que faz |
+|---|---|
+| `/post [topo\|meio\|fundo\|leve] [tema]` | gera um carrossel |
+| `/reel [topo\|meio\|fundo] [tema]` | gera um Reel direto |
+| `/reelpost <número> [texto\|slides]` | cria o Reel de um post existente |
+| `/roteiros [1\|2\|3]` | gera roteiros para gravar |
+| `/status` | mostra posts pendentes e se o Instagram está configurado |
+| `/teste` | testa o armazenamento no Cloudflare KV |
+| `/verificar` | confere a instalação do agente |
+| `/renovar` | renova o token do Instagram (exige `GH_PAT_SECRETS`) |
+| `/monitor` | monta o resumo do dia |
+| `/insights [tudo\|coletar\|relatorio]` | coleta/mostra métricas |
+| `/limpar` | simula a limpeza de mídias antigas (não apaga) |
+
+Os comandos só são aceitos no seu `TELEGRAM_CHAT_ID` e disparam os mesmos workflows do GitHub. Como o poll roda a cada 5 minutos, a resposta pode levar até 5 minutos; os botões das prévias continuam funcionando na hora seguinte ao toque.
+
 > **Lembrete antes de produção:** substitua e revogue todas as credenciais provisórias usadas no MVP, incluindo `GEMINI_API_KEY` e `CF_API_TOKEN`.
 
 ### 6) Teste

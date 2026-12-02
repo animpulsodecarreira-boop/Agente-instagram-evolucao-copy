@@ -910,30 +910,43 @@ def cmd_poll(_args):
             return
         raise
     print(f"[poll] atualizações recebidas do Telegram: {len(updates)} (ids: {[u['update_id'] for u in updates]})")
+    last_cmd = int(state.get("last_command_msg") or 0)
     for u in updates:
         uid = u["update_id"]
         cb = u.get("callback_query") or {}
-        msg = cb.get("message") or {}
+        msg = u.get("message") or cb.get("message") or {}
         chat = (msg.get("chat") or {}).get("id")
         data = cb.get("data") or ""
         try:
-            if not cb:
-                print(f"[poll] update {uid} ignorado (não é toque em botão)")
-            elif str(chat) != str(tg.chat_id()):
-                print(f"[poll] toque ignorado: chat {chat} não é o seu")
-            else:
+            if str(chat) != str(tg.chat_id()):
+                print(f"[poll] update {uid} ignorado: chat {chat} não é o seu")
+            elif cb:
                 action, _, post_id = data.partition(":")
                 print(f"[poll] toque encontrado: ação={action} post={post_id}")
                 if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
                     print(f"[poll] ação desconhecida: {action!r}")
                 else:
                     process_action(action, post_id, chat, msg.get("message_id"), cb_id=cb.get("id"))
+            else:
+                texto = (msg.get("text") or "").strip()
+                mid = msg.get("message_id")
+                if not texto.startswith("/"):
+                    print(f"[poll] mensagem {mid} ignorada (não é comando)")
+                elif mid and mid <= last_cmd:
+                    print(f"[poll] comando {mid} repetido; ignorando")
+                else:
+                    print(f"[poll] comando: {texto[:80]}")
+                    from . import commands
+                    commands.handle(texto, mid, _dispatch_workflow)
+                    if mid:
+                        last_cmd = mid
+                        _save_state(last_command_msg=mid)
         except Exception as e:
             print(f"[poll] update {uid} falhou: {e}")
-            _report(chat, msg.get("message_id"), f"⚠️ Não consegui concluir este toque ({str(e)[:300]}).\n"
+            _report(chat, msg.get("message_id"), f"⚠️ Não consegui concluir este comando ({str(e)[:300]}).\n"
                                                  f"Tente de novo ou use o Plano B no GitHub.")
-        # Só avança o offset depois de tratar o toque. Se o job morrer antes, o Telegram reentrega;
-        # estados "publishing"/"published" impedem que a reentrega publique duas vezes.
+        # Só avança o offset depois de tratar o update. Se o job morrer antes, o Telegram reentrega;
+        # estados "publishing"/"published" e o last_command_msg impedem repetição.
         _save_state(offset=uid + 1)
     print("[poll] fim")
 

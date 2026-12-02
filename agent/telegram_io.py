@@ -121,8 +121,17 @@ def notify(text):
     return _call("sendMessage", json={"chat_id": chat_id(), "text": redact(text)[:4000]})
 
 
+def reply(text, message_id=None):
+    """Responde a uma mensagem (comando de texto), citando-a quando possível."""
+    data = {"chat_id": chat_id(), "text": redact(text)[:4000]}
+    if message_id:
+        data["reply_to_message_id"] = message_id
+    return _call("sendMessage", json=data)
+
+
 def get_updates(offset):
-    return _call("getUpdates", json={"offset": offset, "timeout": 0, "allowed_updates": ["callback_query"]})
+    return _call("getUpdates", json={"offset": offset, "timeout": 0,
+                                     "allowed_updates": ["callback_query", "message"]})
 
 
 def answer(cb_id, text):
