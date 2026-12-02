@@ -1,0 +1,37 @@
+name: Comandos do Telegram
+# Publica a lista de comandos no menu do bot (aquele botão "Menu" no canto do chat).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comandos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publicar a lista de comandos
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -u
+          API="https://api.telegram.org/bot${T}"
+          curl -s --max-time 20 "$API/setMyCommands" \
+            -H "Content-Type: application/json" \
+            --data '{"commands":[
+              {"command":"post","description":"Gerar um carrossel (etapa e tema opcionais)"},
+              {"command":"reel","description":"Gerar um Reel direto (etapa e tema opcionais)"},
+              {"command":"reelpost","description":"Criar o Reel de um post existente"},
+              {"command":"roteiros","description":"Gerar roteiros para gravar"},
+              {"command":"status","description":"Ver pendentes e o estado do Instagram"},
+              {"command":"teste","description":"Testar o armazenamento (Cloudflare KV)"},
+              {"command":"verificar","description":"Conferir a instalação do agente"},
+              {"command":"renovar","description":"Renovar o token do Instagram"},
+              {"command":"monitor","description":"Resumo do dia"},
+              {"command":"insights","description":"Métricas do Instagram"},
+              {"command":"limpar","description":"Simular a limpeza de mídias antigas"},
+              {"command":"ajuda","description":"Lista de comandos"}
+            ]}'
+          echo
+          echo "--- comandos publicados ---"
+          curl -s --max-time 20 "$API/getMyCommands"
+          echo
