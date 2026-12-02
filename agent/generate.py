@@ -37,7 +37,7 @@ TIPOS DE SLIDE (campo "kind")
 - cover: gancho (title) + subtítulo curto (body). Sempre o PRIMEIRO.
 - content: um ponto por slide (title + body; "highlight" opcional = frase final de impacto).
 - quote: frase de impacto grande (title) + apoio curto (body).
-- versus: contraste "em vez de / faça assim": title + left (o erro, curto) + right (a melhor versão, curta). Opcional: left_label e right_label (até 18 caracteres, em maiúsculas) para trocar os rótulos, quando o contraste não for erro x acerto (ex.: 'DOMINGO À NOITE' / 'SEGUNDA CEDO').
+- versus: contraste "em vez de / faça assim": title + left (o erro, curto) + right (a melhor versão, curta). TODO slide versus PRECISA trazer left e right preenchidos (nunca só o title). Opcional: left_label e right_label (até 18 caracteres, em maiúsculas) para trocar os rótulos, quando o contraste não for erro x acerto (ex.: 'DOMINGO À NOITE' / 'SEGUNDA CEDO'). Se não houver um contraste claro, use "content" em vez de "versus".
 - list: título + items (3 a 4 passos curtos, até 70 caracteres cada).
 - check: checklist (title + items com 3 a 4 itens + note curta).
 - cta: chamada final (title + body). Sempre o ÚLTIMO.
@@ -337,7 +337,14 @@ def validate(post, strict=True, story_kind=None, pillar=None, funnel=None):
         assert len(x["title"]) <= 110, "título longo demais"
         assert len(x.get("body", "")) <= 400, "corpo longo demais"
         if x["kind"] == "versus":
-            assert _fix_versus(x), "versus precisa dos campos left e right preenchidos (não use body nem items para o contraste)"
+            ok = _fix_versus(x)
+            if not ok and not strict:
+                # última tentativa: o Gemini não deu contraste nenhum. Aproveita o título como slide de conteúdo.
+                x["kind"] = "content"
+                x["body"] = (x.get("body") or x.get("highlight") or x.get("note") or "").strip()
+                ok = True
+            assert ok, ("versus precisa dos campos left e right preenchidos (não use body nem items para o contraste); "
+                        f"campos com conteúdo: {sorted(k for k, v in x.items() if v)}")
             for lab in ("left_label", "right_label"):
                 if len(x.get(lab, "")) > 20:
                     x[lab] = ""  # rótulo longo demais: volta ao padrão
@@ -502,5 +509,6 @@ def generate_post(funnel, extra_instruction="", tema=None):
             except Exception:
                 pass
             prompt += (f"\nA tentativa anterior falhou na validação ({e}). Corrija: entregue de {MIN_SLIDES} a {MAX_SLIDES} slides, "
-                       "com o cover primeiro e o cta por último, e preencha todos os campos de cada tipo de slide.")
+                       "com o cover primeiro e o cta por último, e preencha todos os campos de cada tipo de slide. "
+                       "Todo slide 'versus' precisa de left e right preenchidos; se não houver contraste claro, use 'content'.")
     raise RuntimeError(f"Conteúdo inválido após 3 tentativas: {last_err}")
