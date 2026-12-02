@@ -27,6 +27,16 @@ jobs:
           node-version: "20"
       - name: Instalar o Wrangler
         run: npm install --global wrangler@3
+      - name: Diagnóstico do token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          npx wrangler whoami || true
+          echo "--- contas visíveis para o token (sem valores sensíveis) ---"
+          curl -s --max-time 20 "https://api.cloudflare.com/client/v4/accounts" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            | python -c 'import json,sys; d=json.load(sys.stdin); print("success:", d.get("success")); [print(a.get("id"), a.get("name")) for a in (d.get("result") or [])] if d.get("success") else print(d.get("errors"))'
       - name: Publicar o Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
