@@ -1,17 +1,5 @@
 [
   {
-    "topic": "Analogia do painel de bordo para estruturar o perfil no LinkedIn",
-    "funnel": "meio",
-    "theme": "geometrico",
-    "variant": 2,
-    "format": "mini_aula",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "QUERO",
-    "cover": "Seu perfil é um porta-malas cheio ou um painel de bordo?",
-    "opener": "Abra o porta-malas de quem acabou de voltar de uma viagem longa: cada item ali dentro teve utilidade, mas encontrar um o"
-  },
-  {
     "topic": "Perfil A vs. Perfil B e oferta de Diagnóstico Gratuito de LinkedIn",
     "funnel": "fundo",
     "theme": "escuro",
@@ -1735,5 +1723,22 @@
     "angle": null,
     "reel_formato": "resposta_rapida",
     "cover": "O que perguntar no fim da entrevista?"
+  },
+  {
+    "topic": "Desmistificando o feedback no trabalho",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "format": "mito_verdade",
+    "hook": "comparação inesperada entre duas coisas",
+    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
+    "keyword": "PERFIL",
+    "cover": "Feedback igual a reunião de última hora com título enigmático",
+    "opener": "Ping na tela: tenho cinco minutos para falar com você. O coração acelera antes mesmo de abrir a mensagem. O medo de rece",
+    "story_format": "checklist",
+    "story_mode": "paralela",
+    "story_title": "Checklist de sexta à tarde",
+    "pillar": "comunicacao",
+    "angle": "feedback"
   }
 ]

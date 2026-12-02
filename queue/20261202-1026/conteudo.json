@@ -1,0 +1,48 @@
+{
+  "topic": "Desmistificando o feedback no trabalho",
+  "funnel": "topo",
+  "theme": "azul",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Feedback igual a reunião de última hora com título enigmático",
+      "body": "Três mitos sobre críticas e elogios que atrapalham a sua comunicação no dia a dia."
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 1: Feedback bom é só elogio",
+      "left": "Achar que silêncio significa que tudo está perfeito.",
+      "left_label": "MITO",
+      "right": "Entender que direcionamento claro evita retrabalho e frustração.",
+      "right_label": "VERDADE"
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 2: Esperar a avaliação anual",
+      "left": "Guardar todas as dúvidas para a conversa oficial de dezembro.",
+      "left_label": "MITO",
+      "right": "Pedir retorno rápido sobre entregas específicas ao longo da semana.",
+      "right_label": "VERDADE"
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 3: Levar para o lado pessoal",
+      "left": "Achar que a crítica ao relatório é um ataque à sua competência.",
+      "left_label": "MITO",
+      "right": "Separar a pessoa do processo e focar no que pode ser ajustado.",
+      "right_label": "VERDADE"
+    },
+    {
+      "kind": "quote",
+      "title": "A clareza na comunicação resolve metade dos ruídos antes mesmo de virarem problema.",
+      "body": "A mesma transparência que melhora suas conversas no trabalho ajuda a destacar sua trajetória profissional quando você precisa se posicionar com clareza."
+    },
+    {
+      "kind": "cta",
+      "title": "Conhece alguém precisando disso?",
+      "body": "Envie este post para aquela pessoa que está buscando recolocação e quer melhorar a comunicação.",
+      "show_link": false
+    }
+  ]
+}
