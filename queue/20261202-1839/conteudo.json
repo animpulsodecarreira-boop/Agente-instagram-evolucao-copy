@@ -1,0 +1,40 @@
+{
+  "topic": "Transição e recolocação de carreira e o diagnóstico gratuito do LinkedIn",
+  "funnel": "fundo",
+  "theme": "azul",
+  "keyword": "QUERO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 passos para organizar as primeiras semanas de recolocação",
+      "body": "Sem correr em dez direções ao mesmo tempo."
+    },
+    {
+      "kind": "content",
+      "title": "Para quem é esta fase",
+      "body": "Para quem está voltando ao mercado, mudando de área ou reorganizando a trajetória profissional e quer clareza em vez de ansiedade."
+    },
+    {
+      "kind": "list",
+      "title": "O que você recebe no diagnóstico",
+      "body": "Uma análise prática do seu posicionamento atual.",
+      "items": [
+        "Avaliação do seu título e resumo profissional",
+        "Clareza sobre como sua experiência é lida pelo mercado",
+        "Ajustes visuais para melhorar sua presença no LinkedIn",
+        "Sugestões diretas de melhoria sem fórmulas mágicas"
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "Como funciona o processo",
+      "body": "Você envia o seu link, nossa equipe avalia a forma como sua carreira está apresentada e devolve um direcionamento claro para o seu perfil."
+    },
+    {
+      "kind": "cta",
+      "title": "Dê o primeiro passo com clareza",
+      "body": "Acesse o link na bio e solicite o seu diagnóstico gratuito do LinkedIn agora mesmo.",
+      "show_link": true
+    }
+  ]
+}
