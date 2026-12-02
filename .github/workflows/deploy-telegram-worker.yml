@@ -1,0 +1,89 @@
+name: Publicar Worker do Telegram
+# Cria/atualiza o Worker que recebe o webhook do Telegram, grava o update no KV
+# e dispara o workflow "Verificar aprovações" na hora.
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: "Nome do Worker na Cloudflare"
+        required: true
+        default: "agente-copy-telegram"
+      ativar_webhook:
+        description: "Ativar o webhook no Telegram depois do deploy"
+        required: true
+        default: "true"
+        type: choice
+        options: ["true", "false"]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar o Wrangler
+        run: npm install --global wrangler@3
+      - name: Publicar o Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          NOME: ${{ inputs.nome }}
+          CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
+          MIDIA_PUBLIC_URL: ${{ secrets.MIDIA_PUBLIC_URL }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$NOME" =~ ^[a-z0-9-]+$ ]]; then
+            echo "O nome do Worker só pode ter letras minúsculas, números e hífen"; exit 1
+          fi
+          cat > wrangler.toml <<EOF
+          name = "$NOME"
+          main = "cloudflare/telegram-worker.js"
+          compatibility_date = "2025-09-01"
+          workers_dev = true
+
+          [[kv_namespaces]]
+          binding = "MIDIA"
+          id = "$CF_KV_NAMESPACE_ID"
+
+          [vars]
+          GITHUB_REPO = "$GITHUB_REPO"
+          EOF
+          npx wrangler deploy
+          SUB=$(printf '%s' "$MIDIA_PUBLIC_URL" | sed -E 's#^https://[^.]+\.([^/]+)\.workers\.dev.*#\1#')
+          if [ -z "$SUB" ] || [ "$SUB" = "$MIDIA_PUBLIC_URL" ]; then
+            echo "Não consegui descobrir o subdomínio workers.dev a partir de MIDIA_PUBLIC_URL"; exit 1
+          fi
+          echo "WORKER_URL=https://${NOME}.${SUB}.workers.dev" >> "$GITHUB_ENV"
+          echo "URL do Worker: https://${NOME}.${SUB}.workers.dev"
+      - name: Cadastrar os segredos do Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          DISPATCH_TOKEN: ${{ secrets.TELEGRAM_DISPATCH_TOKEN }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          [ -n "$DISPATCH_TOKEN" ] || { echo "Falta o secret TELEGRAM_DISPATCH_TOKEN"; exit 1; }
+          [ -n "$WEBHOOK_SECRET" ] || { echo "Falta o secret WEBHOOK_SECRET"; exit 1; }
+          printf '%s' "$DISPATCH_TOKEN" | npx wrangler secret put GITHUB_TOKEN
+          printf '%s' "$WEBHOOK_SECRET" | npx wrangler secret put WEBHOOK_SECRET
+      - name: Ativar o webhook no Telegram
+        if: inputs.ativar_webhook == 'true'
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          S: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          curl -s --max-time 20 "https://api.telegram.org/bot${T}/setWebhook" \
+            --data-urlencode "url=${WORKER_URL}/tg" \
+            --data-urlencode "secret_token=${S}" \
+            --data-urlencode 'allowed_updates=["callback_query","message"]'
+          echo
+          echo "--- estado do webhook (sem mostrar o segredo) ---"
+          curl -s --max-time 20 "https://api.telegram.org/bot${T}/getWebhookInfo"
+          echo
