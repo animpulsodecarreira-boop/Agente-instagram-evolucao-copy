@@ -65,6 +65,11 @@ rode **Actions → Gerar post → Run workflow** e confira o rascunho no Telegra
 Toque em **Aprovar** e, em até ~10 min, o post sai no Instagram e você recebe o link.
 Se o Instagram falhar, o bot avisa o motivo no Telegram.
 
+Para validar geração e renderização sem configurar o Telegram, marque a opção
+**Teste operacional: gerar e salvar no repositório sem enviar ao Telegram**. O post, as imagens e
+os vídeos serão salvos na pasta `queue/<id>` e enviados no commit do workflow; como o repositório é
+público, esses arquivos ficam visíveis nele.
+
 ---
 
 ## Personalizar

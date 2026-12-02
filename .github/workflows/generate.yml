@@ -19,6 +19,11 @@ on:
         description: "Uso do botão Gerar outro: número do post a substituir (deixe vazio)"
         required: false
         type: string
+      skip_telegram:
+        description: "Teste operacional: gerar e salvar no repositório sem enviar ao Telegram"
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: write
 concurrency:
@@ -82,6 +87,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SKIP_TELEGRAM: ${{ inputs.skip_telegram && '1' || '0' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FUNNEL: ${{ steps.f.outputs.funnel }}
@@ -108,7 +114,7 @@ jobs:
           git add -A temas.md 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "novo post" && git pull --rebase && git push)
       - name: Avisar no Telegram se algo falhou
-        if: failure()
+        if: failure() && inputs.skip_telegram != true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

@@ -217,7 +217,7 @@ def cmd_generate(args):
             tg.send_for_approval(post_id, paths, cap, label, theme, videos)
             if avisos:
                 tg.notify(f"Post {post_id}\n" + formatar_avisos(avisos))
-        _log("enviado ao Telegram")
+        _log("enviado ao Telegram" if os.getenv("SKIP_TELEGRAM") != "1" else "envio ao Telegram pulado (teste operacional)")
         if media_base:
             _limpar_midia_local(out)
         if post.get("angle"):  # tema sugerido não entra na contagem de ângulos
