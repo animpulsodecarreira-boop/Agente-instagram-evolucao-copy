@@ -20,7 +20,7 @@ on:
         required: false
         type: string
       skip_telegram:
-        description: "Teste operacional: gerar e salvar no repositório sem enviar ao Telegram"
+        description: "Teste operacional: gerar e guardar mídia no Cloudflare sem enviar ao Telegram"
         required: false
         default: false
         type: boolean
@@ -97,21 +97,24 @@ jobs:
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           MIDIA_PUBLIC_URL: ${{ secrets.MIDIA_PUBLIC_URL }}
+          REQUIRE_EXTERNAL_MEDIA: "1"
         run: |
           args=()
           if [ -n "$FUNNEL" ]; then args+=(--funnel "$FUNNEL"); fi
           if [ -n "$TEMA" ]; then args+=(--tema "$TEMA"); fi
           if [ -n "$OUTRO" ]; then args+=(--outro "$OUTRO"); fi
           python -m agent.main generate "${args[@]}"
-      - name: Salvar imagens e vídeos no repositório (o Instagram busca pelas URLs)
-        if: always()
+      - name: Salvar somente os dados do post gerado
+        env:
+          POST_ID: ${{ steps.g.outputs.post_id }}
         run: |
+          if [[ ! "$POST_ID" =~ ^[0-9]{8}-[0-9]{4}$ ]]; then
+            echo "Identificador do post inválido; não vou preparar um commit amplo." >&2
+            exit 1
+          fi
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
-          rm -rf queue/*/_frames
-          git add -A queue history.json 2>/dev/null || true
-          git add -A temas.json 2>/dev/null || true
-          git add -A temas.md 2>/dev/null || true
+          git add -A -- "queue/$POST_ID" history.json temas.json temas.md
           git diff --cached --quiet || (git commit -m "novo post" && git pull --rebase && git push)
       - name: Avisar no Telegram se algo falhou
         if: failure() && inputs.skip_telegram != true

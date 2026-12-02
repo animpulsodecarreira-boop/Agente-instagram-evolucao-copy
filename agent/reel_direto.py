@@ -18,7 +18,7 @@ from .config import BANNED_PHRASES, FUNNEL, KEYWORDS, MISSIONS, PILLARS
 from .generate import _lru, hist_for, load_history, pick_angle, pick_pillar, pick_theme, pick_variant
 from .reel_gancho import FORMATOS as MODELOS_BASE
 from .reel_gancho import SYSTEM as SYSTEM_BASE
-from .reel_gancho import _gemini_json, _nw, _txt, validar
+from .reel_gancho import _gemini_json, _nw, _txt, limpar_campos_formato, validar
 
 # ---------------------------------------------------------------- modelos
 NOVOS = {
@@ -261,7 +261,10 @@ def criar_reel_direto(etapa, post_id, tema=None, modelo=None):
                   + ("Etapa de topo: não venda nada e não mencione oferta, diagnóstico nem link na bio.\n" if etapa == "topo" else "")
                   + (f"Assuntos recentes (não repita): {json.dumps(recentes[-12:], ensure_ascii=False)}\n" if recentes else ""))
         for tentativa in range(2):
-            r = _gemini_json(prompt, system=SYSTEM_DIRETO, schema=SCHEMA_DIRETO, deadline=150, max_tokens=2048)
+            r = limpar_campos_formato(
+                _gemini_json(prompt, system=SYSTEM_DIRETO, schema=SCHEMA_DIRETO, deadline=150, max_tokens=2048),
+                formato,
+            )
             r["chamada"] = chamada
             erro = validar(r, formato) or _valida_extra(r)
             if not erro:

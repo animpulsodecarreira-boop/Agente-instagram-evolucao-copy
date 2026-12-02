@@ -17,8 +17,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from .config import ASSETS
+from .config import ASSETS, LINK_LABEL
 from .render_v2 import clean
+from .reel_gancho import limpar_campos_formato
 
 FPS = 24
 MAX_TOTAL = 32.0     # segundos: acima disso o robô tira o texto de apoio e comprime as cenas
@@ -114,7 +115,7 @@ def montar_dados(roteiro, mostrar_link=False, audios=None):
     out_cta = {"t0": round(t, 3), "t1": round(t + cta, 3)}
     caps.append({"ini": round(t + 0.1, 3), "fim": out_cta["t1"], "words": _palavras(chamada, t + 0.2, t + cta - 0.3)})
     return {"hook": {"html": _hook_html(gancho, roteiro.get("destaque", "")), "dur": hook}, "beats": out_beats, "cta": out_cta,
-            "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link)}
+            "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link), "link_label": LINK_LABEL}
 
 
 def _blocos(texto, ini, dur):
@@ -169,7 +170,7 @@ def _montar_narrado(roteiro, mostrar_link, audios):
         caps += _blocos(ft["cta"], t + 0.1, cc["dur"])
     return {"hook": {"html": _hook_html(gancho, roteiro.get("destaque", "")), "dur": hook}, "beats": out_beats,
             "cta": {"t0": round(t, 3), "t1": round(t + cta, 3)}, "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link),
-            "voz": voz, "narrado": True}
+            "link_label": LINK_LABEL, "voz": voz, "narrado": True}
 
 
 TEMPLATE = r'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -177,19 +178,20 @@ TEMPLATE = r'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:P;src:url("file://__FONTDIR__/Poppins-Medium.ttf");font-weight:500}
 html,body{margin:0;background:#0A0E1A;overflow:hidden}
 #c{position:absolute;left:0;top:0}
-#hl{position:absolute;left:84px;right:84px;top:150px;font-family:P;font-weight:700;font-size:96px;line-height:1.06;letter-spacing:-2px;color:#F5F6FA;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+#hl{position:absolute;left:96px;right:96px;top:300px;font-family:P;font-weight:700;font-size:96px;line-height:1.06;letter-spacing:-2px;color:#F5F6FA;text-shadow:0 6px 24px rgba(0,0,0,.35)}
 #hl .u{color:#E8A33D}
-#bar{position:absolute;left:84px;top:140px;height:10px;width:0;background:#E8A33D;border-radius:5px}
-#kar{position:absolute;left:60px;right:60px;top:1650px;text-align:center;font-family:P;font-weight:700;font-size:78px;line-height:1.12;letter-spacing:-1px;color:#F5F6FA;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+#bar{position:absolute;left:96px;top:280px;height:10px;width:0;background:#E8A33D;border-radius:5px}
+#kar{position:absolute;left:96px;right:96px;top:1270px;text-align:center;font-family:P;font-weight:700;font-size:64px;line-height:1.1;letter-spacing:-1px;color:#F5F6FA;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+#link{display:none;opacity:0;position:absolute;left:640px;right:96px;top:1135px;padding:16px 12px;border-radius:44px;background:#E8A33D;color:#0B1E3D;text-align:center;font:700 30px P;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translateY(10px)}
 #kar span{display:inline-block;margin:0 12px;opacity:0;transform:translateY(16px)}
 #kar span.on{color:#E8A33D}
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
-<div id="bar"></div><div id="hl"></div><div id="kar"></div>
+<div id="bar"></div><div id="hl"></div><div id="kar"></div><div id="link">LINK NA BIO</div>
 <script>
 const W=1080,H=1920,ctx=document.getElementById('c').getContext('2d');
 const D=Math.PI/180,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)};
-const eo=x=>1-Math.pow(1-clamp(x),3),eb=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eo=x=>1-Math.pow(1-clamp(x),3),eb=x=>{x=clamp(x);const c1=.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const LERP=(a,b,k)=>a+(b-a)*k;
 const rgb=(c,k=1)=>`rgb(${Math.min(255,c[0]*k)|0},${Math.min(255,c[1]*k)|0},${Math.min(255,c[2]*k)|0})`,mixc=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -258,8 +260,9 @@ function desenha(){lista.sort((a,b)=>b.z-a.z);
   lista=[]}
 // ================= guiado por dados =================
 const DATA=__DATA__;
-const hl=document.getElementById('hl'),bar=document.getElementById('bar'),kar=document.getElementById('kar');
+const hl=document.getElementById('hl'),bar=document.getElementById('bar'),kar=document.getElementById('kar'),link=document.getElementById('link');
 hl.innerHTML=DATA.hook.html;
+link.textContent=DATA.link_label||'Link na bio.';
 (function ajusta(){let fs=96;hl.style.fontSize=fs+'px';while(hl.scrollHeight>372&&fs>56){fs-=4;hl.style.fontSize=fs+'px'}})();
 const NEG=['MITO','O ERRO','EVITE','POR QUE ATRAPALHA','ANTES'],POS=['VERDADE','CORRIJA ASSIM','FAÇA ASSIM','FAÇA ISSO','HOJE','NA PRÁTICA','DEPOIS','COMO RESPONDER'];
 function tipo(r){r=(r||'').toUpperCase();if(/^\d$/.test(r))return'pos';if(NEG.includes(r))return'neg';if(POS.includes(r))return'pos';return'neu'}
@@ -295,8 +298,8 @@ function reacao(b,t){let u=t-b.t0,R=b.react;const o={armL:[0,0],armR:[0,0],shake
   else if(u<1.0){o.dip=-.1*Math.abs(Math.sin(u*8))}
   return o}
 function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
-  const k=eb((t-.1)/.9),y0=LERP(-9,0,clamp(k))+Math.sin(t*1.4)*.12;plataforma(y0,k);
-  const entra=clamp((t-.7)/.7),px=LERP(-9,0,sm(entra)),hop=(t>.7&&t<1.4)?Math.abs(Math.sin((t-.7)/.7*2*Math.PI))*.6:0,walk=(t>.7&&t<1.4)?Math.sin(t*16)*.6:0;
+  const k=eb((t-.1)/.9),y0=LERP(-9,0,k)+Math.sin(t*1.4)*.12;plataforma(y0,k);
+  const entra=clamp((t-.25)/.75),px=LERP(-3.4,0,sm(entra)),hop=(entra>0&&entra<1)?Math.sin(entra*Math.PI)*.12:0,walk=(entra>0&&entra<1)?Math.sin((t-.25)*16)*.25:0;
   let r={armL:[0,0],armR:[0,0],shake:0,tilt:0,jump:0,dip:0};
   const B=DATA.beats;let cur=null;for(const b of B)if(t>=b.t0&&t<b.t1)cur=b;
   if(cur)r=reacao(cur,t);
@@ -305,11 +308,12 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
   // cartões: no máximo 2 ao mesmo tempo, alternando esquerda e direita
   B.forEach((b,i)=>{if(t<b.t0)return;const saiT=Math.min(B[i+2]?B[i+2].t0:1e9,DATA.cta.t0),sai=sm((t-saiT)/.5);if(sai>=1)return;
     const kb=eb((t-b.t0)/.6),x=b.side*2.95;
-    cartao([LERP(x,b.side*12,sai),LERP(14,4.9,clamp(kb))+Math.sin(t*2+i)*.15,-.6],-b.side*.5,-b.side*.08,.95,TW,TH,desenhaCartao(b,t-b.t0))});
+    cartao([LERP(x,b.side*12,sai),LERP(14,4.9,kb)+Math.sin(t*2+i)*.15,-.6],-b.side*.5,-b.side*.08,.95,TW,TH,desenhaCartao(b,t-b.t0))});
   cubinho({pos:mp,yaw:.15,s:1.12,anim:{bobY:Math.sin(t*3.2)*.05+r.dip,armL:r.armL,armR:r.armR,legL:walk,legR:-walk,tilt:r.tilt,shake:r.shake}});
   desenha();
   const g=ctx.createRadialGradient(W/2,H*.5,H*.3,W/2,H*.5,H*.78);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,6,20,.4)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const kt=eo(t/.4);hl.style.opacity=kt;hl.style.transform=`translateY(${(1-kt)*30}px)`;bar.style.width=(300*eo((t-.3)/.5))+'px';
+  const linkK=eo((t-DATA.cta.t0-.5)/.35);link.style.display=DATA.link&&t>=DATA.cta.t0+.5?'block':'none';link.style.opacity=linkK;link.style.transform=`translateY(${(1-linkK)*10}px)`;
   CAPS.forEach(f=>{const vis=t>=f.ini&&t<f.fim;f.el.forEach((e,i)=>{const w=f.words[i],on=vis&&t>=w.t0,k3=eo((t-w.t0)/.18),falando=on&&t<w.t1;e.style.display=vis?'inline-block':'none';
     e.style.opacity=on?1:0;e.style.transform=`translateY(${on?(1-k3)*16:16}px) scale(${falando?1.08:1})`;e.style.color=(falando||e.dataset.hl)?'#E8A33D':'#F5F6FA'})});
 }
@@ -319,6 +323,7 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
 
 def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None):
     """Renderiza o Reel e devolve ([(quadro, segundos)], segundos totais, dados da cena)."""
+    roteiro = limpar_campos_formato(roteiro, formato)
     dados = montar_dados(roteiro, mostrar_link, audios)
     seed = int(hashlib.sha1(clean(roteiro["gancho"]).encode()).hexdigest()[:6], 16) % 997 + 3
     pagina = (TEMPLATE.replace("__FONTDIR__", str(ASSETS)).replace("SEED", str(seed))
@@ -350,7 +355,7 @@ def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostra
             pg.evaluate(f"render({i / FPS:.4f})")
             fp = workdir / f"q{i:04d}.jpg"
             pg.screenshot(path=str(fp), type="jpeg", quality=90)
-            frames.append((fp, round(1 / FPS, 5)))
+            frames.append((fp, 1 / FPS))
         if erros:
             browser.close()
             raise RuntimeError("erro no cenário do Reel: " + erros[0])

@@ -41,7 +41,7 @@ def make_story_video(clip, out: Path, seed: str, seconds: int = STORY_SECONDS):
     lst = out.with_suffix(".txt")
     lines = ["ffconcat version 1.0"]
     for p, d in frames:
-        lines += [f"file '{p.resolve()}'", f"duration {d:.3f}"]
+        lines += [f"file '{p.resolve()}'", f"duration {d:.6f}"]
     lines.append(f"file '{frames[-1][0].resolve()}'")  # o concat exige repetir o último quadro
     lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -156,7 +156,7 @@ def make_reel_from_frames(frames, out: Path, seed: str, fade_in: float = 0.3, an
     lst = out.with_suffix(".txt")
     lines = ["ffconcat version 1.0"]
     for p, d in frames:
-        lines += [f"file '{p.resolve()}'", f"duration {d:.3f}"]
+        lines += [f"file '{p.resolve()}'", f"duration {d:.6f}"]
     lines.append(f"file '{frames[-1][0].resolve()}'")  # o concat exige repetir o último quadro
     lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -168,11 +168,11 @@ def make_reel_from_frames(frames, out: Path, seed: str, fade_in: float = 0.3, an
         dur = _duration(track)
         if dur > total + 1:
             start = h // 7 % max(1, int(dur - total))
-            cmd += ["-ss", str(start), "-t", f"{total:.3f}", "-i", str(track)]
+            cmd += ["-ss", str(start), "-t", f"{total:.6f}", "-i", str(track)]
         else:
-            cmd += ["-stream_loop", "-1", "-t", f"{total:.3f}", "-i", str(track)]
+            cmd += ["-stream_loop", "-1", "-t", f"{total:.6f}", "-i", str(track)]
     else:
-        cmd += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd += ["-f", "lavfi", "-t", f"{total:.6f}", "-i", "anullsrc=r=44100:cl=stereo"]
     vf = f"fps=24,scale={REEL_W}:{REEL_H},format=yuv420p" + (f",fade=t=in:st=0:d={fade_in}" if fade_in > 0 else "")
     video_args = ["-c:v", "libx264", "-preset", "ultrafast" if not animado else "veryfast", *([] if animado else ["-tune", "stillimage"]),
                   "-crf", "21" if not animado else "22", "-profile:v", "high", "-r", "24"]
@@ -184,7 +184,7 @@ def make_reel_from_frames(frames, out: Path, seed: str, fade_in: float = 0.3, an
         except ValueError:
             vol_musica = 0.16
         # música baixa e em nível constante: com a voz por cima, não há ducking (o "respirar" da trilha nas pausas soava como chiado)
-        partes = [f"[1:a]lowpass=f=7000,volume={vol_musica},afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.3f}:d=1.5[m]"]
+        partes = [f"[1:a]lowpass=f=7000,volume={vol_musica},afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.6f}:d=1.5[m]"]
         rot = []
         for k, c in enumerate(voz):
             ms = max(0, int(round(c["t0"] * 1000)))
@@ -195,8 +195,8 @@ def make_reel_from_frames(frames, out: Path, seed: str, fade_in: float = 0.3, an
         cmd += ["-filter_complex", ";".join(partes), "-map", "0:v", "-map", "[a]", "-vf", vf, *video_args]
     else:
         cmd += ["-map", "0:v", "-map", "1:a", "-vf", vf,
-                "-af", f"afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.3f}:d=1.5", *video_args]
-    cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", f"{total:.3f}", "-shortest", "-movflags", "+faststart", str(out)]
+                "-af", f"afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.6f}:d=1.5", *video_args]
+    cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", f"{total:.6f}", "-shortest", "-movflags", "+faststart", str(out)]
     try:
         subprocess.run(cmd, check=True)
     finally:

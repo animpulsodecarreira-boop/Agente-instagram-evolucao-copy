@@ -151,9 +151,24 @@ def validar(r, formato):
             return "apoio longo demais"
         if formato == "antes_depois" and not _txt(c.get("antes")):
             return "cena de antes e depois sem o 'antes'"
+        if formato != "antes_depois" and _txt(c.get("antes")):
+            return "campo 'antes' fora do formato antes e depois"
     if not _txt(r.get("chamada")) or _nw(r["chamada"]) > 10:
         return "chamada vazia ou longa demais"
     return None
+
+
+def limpar_campos_formato(r, formato):
+    """Remove campos de formatos especiais quando o roteiro usa outro formato."""
+    if not isinstance(r, dict):
+        return r
+    roteiro = dict(r)
+    roteiro["cenas"] = [dict(c) if isinstance(c, dict) else c for c in (r.get("cenas") or [])]
+    if formato != "antes_depois":
+        for cena in roteiro["cenas"]:
+            if isinstance(cena, dict):
+                cena.pop("antes", None)
+    return roteiro
 
 
 def criar_roteiro(slides, meta, seed):
@@ -173,7 +188,7 @@ def criar_roteiro(slides, meta, seed):
                   f"Conteúdo do post (use só isto): {base}\n\n"
                   "Campos: gancho; destaque (UMA palavra do gancho para realçar em cor); cenas; chamada (convite final curto, "
                   "ex.: \"Comenta QUERO e eu te mando\" com a palavra-chave em MAIÚSCULAS); palavra_chave (a mesma da chamada).")
-        r = _gemini_json(prompt)
+        r = limpar_campos_formato(_gemini_json(prompt), formato)
         ultimo = validar(r, formato)
         if not ultimo:
             return formato, r
@@ -231,9 +246,11 @@ def _pagina(theme, corpo, logo_t):
             f"<script>{STORY_JS}{JS_G}</script></body></html>")
 
 
-def render_reel_gancho(roteiro, theme, workdir: Path, capa: Path = None, mostrar_link: bool = True):
+def render_reel_gancho(roteiro, theme, workdir: Path, capa: Path = None, mostrar_link: bool = True, formato=None):
     """Renderiza as cenas e devolve ([(quadro, segundos)], segundos totais, roteiro usado)."""
     theme = theme if theme in THEMES else "escuro"
+    if formato:
+        roteiro = limpar_campos_formato(roteiro, formato)
     r, (t_gancho, t_cenas, t_cta, total), wps, com_apoio = montar(roteiro)
     t = THEMES[theme]
     destaque = r.get("destaque", "")

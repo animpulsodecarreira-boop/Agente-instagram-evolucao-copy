@@ -45,9 +45,24 @@ Como só enviamos instruções de marca e temas públicos, isso não é problema
 ### 5) Segredos no GitHub
 **Settings → Secrets and variables → Actions → New repository secret**:
 
-Para o primeiro teste de geração e revisão pelo Telegram, cadastre `GEMINI_API_KEY`,
-`TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`. Não é necessário configurar a publicação do Instagram
-antes de validar esse fluxo.
+Para manter imagens e vídeos fora do repositório público, configure primeiro o Cloudflare Workers KV:
+
+1. Crie um namespace KV chamado `MIDIA` e um Worker usando [`cloudflare/worker.js`](cloudflare/worker.js).
+2. No Worker, vincule o namespace ao binding `MIDIA` e publique-o em `workers.dev`.
+3. Crie um token da API com permissão **Workers KV Storage: Edit**.
+4. Cadastre os quatro secrets abaixo. `MIDIA_PUBLIC_URL` é o endereço do Worker seguido de `/m`, por exemplo
+   `https://meu-worker.minha-conta.workers.dev/m`.
+
+| Nome | Valor |
+|---|---|
+| `CF_ACCOUNT_ID` | ID da conta Cloudflare |
+| `CF_KV_NAMESPACE_ID` | ID do namespace KV `MIDIA` |
+| `CF_API_TOKEN` | token com permissão de edição do Workers KV |
+| `MIDIA_PUBLIC_URL` | URL pública do Worker terminada em `/m` |
+
+O fluxo de geração exige esses secrets e para se o upload ou a validação pública falhar. Assim, uma falha não grava a mídia no repositório como alternativa.
+
+Para geração de texto, cadastre também `GEMINI_API_KEY`. Telegram e Instagram podem ser configurados depois.
 
 | Nome | Valor |
 |---|---|
@@ -57,18 +72,12 @@ antes de validar esse fluxo.
 | `IG_ACCESS_TOKEN` | token do passo 4 |
 | `IG_USER_ID` | id da conta do Instagram |
 
-`IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram. Para validar o MVP,
-rode **Actions → Gerar post → Run workflow** e confira o rascunho no Telegram.
+`TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são necessários para a revisão pelo Telegram. `IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram.
 
 ### 6) Teste
-**Actions → Gerar post → Run workflow** (escolha "topo"). Em ~3 minutos chega no Telegram.
-Toque em **Aprovar** e, em até ~10 min, o post sai no Instagram e você recebe o link.
-Se o Instagram falhar, o bot avisa o motivo no Telegram.
+Antes do Telegram, rode **Actions → Testar armazenamento → Run workflow**. O teste envia uma imagem de 1 pixel ao KV, confere a URL pública e apaga o arquivo.
 
-Para validar geração e renderização sem configurar o Telegram, marque a opção
-**Teste operacional: gerar e salvar no repositório sem enviar ao Telegram**. O post, as imagens e
-os vídeos serão salvos na pasta `queue/<id>` e enviados no commit do workflow; como o repositório é
-público, esses arquivos ficam visíveis nele.
+Com o armazenamento funcionando e `GEMINI_API_KEY` cadastrado, rode **Actions → Gerar post → Run workflow**. Marque a opção de teste operacional para gerar sem Telegram; os metadados ficam em `queue/<id>` e a mídia no Cloudflare KV.
 
 ---
 

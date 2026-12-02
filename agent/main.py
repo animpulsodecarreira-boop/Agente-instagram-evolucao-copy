@@ -214,9 +214,17 @@ def cmd_generate(args):
             "pillar": post["pillar"], "angle": post.get("angle")})
         label = f"{funnel} · {PILLARS[post['pillar']]['nome']}" + (" · 💡 tema sugerido" if tema else "")
         if os.getenv("SKIP_TELEGRAM") != "1":
-            tg.send_for_approval(post_id, paths, cap, label, theme, videos)
+            try:
+                tg.send_for_approval(post_id, paths, cap, label, theme, videos)
+            except Exception:
+                if media_base:
+                    _apagar_sobras(post_id)
+                raise
             if avisos:
-                tg.notify(f"Post {post_id}\n" + formatar_avisos(avisos))
+                try:
+                    tg.notify(f"Post {post_id}\n" + formatar_avisos(avisos))
+                except Exception as e:
+                    print(f"[telegram] aviso não enviado: {e}", flush=True)
         _log("enviado ao Telegram" if os.getenv("SKIP_TELEGRAM") != "1" else "envio ao Telegram pulado (teste operacional)")
         if media_base:
             _limpar_midia_local(out)
@@ -285,20 +293,27 @@ def _subir_midia(post_id, folder):
     """Sobe slides, stories e Reel para o armazenamento externo (KV). Devolve a URL-base pública, ou None:
     nesse caso tudo continua no GitHub, como antes."""
     if not storage.enabled():
+        if storage.required():
+            raise RuntimeError("Armazenamento externo obrigatório, mas faltam segredos: " + ", ".join(storage.faltando()))
         return None
     try:
         nomes = storage.upload_post(post_id, folder)
         ok, info = storage.verify_public(post_id, "slide1.png")
         if not ok:
-            print(f"[armazenamento] {len(nomes)} arquivos subiram, mas a URL pública não serve direito ({info}); mantendo no GitHub", flush=True)
+            msg = f"{len(nomes)} arquivos subiram, mas a URL pública não serve direito ({info})"
+            print(f"[armazenamento] {msg}" + ("; geração interrompida" if storage.required() else "; mantendo no GitHub"), flush=True)
             _apagar_sobras(post_id)
+            if storage.required():
+                raise RuntimeError(f"A URL pública da mídia falhou na validação: {info}")
             return None
         _log(f"{len(nomes)} arquivos no armazenamento externo")
         return storage.media_base(post_id)
     except Exception:
         print(tg.redact(traceback.format_exc()), file=sys.stderr)
-        print("[armazenamento] falhou; mantendo os arquivos no GitHub", flush=True)
+        print("[armazenamento] falhou" + ("; geração interrompida" if storage.required() else "; mantendo os arquivos no GitHub"), flush=True)
         _apagar_sobras(post_id)
+        if storage.required():
+            raise
         return None
 
 
@@ -314,6 +329,8 @@ def _subir_reel(post_id, out, meta):
     meta.pop("reel_url", None)
     meta.pop("reel_capa_url", None)
     if not storage.enabled():
+        if storage.required():
+            raise RuntimeError("Armazenamento externo obrigatório, mas faltam segredos: " + ", ".join(storage.faltando()))
         return
     try:
         capa = out / "reel_capa.png"
@@ -331,20 +348,29 @@ def _subir_reel(post_id, out, meta):
         storage.upload_file(out / "reel.mp4", f"posts/{post_id}/reel.mp4")
         ok, info = storage.verify_public(post_id, "reel.mp4")
         if not ok:
-            print(f"[armazenamento] o Reel subiu, mas a URL pública não serve direito ({info}); mantendo no GitHub", flush=True)
+            print(f"[armazenamento] a URL pública do Reel não serve direito ({info})" +
+                  ("; geração interrompida" if storage.required() else "; mantendo no GitHub"), flush=True)
+            if storage.required():
+                _apagar_sobras(post_id)
+                raise RuntimeError(f"A URL pública do Reel falhou na validação: {info}")
             return
         meta["reel_url"] = f"{storage.media_base(post_id)}/reel.mp4"
         (out / "reel.mp4").unlink(missing_ok=True)
         _log("Reel no armazenamento externo")
     except Exception:
         print(tg.redact(traceback.format_exc()), file=sys.stderr)
-        print("[armazenamento] falhou; o Reel fica no GitHub", flush=True)
+        print("[armazenamento] falhou" + ("; geração interrompida" if storage.required() else "; o Reel fica no GitHub"), flush=True)
+        if storage.required():
+            _apagar_sobras(post_id)
+            raise
 
 
 def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostrar_link=False):
     """Monta o vídeo do Reel a partir do roteiro: estilo "palco" (cubos 3D, com narração) e, se falhar, o Reel de gancho (cenas de texto,
     sem narração). REEL_ESTILO=gancho força o estilo simples; NARRACAO=0 desliga a voz.
     Devolve (estilo usado, roteiro usado, situação da narração)."""
+    from .reel_gancho import limpar_campos_formato
+    roteiro = limpar_campos_formato(roteiro, formato)
     if os.getenv("REEL_ESTILO", "palco") == "palco":
         audios, narr = None, "desligada"
         if os.getenv("NARRACAO", "1").strip() != "0" and os.getenv("GEMINI_API_KEY"):
@@ -383,7 +409,8 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
     else:
         narr = "sem narração: estilo simples"
     from .reel_gancho import render_reel_gancho
-    frames, _seg, usado = render_reel_gancho(roteiro, theme, frames_dir, capa=out / "reel_capa.png", mostrar_link=mostrar_link)
+    frames, _seg, usado = render_reel_gancho(roteiro, theme, frames_dir, capa=out / "reel_capa.png",
+                                             mostrar_link=mostrar_link, formato=formato)
     _log(f"{len(frames)} quadros prontos; montando o vídeo")
     make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0)
     return "gancho", usado, narr

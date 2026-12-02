@@ -30,6 +30,10 @@ def enabled():
     return all(os.getenv(k, "").strip() for k in ENV)
 
 
+def required():
+    return os.getenv("REQUIRE_EXTERNAL_MEDIA", "").strip() == "1"
+
+
 def faltando():
     return [k for k in ENV if not os.getenv(k, "").strip()]
 

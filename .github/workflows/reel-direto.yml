@@ -74,6 +74,7 @@ jobs:
           CF_KV_NAMESPACE_ID: ${{ secrets.CF_KV_NAMESPACE_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           MIDIA_PUBLIC_URL: ${{ secrets.MIDIA_PUBLIC_URL }}
+          REQUIRE_EXTERNAL_MEDIA: "1"
           ETAPA: ${{ inputs.etapa }}
           MODELO: ${{ inputs.modelo }}
           TEMA: ${{ inputs.tema }}
@@ -82,15 +83,17 @@ jobs:
           if [ -n "$MODELO" ]; then args+=(--modelo "$MODELO"); fi
           if [ -n "$TEMA" ]; then args+=(--tema "$TEMA"); fi
           python -m agent.main reel-direto "${args[@]}"
-      - name: Salvar o Reel no repositório (o botão Publicar lê o estado daqui)
-        if: always()
+      - name: Salvar metadados do Reel direto
+        env:
+          POST_ID: ${{ steps.d.outputs.post_id }}
         run: |
+          if [[ ! "$POST_ID" =~ ^[0-9]{8}-[0-9]{4}$ ]]; then
+            echo "Identificador do post inválido; não vou preparar um commit amplo." >&2
+            exit 1
+          fi
           git config user.name "agente-instagram"
           git config user.email "agente@users.noreply.github.com"
-          rm -rf queue/*/_reel_frames
-          git add -A queue history.json 2>/dev/null || true
-          git add -A temas.json 2>/dev/null || true
-          git add -A temas.md 2>/dev/null || true
+          git add -A -- "queue/$POST_ID" history.json temas.json temas.md
           git diff --cached --quiet || (git commit -m "reel direto" && git pull --rebase && git push)
       - name: Enviar o Reel ao Telegram
         if: ${{ steps.d.outcome == 'success' }}
