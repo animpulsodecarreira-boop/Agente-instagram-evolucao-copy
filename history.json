@@ -1,17 +1,5 @@
 [
   {
-    "topic": "Perfil A vs. Perfil B e oferta de Diagnóstico Gratuito de LinkedIn",
-    "funnel": "fundo",
-    "theme": "escuro",
-    "variant": 0,
-    "format": "comparativo",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "PERFIL",
-    "cover": "Mesma bagagem, resultados opostos: por que isso acontece?",
-    "opener": "Duas pessoas com a mesma senioridade podem ser vistas de formas completamente distintas dependendo apenas da estrutura d"
-  },
-  {
     "topic": "3 erros comuns ao descrever suas entregas no LinkedIn e como corrigir cada um",
     "funnel": "topo",
     "theme": "claro",
@@ -1740,5 +1728,22 @@
     "story_title": "Checklist de sexta à tarde",
     "pillar": "comunicacao",
     "angle": "feedback"
+  },
+  {
+    "topic": "Habilidades transferíveis na transição de carreira e reposicionamento profissional",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "format": "mini_aula",
+    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
+    "cta": "convidar a seguir o perfil para a próxima dica",
+    "keyword": "TITULO",
+    "cover": "Por que a sua experiência anterior vale mais do que você pensa?",
+    "opener": "Achei que mudar de área significava apagar tudo o que fiz até aqui e começar um crachá número um de novo. Demorei a perc",
+    "story_format": "digitar",
+    "story_mode": "acompanha",
+    "story_title": "Mudar de área não é jogar fora o que você aprendeu.",
+    "pillar": "transicao",
+    "angle": "habilidades transferíveis"
   }
 ]

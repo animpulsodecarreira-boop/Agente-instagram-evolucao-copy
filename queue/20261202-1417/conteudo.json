@@ -1,0 +1,49 @@
+{
+  "topic": "Habilidades transferíveis na transição de carreira e reposicionamento profissional",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Por que a sua experiência anterior vale mais do que você pensa?",
+      "body": "Mudar de área assusta, mas você não está começando do zero absoluto."
+    },
+    {
+      "kind": "quote",
+      "title": "Você não troca de profissão, você leva a sua bagagem para outro destino.",
+      "body": "O conhecimento adquirido continua seu."
+    },
+    {
+      "kind": "content",
+      "title": "Imagine que você trabalhou anos na organização de eventos.",
+      "body": "Sua rotina envolvia lidar com imprevistos, fornecedores difíceis e prazos rígidos que não podiam ser alterados de jeito nenhum."
+    },
+    {
+      "kind": "content",
+      "title": "Ao migrar para a gestão de projetos, o setor é outro.",
+      "body": "Mas a habilidade de manter a calma quando tudo sai do plano e a clareza na comunicação continuam exatamente as mesmas."
+    },
+    {
+      "kind": "content",
+      "title": "O mercado não busca apenas o diploma específico daquela vaga.",
+      "body": "Muitas vezes, o que decide a contratação é a capacidade de resolver problemas reais, que você já desenvolveu na sua trajetória."
+    },
+    {
+      "kind": "list",
+      "title": "Como traduzir a sua bagagem para a nova área",
+      "items": [
+        "Liste o que você fazia de mais difícil no trabalho anterior",
+        "Identifique qual competência por trás disso se aplica em qualquer lugar",
+        "Substitua os termos muito específicos do setor antigo por termos universais",
+        "Mostre como essa vivência evita erros comuns no novo cargo"
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Quer ver mais dicas para organizar a sua trajetória?",
+      "body": "Acompanhe o perfil para receber os próximos conteúdos sobre o mercado de trabalho.",
+      "show_link": false
+    }
+  ]
+}
