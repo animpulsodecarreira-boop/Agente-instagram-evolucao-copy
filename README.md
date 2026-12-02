@@ -74,6 +74,8 @@ Para geração de texto, cadastre também `GEMINI_API_KEY`. Telegram e Instagram
 
 `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são necessários para a revisão pelo Telegram. `IG_ACCESS_TOKEN` e `IG_USER_ID` só são necessários para publicar no Instagram.
 
+> **Lembrete antes de produção:** substitua e revogue todas as credenciais provisórias usadas no MVP, incluindo `GEMINI_API_KEY` e `CF_API_TOKEN`.
+
 ### 6) Teste
 Antes do Telegram, rode **Actions → Testar armazenamento → Run workflow**. O teste envia uma imagem de 1 pixel ao KV, confere a URL pública e apaga o arquivo.
 
