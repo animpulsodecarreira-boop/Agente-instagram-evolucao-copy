@@ -1,17 +1,5 @@
 [
   {
-    "topic": "Como funciona o método de análise e reestruturação da consultoria",
-    "funnel": "meio",
-    "theme": "azul",
-    "variant": 2,
-    "format": "passo_a_passo",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a comentar a dúvida para virar tema de um próximo post",
-    "keyword": "CHECK",
-    "cover": "Mexer no texto do perfil é a última coisa que faço na consultoria.",
-    "opener": "Trocar frases no perfil sem saber o destino exato é como pintar a fachada de uma casa que ainda precisa de alicerce."
-  },
-  {
     "topic": "Como organizar uma trajetória longa com foco e a oferta de diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1750,5 +1738,22 @@
     "story_title": "Café frio",
     "pillar": "produtividade",
     "angle": "como lidar com distrações"
+  },
+  {
+    "topic": "Como responder fale sobre voce na entrevista",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "format": "tres_sinais",
+    "hook": "afirmação contraintuitiva que quebra uma crença comum",
+    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
+    "keyword": "AJUDA",
+    "cover": "A resposta certa para fale sobre voce nao e a sua biografia",
+    "opener": "A cadeira da frente da mesa de vidro, o recrutador sorri e solta a frase inevitavel. Voce trava e comeca la na infancia.",
+    "story_format": "teaser",
+    "story_mode": "acompanha",
+    "story_title": "A pergunta que trava qualquer entrevista",
+    "pillar": "linkedin",
+    "angle": null
   }
 ]

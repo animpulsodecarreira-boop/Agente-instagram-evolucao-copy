@@ -1,0 +1,47 @@
+{
+  "topic": "Como responder fale sobre voce na entrevista",
+  "funnel": "topo",
+  "theme": "claro",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "A resposta certa para fale sobre voce nao e a sua biografia",
+      "body": "Se voce comeca contando onde nasceu, a entrevista descarrilou."
+    },
+    {
+      "kind": "content",
+      "title": "1. O historico escolar de dez anos atras",
+      "body": "Por exemplo: comecar dizendo em qual faculdade entrou em 2010. Quem te entrevista quer saber o que voce resolve hoje.",
+      "highlight": "O passado distante perde a atencao."
+    },
+    {
+      "kind": "content",
+      "title": "2. O roteiro decorado de livro de negocios",
+      "body": "Por exemplo: falar que seu maior defeito e ser perfeccionista. Soa ensaiado e afasta a conversa sincera.",
+      "highlight": "Soa artificial para quem ouve."
+    },
+    {
+      "kind": "content",
+      "title": "3. A lista infinita de hobbies",
+      "body": "Por exemplo: gastar dois minutos falando sobre seus fins de semana. O foco e a sua trajetoria profissional.",
+      "highlight": "O tempo da reuniao e curto."
+    },
+    {
+      "kind": "check",
+      "title": "O que colocar no lugar",
+      "items": [
+        "Resuma sua area em uma frase forte",
+        "Destaque um projeto recente de impacto",
+        "Conecte sua experiencia com a vaga de hoje"
+      ],
+      "note": "Apresente quem voce e pelo retrovisor do presente."
+    },
+    {
+      "kind": "cta",
+      "title": "Guarde para a proxima entrevista",
+      "body": "Toque no icone de salvar para revisar este roteiro antes do proximo processo seletivo.",
+      "show_link": false
+    }
+  ]
+}
