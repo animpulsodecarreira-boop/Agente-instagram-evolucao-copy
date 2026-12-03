@@ -94,7 +94,6 @@ EXPRESSOES_DE_MANUAL = [
 ]
 FORMULAS_DE_FECHAMENTO = [
     (r"marca nos coment[aá]rios aquele", "fechamento de fórmula"), (r"marque nos coment[aá]rios aquele", "fechamento de fórmula"),
-    (r"mand[ae] (este|esse) post para algu[eé]m que", "fechamento de fórmula"),
 ]
 AFIRMACOES_SEM_BASE = [
     (r"\bo c[eé]rebro (desliga|trava|p[aá]ra|entra em)", "afirmação científica sem base"),
