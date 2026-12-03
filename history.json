@@ -1,17 +1,5 @@
 [
   {
-    "topic": "Bastidores e método do nosso trabalho de posicionamento no LinkedIn",
-    "funnel": "meio",
-    "theme": "claro",
-    "variant": 2,
-    "format": "bastidor",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "convidar a mandar uma DM com a palavra {kw}",
-    "keyword": "PERFIL",
-    "cover": "A sensação de atualizar o LinkedIn e continuar sem saber se está bom",
-    "opener": "Quem passa dias tentando reescrever a própria trajetória digital sabe o quanto é difícil olhar para o próprio texto com "
-  },
-  {
     "topic": "Apresentação da consultoria e oferta do diagnóstico gratuito de LinkedIn",
     "funnel": "fundo",
     "theme": "azul",
@@ -1754,6 +1742,16 @@
     "funnel": "topo",
     "theme": "geometrico",
     "variant": 2,
+    "pillar": "linkedin",
+    "angle": null,
+    "reel_formato": "resposta_rapida",
+    "cover": "O que perguntar no fim da entrevista?"
+  },
+  {
+    "topic": "Perguntas estratégicas para fazer no final de uma entrevista de emprego",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
     "pillar": "linkedin",
     "angle": null,
     "reel_formato": "resposta_rapida",
