@@ -63,7 +63,7 @@ def _hook_html(gancho, destaque):
 # Pool de animações do estilo "palco": a cada Reel novo o robô sorteia uma ao acaso. Para colocar
 # novas animações (as que o Claude vai implementar depois), crie o render correspondente e cadastre
 # aqui; a variante ainda não implementada cai no fallback "plano".
-ANIMACOES_PALCO = ["plano", "cena_passos_mascote", "cena_pergunta_mascote"]
+ANIMACOES_PALCO = ["plano", "cena_passos_mascote", "cena_pergunta_mascote", "cena_quadro_checklist", "cena_quadro_fluxo"]
 
 
 def escolher_animacao(rng=None):
@@ -448,6 +448,10 @@ def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostra
         return _render_cena("cena_passos_mascote", Path(ASSETS) / "reel_cena_passos_mascote.html", workdir, capa, mostrar_link, audios)
     if animacao == "cena_pergunta_mascote":
         return _render_cena("cena_pergunta_mascote", Path(ASSETS) / "reel_cena_pergunta_mascote.html", workdir, capa, mostrar_link, audios)
+    if animacao == "cena_quadro_checklist":
+        return _render_cena("cena_quadro_checklist", Path(ASSETS) / "reel_cena_quadro_checklist.html", workdir, capa, mostrar_link, audios)
+    if animacao == "cena_quadro_fluxo":
+        return _render_cena("cena_quadro_fluxo", Path(ASSETS) / "reel_cena_quadro_fluxo.html", workdir, capa, mostrar_link, audios)
     if animacao and animacao != "plano":
         print(f"[reel-palco] animacao '{animacao}' ainda nao implementada; usando a 'plano'", flush=True)
         animacao = "plano"
