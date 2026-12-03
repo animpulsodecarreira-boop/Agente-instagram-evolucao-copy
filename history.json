@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Comparativo prático de perfis e oferta do diagnóstico gratuito",
-    "funnel": "fundo",
-    "theme": "azul",
-    "variant": 1,
-    "format": "comparativo",
-    "hook": "número concreto + promessa moderada (sem garantir resultado)",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "PERFIL",
-    "cover": "2 decisões de apresentação que trazem clareza ao seu LinkedIn",
-    "opener": "Quando você tenta falar sobre absolutamente tudo no LinkedIn, a impressão imediata é de dispersão.",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Anotação de bancada"
-  },
-  {
     "topic": "Desmentindo mitos comuns sobre como funciona o LinkedIn na transição de carreira",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1743,5 +1728,15 @@
     "story_title": "Anotação de tarefas",
     "pillar": "produtividade",
     "angle": "fechar o dia com clareza"
+  },
+  {
+    "topic": "A postura nos primeiros minutos da entrevista de emprego",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "pillar": "entrevista",
+    "angle": "primeiros minutos da conversa",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: como foi seu dia até aqui"
   }
 ]

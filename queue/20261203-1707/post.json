@@ -1,0 +1,25 @@
+{
+  "id": "20261203-1707",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 2,
+  "topic": "A postura nos primeiros minutos da entrevista de emprego",
+  "caption": "Os primeiros minutos definem o tom da conversa com o recrutador. Mantenha a calma e foque no presente. Salve para lembrar e envie para quem vai fazer entrevista.\n\n#entrevista #emprego #recolocacao #carreira #processoseletivo #entrevistaemprego",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "entrevista",
+  "angle": "primeiros minutos da conversa",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pergunta_recrutador",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "sem narração: limite de uso da voz do Gemini atingido: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more inf",
+  "revisao": [
+    "cena 2: “planejado” não está no dicionário (sugestões: planeado)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1707/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1707/reel.mp4"
+}

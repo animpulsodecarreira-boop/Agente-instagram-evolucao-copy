@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: como foi seu dia até aqui",
+  "destaque": "dia",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Sua calma logo no início",
+    "fala": "Ele avalia o seu controle emocional logo nos primeiros minutos da conversa.",
+    "apoio": "Não é sobre o clima lá fora."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Tranquilidade e foco na conversa",
+    "fala": "Demonstre foco e relate que sua chegada aconteceu dentro do planejado.",
+    "apoio": "Responda de forma simples e direta."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Reclamar do trânsito ou pressa",
+    "fala": "Evite trazer problemas pessoais ou tensões do trajeto para o momento inicial.",
+    "apoio": "Mantenha a postura profissional."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
