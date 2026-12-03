@@ -51,9 +51,11 @@ de relance, com pouquíssimas palavras.
 
 Cada cena tem textos com funções diferentes:
 - "texto": a frase curta que aparece no cartão, para ler de relance (no máximo 8 palavras).
-- "fala": a frase que o narrador diz em voz alta, em português falado (de 8 a 14 palavras). Comece com um conector natural
-  ("No fim", "E lembre", "Por isso", "Na prática") e NÃO repita o texto do cartão nem leia o rótulo. O "apoio" é só visual:
-  não o repita na fala.
+- "fala": a frase que o narrador diz em voz alta, em português falado (de 8 a 14 palavras). Ela deve responder ao gancho e
+  desenvolver a ideia do cartão: reformule o "texto" com outras palavras, sem copiá-lo e sem mudar de assunto. A fala precisa
+  fazer sentido sozinha, para quem só está ouvindo. Na primeira cena, entregue a resposta prometida pelo gancho. Use um conector
+  ("No fim", "E lembre", "Na prática") só quando ele retomar algo já dito; não comece com "Por isso" sem uma causa anterior.
+  Não leia o rótulo e não repita o "apoio".
 - "apoio": um detalhe visual opcional para o cartão (no máximo 12 palavras); ele não é narrado.
 
 Regras de texto (obrigatórias): português do Brasil correto e natural, revisado; gancho com no máximo 9 palavras; texto de cada

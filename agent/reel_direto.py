@@ -101,8 +101,10 @@ assunto do dia. Não invente formato novo. A chamada final NÃO é sua tarefa (o
 sem promessa de resultado) e de 5 a 8 hashtags em português, sem espaços.
 
 Em cada cena, além de rotulo, texto e apoio, escreva "fala": a frase que o narrador diz em voz alta, em português falado, com
-8 a 14 palavras. Comece com um conector natural ("No fim", "E lembre", "Por isso", "Na prática"), não leia o rótulo e não repita
-o texto do cartão. O "apoio" é só visual: não o repita na fala."""
+8 a 14 palavras. Ela deve responder ao gancho e desenvolver a ideia do cartão, reformulando o "texto" com outras palavras, sem
+copiá-lo e sem mudar de assunto. A fala precisa fazer sentido sozinha, para quem só está ouvindo. Na primeira cena, entregue a
+resposta prometida pelo gancho. Use um conector ("No fim", "E lembre", "Na prática") só quando ele retomar algo já dito; não
+comece com "Por isso" sem uma causa anterior. Não leia o rótulo e não repita o "apoio"."""
 
 SCHEMA_DIRETO = {"type": "OBJECT", "properties": {
     "tema": {"type": "STRING"}, "gancho": {"type": "STRING"}, "destaque": {"type": "STRING"},
@@ -121,64 +123,64 @@ def _r(pilar, formato, tema, gancho, destaque, cenas, legenda, tags):
 
 BANCO = [
     _r("linkedin", "lista", "Sinais de que o LinkedIn está invisível", "3 sinais de que seu LinkedIn está invisível", "invisível", [
-        {"rotulo": "1", "texto": "Título só com o cargo", "apoio": "Quem lê não entende o valor que você entrega."},
-        {"rotulo": "2", "texto": "Sobre sem palavras-chave", "apoio": "A busca não encontra perfis que não dizem o que fazem."},
-        {"rotulo": "3", "texto": "Experiência sem conquistas", "apoio": "Conte o que mudou com o seu trabalho."}],
+        {"rotulo": "1", "texto": "Título só com o cargo", "fala": "No título, diga o que você entrega, não apenas o seu cargo.", "apoio": "Quem lê não entende o valor que você entrega."},
+        {"rotulo": "2", "texto": "Sobre sem palavras-chave", "fala": "No Sobre, use palavras que o recrutador realmente busca.", "apoio": "A busca não encontra perfis que não dizem o que fazem."},
+        {"rotulo": "3", "texto": "Experiência sem conquistas", "fala": "Na experiência, mostre o resultado que o seu trabalho gerou.", "apoio": "Conte o que mudou com o seu trabalho."}],
        "Seu perfil conta o que você entrega?\nConfira esses três pontos hoje. Salva para revisar depois.", ["linkedin", "carreira", "recolocacao", "perfilprofissional", "dicasdecarreira"]),
     _r("linkedin", "pare", "Título do LinkedIn com mais do que o cargo", "Pare de usar só o cargo no título", "cargo", [
-        {"rotulo": "FAÇA ASSIM", "texto": "Diga o que você entrega", "apoio": "Para quem você trabalha e que problema resolve."},
-        {"rotulo": "POR QUÊ", "texto": "A busca lê o seu título", "apoio": "Palavras claras ajudam o perfil a ser encontrado."},
-        {"rotulo": "HOJE", "texto": "Reescreva em cinco minutos", "apoio": "Uma frase simples já melhora a leitura."}],
+        {"rotulo": "FAÇA ASSIM", "texto": "Diga o que você entrega", "fala": "Troque o cargo por uma frase que mostre o seu valor.", "apoio": "Para quem você trabalha e que problema resolve."},
+        {"rotulo": "POR QUÊ", "texto": "A busca lê o seu título", "fala": "O título é o primeiro filtro que a busca usa para te encontrar.", "apoio": "Palavras claras ajudam o perfil a ser encontrado."},
+        {"rotulo": "HOJE", "texto": "Reescreva em cinco minutos", "fala": "Reserve cinco minutos hoje e reescreva o seu título.", "apoio": "Uma frase simples já melhora a leitura."}],
        "O título é a primeira coisa que o recrutador lê.\nReescreva o seu hoje e salva este vídeo.", ["linkedin", "carreira", "titulo", "recolocacao", "dicasdecarreira"]),
     _r("curriculo", "erro", "Conquistas em vez de tarefas no currículo", "O erro nº 1 no currículo", "erro", [
-        {"rotulo": "O ERRO", "texto": "Listar tarefas em vez de conquistas", "apoio": ""},
-        {"rotulo": "POR QUE ATRAPALHA", "texto": "Ninguém vê o que você mudou", "apoio": ""},
-        {"rotulo": "CORRIJA ASSIM", "texto": "Mostre o resultado do seu trabalho", "apoio": "Sem inventar números: use fatos que você pode comprovar."}],
+        {"rotulo": "O ERRO", "texto": "Listar tarefas em vez de conquistas", "fala": "Em vez de tarefas, escreva o que mudou com o seu trabalho.", "apoio": ""},
+        {"rotulo": "POR QUE ATRAPALHA", "texto": "Ninguém vê o que você mudou", "fala": "Sem resultado, o recrutador não entende o seu impacto.", "apoio": ""},
+        {"rotulo": "CORRIJA ASSIM", "texto": "Mostre o resultado do seu trabalho", "fala": "Use fatos que você consegue comprovar, sem inventar números.", "apoio": "Sem inventar números: use fatos que você pode comprovar."}],
        "Tarefa diz o que você fazia. Conquista diz o que mudou.\nRevise seu currículo hoje.", ["curriculo", "carreira", "recolocacao", "entrevista", "dicasdecarreira"]),
     _r("curriculo", "mito", "Tamanho do currículo", "Currículo grande impressiona mais? Mito", "Mito", [
-        {"rotulo": "MITO", "texto": "Mais páginas mostram mais valor", "apoio": ""},
-        {"rotulo": "VERDADE", "texto": "Clareza vale mais que tamanho", "apoio": "Quem lê procura rápido o que combina com a vaga."},
-        {"rotulo": "NA PRÁTICA", "texto": "Priorize o que combina com a vaga", "apoio": ""}],
+        {"rotulo": "MITO", "texto": "Mais páginas mostram mais valor", "fala": "Currículo longo não significa mais experiência nem mais valor.", "apoio": ""},
+        {"rotulo": "VERDADE", "texto": "Clareza vale mais que tamanho", "fala": "O recrutador precisa entender rápido o que você faz.", "apoio": "Quem lê procura rápido o que combina com a vaga."},
+        {"rotulo": "NA PRÁTICA", "texto": "Priorize o que combina com a vaga", "fala": "Destaque só o que conversa com a vaga que você quer.", "apoio": ""}],
        "Currículo bom é o que se lê rápido.\nSalva para revisar o seu.", ["curriculo", "carreira", "vagas", "recolocacao", "dicasdecarreira"]),
     _r("entrevista", "pergunta_recrutador", "Como responder fale sobre você", "Recrutador pergunta: fale sobre você", "você", [
-        {"rotulo": "O QUE ELE QUER SABER", "texto": "Quem é você para esta vaga", "apoio": "Não é a sua história de vida inteira."},
-        {"rotulo": "COMO RESPONDER", "texto": "Presente, passado e foco", "apoio": "Quem você é hoje, o que já fez e o que busca."},
-        {"rotulo": "EVITE", "texto": "Ler o currículo em voz alta", "apoio": ""}],
+        {"rotulo": "O QUE ELE QUER SABER", "texto": "Quem é você para esta vaga", "fala": "Responda pensando no que a vaga precisa ouvir de você.", "apoio": "Não é a sua história de vida inteira."},
+        {"rotulo": "COMO RESPONDER", "texto": "Presente, passado e foco", "fala": "Fale do seu momento atual, do que já fez e do que busca.", "apoio": "Quem você é hoje, o que já fez e o que busca."},
+        {"rotulo": "EVITE", "texto": "Ler o currículo em voz alta", "fala": "Evite repetir o currículo; conte uma história com sentido.", "apoio": ""}],
        "Prepare essa resposta antes da entrevista.\nSalva e treina em voz alta.", ["entrevista", "carreira", "recrutamento", "vagas", "dicasdecarreira"]),
     _r("entrevista", "antes_de", "Preparação para entrevista", "Antes de uma entrevista, faça isto", "entrevista", [
-        {"rotulo": "1", "texto": "Releia a descrição da vaga", "apoio": "Ela mostra o que a empresa procura."},
-        {"rotulo": "2", "texto": "Prepare duas histórias reais", "apoio": "Situações em que você resolveu algo."},
-        {"rotulo": "3", "texto": "Tenha uma pergunta para fazer", "apoio": "Mostra interesse de verdade."}],
+        {"rotulo": "1", "texto": "Releia a descrição da vaga", "fala": "Releia a vaga e anote o que a empresa está pedindo.", "apoio": "Ela mostra o que a empresa procura."},
+        {"rotulo": "2", "texto": "Prepare duas histórias reais", "fala": "Escolha duas situações reais em que você resolveu problemas.", "apoio": "Situações em que você resolveu algo."},
+        {"rotulo": "3", "texto": "Tenha uma pergunta para fazer", "fala": "Leve uma pergunta que mostre interesse pelo dia a dia.", "apoio": "Mostra interesse de verdade."}],
        "Três passos simples para chegar mais seguro.\nSalva para a próxima entrevista.", ["entrevista", "carreira", "vagas", "recolocacao", "dicasdecarreira"]),
     _r("transicao", "pov", "Mudar de área aproveitando habilidades", "POV: você quer mudar de área", "mudar", [
-        {"rotulo": "A VIRADA", "texto": "Você já tem habilidades que servem", "apoio": ""},
-        {"rotulo": "FAÇA ISSO", "texto": "Liste o que você sabe fazer", "apoio": "Pense nas tarefas, não só no cargo."},
-        {"rotulo": "DEPOIS", "texto": "Seu perfil passa a contar essa ponte", "apoio": "Quem lê entende como sua experiência se conecta."}],
+        {"rotulo": "A VIRADA", "texto": "Você já tem habilidades que servem", "fala": "Muitas habilidades que você já tem servem em outra área.", "apoio": ""},
+        {"rotulo": "FAÇA ISSO", "texto": "Liste o que você sabe fazer", "fala": "Liste o que você faz bem, não só o seu cargo anterior.", "apoio": "Pense nas tarefas, não só no cargo."},
+        {"rotulo": "DEPOIS", "texto": "Seu perfil passa a contar essa ponte", "fala": "Mostre no perfil como a sua experiência se conecta à nova área.", "apoio": "Quem lê entende como sua experiência se conecta."}],
        "Mudar de área começa por enxergar o que você já sabe fazer.\nManda para quem está nessa fase.", ["transicaodecarreira", "carreira", "recolocacao", "mudancadecarreira", "dicasdecarreira"]),
     _r("transicao", "lista", "Habilidades que servem em várias áreas", "3 habilidades que servem em qualquer área", "qualquer", [
-        {"rotulo": "1", "texto": "Comunicação clara", "apoio": "Explicar bem uma ideia ajuda em qualquer função."},
-        {"rotulo": "2", "texto": "Organização do próprio trabalho", "apoio": "Prazos e prioridades são universais."},
-        {"rotulo": "3", "texto": "Aprender rápido", "apoio": "Mostre exemplos reais de quando você aprendeu algo novo."}],
+        {"rotulo": "1", "texto": "Comunicação clara", "fala": "Saber explicar uma ideia bem ajuda em qualquer profissão.", "apoio": "Explicar bem uma ideia ajuda em qualquer função."},
+        {"rotulo": "2", "texto": "Organização do próprio trabalho", "fala": "Organizar prazos e prioridades é uma habilidade valorizada em todo lugar.", "apoio": "Prazos e prioridades são universais."},
+        {"rotulo": "3", "texto": "Aprender rápido", "fala": "Dê um exemplo real de quando você aprendeu algo novo.", "apoio": "Mostre exemplos reais de quando você aprendeu algo novo."}],
        "Suas habilidades vão além do cargo.\nSalva e revisa o seu perfil.", ["transicaodecarreira", "habilidades", "carreira", "recolocacao", "dicasdecarreira"]),
     _r("comunicacao", "pare", "Mensagens objetivas no trabalho", "Pare de escrever mensagens longas no trabalho", "longas", [
-        {"rotulo": "FAÇA ASSIM", "texto": "Comece pelo ponto principal", "apoio": "Depois dê o contexto, se precisar."},
-        {"rotulo": "POR QUÊ", "texto": "Texto enorme perde a atenção", "apoio": "Quem lê quer saber o que fazer."},
-        {"rotulo": "HOJE", "texto": "Reescreva a última em duas linhas", "apoio": ""}],
+        {"rotulo": "FAÇA ASSIM", "texto": "Comece pelo ponto principal", "fala": "Comece a mensagem pelo ponto principal, sem rodeios.", "apoio": "Depois dê o contexto, se precisar."},
+        {"rotulo": "POR QUÊ", "texto": "Texto enorme perde a atenção", "fala": "Mensagem longa demais faz a pessoa perder o foco.", "apoio": "Quem lê quer saber o que fazer."},
+        {"rotulo": "HOJE", "texto": "Reescreva a última em duas linhas", "fala": "Pegue a última mensagem e tente resumir em duas linhas.", "apoio": ""}],
        "Mensagem clara economiza tempo de todo mundo.\nSalva e testa hoje.", ["comunicacao", "trabalho", "carreira", "produtividade", "dicasdecarreira"]),
     _r("produtividade", "lista", "Hábitos para fechar o dia com clareza", "3 hábitos para fechar o dia com clareza", "clareza", [
-        {"rotulo": "1", "texto": "Liste o que você concluiu", "apoio": "Ver o que andou ajuda a descansar."},
-        {"rotulo": "2", "texto": "Escolha a prioridade de amanhã", "apoio": "Comece o dia sabendo por onde ir."},
-        {"rotulo": "3", "texto": "Feche as abas e respire", "apoio": "O dia terminou. Deixe o trabalho aí."}],
+        {"rotulo": "1", "texto": "Liste o que você concluiu", "fala": "Anote o que você concluiu hoje antes de encerrar o dia.", "apoio": "Ver o que andou ajuda a descansar."},
+        {"rotulo": "2", "texto": "Escolha a prioridade de amanhã", "fala": "Defina uma prioridade clara para começar o dia seguinte.", "apoio": "Comece o dia sabendo por onde ir."},
+        {"rotulo": "3", "texto": "Feche as abas e respire", "fala": "Feche o trabalho e deixe o descanso acontecer de verdade.", "apoio": "O dia terminou. Deixe o trabalho aí."}],
        "Terminar o dia com clareza muda o seguinte.\nSalva para testar.", ["produtividade", "rotina", "trabalho", "carreira", "dicasdecarreira"]),
     _r("negociacao", "resposta_rapida", "Pedir tempo para avaliar uma proposta", "Posso pedir tempo para pensar na proposta?", "tempo", [
-        {"rotulo": "RESPOSTA CURTA", "texto": "Pode, e é normal", "apoio": "Avaliar com calma faz parte do processo."},
-        {"rotulo": "POR QUÊ", "texto": "Decisão apressada custa caro", "apoio": "Compare rotina e crescimento, não só o valor."},
-        {"rotulo": "DICA", "texto": "Combine um prazo e agradeça", "apoio": "Diga quando vai responder."}],
+        {"rotulo": "RESPOSTA CURTA", "texto": "Pode, e é normal", "fala": "Sim, você pode pedir um tempo para avaliar a proposta.", "apoio": "Avaliar com calma faz parte do processo."},
+        {"rotulo": "POR QUÊ", "texto": "Decisão apressada custa caro", "fala": "Compare a rotina e o crescimento, não só o salário.", "apoio": "Compare rotina e crescimento, não só o valor."},
+        {"rotulo": "DICA", "texto": "Combine um prazo e agradeça", "fala": "Combine uma data para responder e agradeça a confiança.", "apoio": "Diga quando vai responder."}],
        "Pedir tempo é parte da negociação.\nSalva para quando chegar a proposta.", ["negociacao", "carreira", "proposta", "vagas", "dicasdecarreira"]),
     _r("aprendizado", "mito", "Aprender é só fazer cursos?", "Aprender é só fazer cursos? Mito", "Mito", [
-        {"rotulo": "MITO", "texto": "Mais cursos, mais preparo", "apoio": ""},
-        {"rotulo": "VERDADE", "texto": "Prática fixa o que o curso ensina", "apoio": "Sem aplicar, o conteúdo se perde."},
-        {"rotulo": "NA PRÁTICA", "texto": "Aplique algo pequeno nesta semana", "apoio": ""}],
+        {"rotulo": "MITO", "texto": "Mais cursos, mais preparo", "fala": "Fazer muitos cursos não garante que você está preparado.", "apoio": ""},
+        {"rotulo": "VERDADE", "texto": "Prática fixa o que o curso ensina", "fala": "É praticando que o conteúdo do curso realmente fica.", "apoio": "Sem aplicar, o conteúdo se perde."},
+        {"rotulo": "NA PRÁTICA", "texto": "Aplique algo pequeno nesta semana", "fala": "Escolha algo pequeno do curso e aplique nesta semana.", "apoio": ""}],
        "Estudar e praticar andam juntos.\nSalva e escolha o que aplicar.", ["aprendizado", "carreira", "desenvolvimento", "estudos", "dicasdecarreira"]),
 ]
 
