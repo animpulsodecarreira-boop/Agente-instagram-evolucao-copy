@@ -63,7 +63,7 @@ def _hook_html(gancho, destaque):
 # Pool de animações do estilo "palco": a cada Reel novo o robô sorteia uma ao acaso. Para colocar
 # novas animações (as que o Claude vai implementar depois), crie o render correspondente e cadastre
 # aqui; a variante ainda não implementada cai no fallback "plano".
-ANIMACOES_PALCO = ["plano"]
+ANIMACOES_PALCO = ["plano", "cena_passos_mascote", "cena_pergunta_mascote"]
 
 
 def escolher_animacao(rng=None):
@@ -398,10 +398,56 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
 '''
 
 
+def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None):
+    """Renderiza uma cena standalone enviada como arquivo HTML (ex.: as que o Claude entregou) e devolve
+    (frames, duracao, dados da cena). A timeline da cena vem dela mesma (window.DURATION / window.seek)."""
+    html = Path(arquivo).read_text(encoding="utf-8")
+    workdir = Path(workdir).resolve()
+    workdir.mkdir(parents=True, exist_ok=True)
+    f = workdir / "cena.html"
+    f.write_text(html, encoding="utf-8")
+    frames = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--allow-file-access-from-files"])
+        pg = browser.new_page(viewport={"width": 1080, "height": 1920})
+        erros = []
+        pg.on("pageerror", lambda e: erros.append(str(e)[:200]))
+        pg.goto(f"file://{f}")
+        pg.wait_for_timeout(500)
+        if erros:
+            browser.close()
+            raise RuntimeError("erro no cenário da cena: " + erros[0])
+        dur = float(pg.evaluate("window.DURATION") or 20.0)
+        n = int(round((dur + 0.4) * FPS))
+        if capa:
+            try:
+                pg.evaluate(f"window.seek({max(1.0, dur - 0.6):.3f})")
+                Path(capa).parent.mkdir(parents=True, exist_ok=True)
+                pg.screenshot(path=str(capa))
+            except Exception as e:
+                print(f"[reel-palco] não consegui gerar a capa: {e}", flush=True)
+        for i in range(n):
+            pg.evaluate(f"window.seek({i / FPS:.4f})")
+            fp = workdir / f"q{i:04d}.jpg"
+            pg.screenshot(path=str(fp), type="jpeg", quality=90)
+            frames.append((fp, 1 / FPS))
+        if erros:
+            browser.close()
+            raise RuntimeError("erro no cenário da cena: " + erros[0])
+        browser.close()
+    f.unlink(missing_ok=True)
+    print(f"[reel-palco] cena {nome}: {len(frames)} quadros, {dur:.0f}s de vídeo", flush=True)
+    return frames, dur, {"voz": None, "total": dur, "beats": []}
+
+
 def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None, animacao: str = "plano"):
     """Renderiza o Reel e devolve ([(quadro, segundos)], segundos totais, dados da cena).
     `animacao` escolhe qual variante do palco renderizar; sem ela, sorteia do pool."""
     roteiro = limpar_campos_formato(roteiro, formato)
+    if animacao == "cena_passos_mascote":
+        return _render_cena("cena_passos_mascote", Path(ASSETS) / "reel_cena_passos_mascote.html", workdir, capa, mostrar_link, audios)
+    if animacao == "cena_pergunta_mascote":
+        return _render_cena("cena_pergunta_mascote", Path(ASSETS) / "reel_cena_pergunta_mascote.html", workdir, capa, mostrar_link, audios)
     if animacao and animacao != "plano":
         print(f"[reel-palco] animacao '{animacao}' ainda nao implementada; usando a 'plano'", flush=True)
         animacao = "plano"
