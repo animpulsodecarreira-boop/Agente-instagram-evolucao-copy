@@ -12,6 +12,7 @@ Se algo falhar aqui, o chamador cai no Reel de gancho (reel_gancho.py), que é m
 import hashlib
 import html
 import json
+import random
 import re
 from pathlib import Path
 
@@ -57,6 +58,17 @@ def _hook_html(gancho, destaque):
     if d:
         s = re.sub(re.escape(html.escape(d)), lambda m: f'<span class="u">{m.group(0)}</span>', s, count=1, flags=re.I)
     return s
+
+
+# Pool de animações do estilo "palco": a cada Reel novo o robô sorteia uma ao acaso. Para colocar
+# novas animações (as que o Claude vai implementar depois), crie o render correspondente e cadastre
+# aqui; a variante ainda não implementada cai no fallback "plano".
+ANIMACOES_PALCO = ["plano"]
+
+
+def escolher_animacao(rng=None):
+    """Sorteia a animação do palco para este Reel a partir do pool (aleatório por padrão)."""
+    return (rng or random).choice(ANIMACOES_PALCO)
 
 
 def _palavras(texto, ini, fim):
@@ -386,9 +398,13 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
 '''
 
 
-def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None):
-    """Renderiza o Reel e devolve ([(quadro, segundos)], segundos totais, dados da cena)."""
+def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None, animacao: str = "plano"):
+    """Renderiza o Reel e devolve ([(quadro, segundos)], segundos totais, dados da cena).
+    `animacao` escolhe qual variante do palco renderizar; sem ela, sorteia do pool."""
     roteiro = limpar_campos_formato(roteiro, formato)
+    if animacao and animacao != "plano":
+        print(f"[reel-palco] animacao '{animacao}' ainda nao implementada; usando a 'plano'", flush=True)
+        animacao = "plano"
     dados = montar_dados(roteiro, mostrar_link, audios)
     seed = int(hashlib.sha1(clean(roteiro["gancho"]).encode()).hexdigest()[:6], 16) % 997 + 3
     pagina = (TEMPLATE.replace("__FONTDIR__", str(ASSETS)).replace("SEED", str(seed))

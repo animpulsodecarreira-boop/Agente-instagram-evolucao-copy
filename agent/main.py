@@ -490,9 +490,10 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
                 print(tg.redact(traceback.format_exc()), file=sys.stderr)
                 audios, narr = None, "sem narração: " + tg.redact(str(e))[:140]
         try:
-            from .reel_palco import render_reel_palco
+            from .reel_palco import escolher_animacao, render_reel_palco
             frames, _seg, dados = render_reel_palco(roteiro, formato, frames_dir, capa=out / "reel_capa.png",
-                                                    mostrar_link=mostrar_link, audios=audios)
+                                                    mostrar_link=mostrar_link, audios=audios,
+                                                    animacao=os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao())
             _log(f"{len(frames)} quadros prontos (palco); montando o vídeo")
             try:
                 make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True,
@@ -1001,6 +1002,10 @@ def cmd_poll(_args):
             elif cb:
                 action, _, post_id = data.partition(":")
                 print(f"[poll] toque encontrado: ação={action} post={post_id}")
+                try:
+                    tg.dismiss(chat, msg.get("message_id"), cb_id=cb.get("id"))
+                except Exception as e:
+                    print(f"[poll] falha ao remover os botoes na hora do toque {uid}: {e}")
                 if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
                     print(f"[poll] ação desconhecida: {action!r}")
                 else:

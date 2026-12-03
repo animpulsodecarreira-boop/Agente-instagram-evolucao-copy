@@ -148,6 +148,23 @@ def mark_message(chat, message_id, text):
     notify(text)
 
 
+def dismiss(chat, message_id, cb_id=None, text=None):
+    """Some os botões da mensagem na hora em que o toque é tratado: responde o callback e remove o
+    reply_markup (editMessageReplyMarkup). Se a edição falhar, loga; o _report tenta de novo depois."""
+    if cb_id:
+        try:
+            _call("answerCallbackQuery", json={"callback_query_id": cb_id, "text": text or ""})
+        except Exception:
+            pass  # o Telegram recusa respostas a toques antigos; isso não pode travar o fluxo
+    if chat is None or message_id is None:
+        return
+    try:
+        _call("editMessageReplyMarkup", json={"chat_id": chat, "message_id": message_id,
+                                              "reply_markup": {"inline_keyboard": []}})
+    except Exception as e:
+        print(f"[telegram] não consegui remover os botões na hora ({redact(e)})")
+
+
 def webhook_info():
     return _call("getWebhookInfo", json={})
 
