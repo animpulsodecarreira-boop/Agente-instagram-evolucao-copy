@@ -19,10 +19,10 @@ COLORS = {
 
 # ---------- Funil (inspirado no 4-4-4) ----------
 FUNNEL = {
-    "topo": "Atrai gente nova, sem pedir nada. CTA: comentar QUERO / salvar / compartilhar.",
-    "meio": "Mostra bastidores, método e dia a dia da consultoria. CTA: chamar na DM.",
-    "fundo": "Mostra o que a consultoria vende e a oferta. CTA: acessar o link na bio.",
-    "leve": "Fim de semana: conteúdo leve, descontraído e fora da bolha da carreira. Sem venda, sem link na bio e sem palavra-chave de oferta. CTA: interação (comentar, marcar alguém, salvar para a segunda).",
+    "topo": "Atrai gente nova, sem pedir nada. CTA: salvar, mandar para quem precisa ou seguir.",
+    "meio": "Mostra bastidores, método e dia a dia da consultoria. CTA: salvar, mandar para quem precisa ou seguir.",
+    "fundo": "Mostra o que a consultoria vende e a oferta. CTA: acessar o link na bio ou salvar para depois.",
+    "leve": "Fim de semana: conteúdo leve, descontraído e fora da bolha da carreira. Sem venda, sem link na bio e sem palavra-chave de oferta. CTA: interação (marcar alguém, salvar para a segunda, mandar para quem precisa).",
 }
 # Missão de cada tipo de post (o que a pessoa precisa saber depois de ver)
 MISSIONS = {
@@ -211,7 +211,7 @@ FORMATS = {
                    plano="cover; 1 slide 'content' sobre para quem é; 1 slide 'list' com o que a pessoa recebe; 1 slide 'content' de como funciona; cta com link na bio"),
     # ---- modo leve (fim de semana) ----
     "time_quiz": dict(funnels=["leve"], nome="Você é do time...? (quiz de personalidade profissional)",
-                      plano="cover em forma de pergunta 'Você é do time...?'; 3 a 4 slides 'content' (um 'time' por slide, com título engraçado e 1 a 2 frases descrevendo a mania); cta pedindo para comentar qual time a pessoa é"),
+                      plano="cover em forma de pergunta 'Você é do time...?'; 3 a 4 slides 'content' (um 'time' por slide, com título engraçado e 1 a 2 frases descrevendo a mania); cta para marcar alguém do mesmo time ou salvar para conferir depois"),
     "mitos_trabalho": dict(funnels=["leve"], nome="Mitos engraçados do mundo do trabalho",
                            plano="cover; 3 slides 'versus' (left = o mito, right = a realidade, com humor suave; left_label 'O MITO' e right_label 'A REALIDADE'); 1 slide 'quote' com uma conclusão leve; cta"),
     "primeira_semana": dict(funnels=["leve"], nome="Coisas que ninguém avisa na primeira semana de um trabalho novo",
@@ -240,29 +240,29 @@ HOOKS = [
 
 CTAS = {
     "topo": [
-        "convidar a comentar a palavra-chave {kw}",
         "convidar a salvar para consultar na hora de aplicar a dica",
         "convidar a mandar o post para alguém que está buscando recolocação",
-        "fazer uma pergunta que a pessoa responde nos comentários (ex.: qual é a sua maior dúvida sobre o tema?)",
         "convidar a seguir o perfil para a próxima dica",
+        "fazer uma pergunta curta sobre o tema, sem oferecer nada em troca (ex.: qual é a sua maior dúvida sobre o tema?)",
     ],
     "meio": [
-        "convidar a mandar uma DM com a palavra {kw}",
+        "convidar a salvar para revisar quando precisar",
+        "convidar a mandar para alguém que está passando pela mesma situação",
+        "convidar a seguir o perfil para ver os bastidores",
         "convidar a responder o story do dia",
-        "convidar a comentar a dúvida para virar tema de um próximo post",
     ],
     "fundo": [
         "apontar o link na bio para o diagnóstico",
-        "convidar a comentar {kw} para receber o diagnóstico",
-        "convidar a mandar DM com a palavra {kw}",
+        "convidar a salvar para quando quiser dar o próximo passo",
+        "convidar a mandar para alguém que pode se interessar",
     ],
     "leve": [
-        "pedir para comentar qual opção ou time a pessoa é",
         "convidar a marcar ou mandar para um colega que se identifica",
         "perguntar o que a pessoa vai fazer no fim de semana",
         "convidar a salvar para ler na segunda-feira",
-        "pedir uma palavra que resuma a semana da pessoa",
-        "convidar a contar nos comentários a situação mais engraçada que já viveu no trabalho (sem citar empresas ou pessoas)",
+        "convidar a seguir para mais conteúdo leve",
+        "convidar a mandar para alguém que precisa de uma pausa",
+        "convidar a salvar para ver depois com calma",
     ],
 }
 # ---------- Modo leve (fim de semana) ----------

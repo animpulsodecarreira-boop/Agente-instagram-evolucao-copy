@@ -18,6 +18,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from .config import ASSETS, LINK_LABEL
+from .estilo import avisos_cta
 from .render_v2 import clean
 from .reel_gancho import limpar_campos_formato
 
@@ -135,10 +136,15 @@ def _duracoes(cenas, chamada, gancho, com_apoio):
     return hook, beats, cta
 
 
+def _chamada_segura(texto):
+    """Roteiro antigo com chamada de palavra-chave não volta a publicar: troca por uma ação simples."""
+    return "Salva para conferir depois." if avisos_cta(texto) else texto
+
+
 def montar_dados(roteiro, mostrar_link=False, audios=None):
     if audios:
         return _montar_narrado(roteiro, mostrar_link, audios)
-    gancho, chamada = _t(roteiro["gancho"]), _t(roteiro["chamada"])
+    gancho, chamada = _t(roteiro["gancho"]), _chamada_segura(_t(roteiro["chamada"]))
     cenas = [c for c in roteiro["cenas"] if _t(c.get("texto"))]
     com_apoio = True
     hook, beats, cta = _duracoes(cenas, chamada, gancho, com_apoio)
@@ -192,9 +198,11 @@ def _montar_narrado(roteiro, mostrar_link, audios):
     """Linha do tempo guiada pela voz: cada cena dura o que o clipe de voz dura (mais uma pausa), e as legendas seguem a fala.
     No modo narrado o cartão mostra só rótulo + texto: o apoio fica no modo sem voz, para o olho não ler o que o ouvido já ouve."""
     from .narracao import falas
-    ft = falas(roteiro)
+    rr = dict(roteiro)
+    rr["chamada"] = _chamada_segura(_t(roteiro["chamada"]))
+    ft = falas(rr)
     cenas = [c for c in roteiro["cenas"] if _t(c.get("texto"))]
-    gancho, chamada = _t(roteiro["gancho"]), _t(roteiro["chamada"])
+    gancho, chamada = _t(roteiro["gancho"]), _chamada_segura(_t(roteiro["chamada"]))
     hc = audios["hook"]
     hook = max(2.4, round(0.15 + hc["dur"] + 0.4, 2))
     voz, caps, out_beats, t = [{"path": str(hc["path"]), "t0": 0.15}], [], [], hook

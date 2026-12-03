@@ -14,7 +14,8 @@ import json
 import random
 import re
 
-from .config import BANNED_PHRASES, FUNNEL, KEYWORDS, MISSIONS, PILLARS
+from .config import BANNED_PHRASES, FUNNEL, MISSIONS, PILLARS
+from .estilo import avisos_cta
 from .generate import _lru, hist_for, load_history, pick_angle, pick_pillar, pick_theme, pick_variant
 from .reel_gancho import FORMATOS as MODELOS_BASE
 from .reel_gancho import SYSTEM as SYSTEM_BASE
@@ -85,11 +86,12 @@ EXEMPLOS = {   # um exemplo completo de cada modelo: serve de molde de tom e tam
         {"rotulo": "DICA", "texto": "Combine um prazo e agradeça", "apoio": ""}]},
 }
 
-# chamadas finais prontas (o Gemini não escreve a chamada). {kw} = palavra-chave rotativa de config.KEYWORDS
+# chamadas finais prontas (o Gemini não escreve a chamada): sempre uma ação simples, sem troca de comentário por algo
 CHAMADAS = {
-    "topo": ["Salva para consultar depois", "Segue para mais dicas de carreira", "Comenta {kw} e eu te mando", "Manda para quem precisa ver"],
-    "meio": ["Chama na DM com {kw}", "Quer ver como funciona? Chama na DM"],
-    "fundo": ["Diagnóstico gratuito no link da bio"],
+    "topo": ["Salva para consultar depois", "Segue para mais dicas de carreira", "Manda para quem precisa ver",
+             "Salva para ver quando precisar", "Envia para quem precisa saber"],
+    "meio": ["Manda para quem está passando por isso", "Salva para revisar depois", "Segue para ver os bastidores"],
+    "fundo": ["Diagnóstico gratuito no link da bio", "Salva para quando quiser dar o próximo passo"],
 }
 MOSTRAR_LINK = {"topo": False, "meio": False, "fundo": True}   # botão "Link na bio" no fim do vídeo
 
@@ -97,8 +99,9 @@ SYSTEM_DIRETO = SYSTEM_BASE + """
 
 Neste pedido você PREENCHE LACUNAS de um modelo pronto: siga a estrutura, escolha UM molde de gancho e complete as lacunas com o
 assunto do dia. Não invente formato novo. A chamada final NÃO é sua tarefa (o sistema coloca). Escreva também o campo "tema"
-(uma frase curta que descreve o assunto do vídeo), a "legenda" (2 ou 3 linhas curtas; a última convida a salvar ou comentar,
-sem promessa de resultado) e de 5 a 8 hashtags em português, sem espaços.
+(uma frase curta que descreve o assunto do vídeo), a "legenda" (2 ou 3 linhas curtas; a última convida a salvar, mandar
+para quem precisa ou seguir, sem promessa de resultado e sem pedir comentário em troca de nada) e de 5 a 8 hashtags em português,
+sem espaços.
 
 Em cada cena, além de rotulo, texto e apoio, escreva "fala": a frase que o narrador diz em voz alta, em português falado, com
 8 a 14 palavras. Ela deve responder ao gancho e desenvolver a ideia do cartão, reformulando o "texto" com outras palavras, sem
@@ -191,10 +194,8 @@ def _seed(post_id):
 
 
 def chamada_final(etapa, post_id):
-    kws = KEYWORDS or ["QUERO"]
     rnd = random.Random(_seed(post_id))
-    texto = rnd.choice(CHAMADAS.get(etapa) or CHAMADAS["topo"]).replace("{kw}", rnd.choice(kws))
-    return texto
+    return rnd.choice(CHAMADAS.get(etapa) or CHAMADAS["topo"])
 
 
 PALAVRAS_FRACAS = {"para", "como", "mais", "menos", "seus", "suas", "isso", "esse", "essa", "este", "esta", "você", "voce", "faça",
@@ -224,6 +225,9 @@ def _valida_extra(r):
     for frase in BANNED_PHRASES:
         if frase and frase.lower() in tudo.lower():
             return f"frase proibida: {frase}"
+    avisos = avisos_cta(tudo)
+    if avisos:
+        return "chamada proibida: " + ", ".join(avisos)
     return None
 
 

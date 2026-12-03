@@ -3,6 +3,32 @@
 Para ajustar o jeito de escrever do agente, edite os textos abaixo (é o que o Gemini lê antes de escrever cada post, Reel e roteiro).
 Os exemplos "fraco / melhor" servem só de tom: o Gemini é instruído a não copiar as frases nem o assunto.
 """
+import re
+
+# Chamadas proibidas em QUALQUER post: pedir comentário/palavra-chave em troca de envio, DM, material ou diagnóstico.
+PROIBICOES_CTA = [
+    (r"(?i)\bcoment(?:a|e|em|ar)\b.{0,90}\b(mando|mande|envio|envie|mostro|passo|receber|receba|ganha|ganhar|link|dm|direct|material|diagn[oó]stico|crit[eé]rios|checklist)\b",
+     "comentário em troca de algo"),
+    (r"(?i:\bcoment(?:a|e|em|ar)\b).{0,30}\b[A-Z]{3,}\b(?!\s+ou\b)", "palavra-chave nos comentários"),
+    (r"(?i)\b(cham\w*|mand\w*|envi\w*)\b.{0,30}\b(dm|direct)\b.{0,40}\b[A-Z]{2,}\b", "palavra-chave na DM"),
+    (r"(?i)\b(mand\w*|envi\w*|escrev\w*|deix\w*)\b.{0,40}\bpalavra\b.{0,20}\b[A-Z]{2,}\b"
+     r".{0,90}\b(coment[aá]rios?|dm|direct|receber|receba|envio|mando|diagn[oó]stico|material)\b",
+     "palavra-chave em troca de algo"),
+]
+
+
+def avisos_cta(texto):
+    """Devolve os motivos pelos quais a chamada é inadmissível; lista vazia se for uma chamada simples."""
+    return [rotulo for padrao, rotulo in PROIBICOES_CTA if re.search(padrao, texto or "")]
+
+
+REGRAS_CTA = """
+
+CHAMADA FINAL (obrigatório em posts, Reels e roteiros): nunca peça para a pessoa comentar uma palavra, sigla ou frase para
+receber algo depois. Nada de "Comenta X e eu te mando", "comente X para receber", "chama na DM com X", material, diagnóstico
+ou link em troca de comentário. A chamada é uma ação simples e sem condição: mandar para quem precisa saber, salvar para
+conferir depois, seguir para mais dicas, marcar alguém ou fazer uma pergunta curta sem prometer nada em troca.
+"""
 
 GUIA_POSTS = """
 
@@ -21,9 +47,9 @@ de palestra ou de redação escolar, reescreva.
 6. Corte enchimento e clichês: "faz parte da rotina profissional", "é universal", "primeiro passo para", "energia renovada",
    "exercício de paciência", "muita estrada pela frente", "evita mal-entendidos", "clareza e profissionalismo", "alinhar
    expectativas", "no mundo atual", "costuma ser", "existe um fenômeno".
-7. O fechamento é uma pergunta específica e fácil de responder (ex.: "Que horas a sua quarta-feira vira sexta?") ou nenhum
-   fechamento. Não use "marque nos comentários aquele amigo que..." nem "mande este post para alguém que..." (varie; essas
-   fórmulas cansam).
+7. O fechamento é uma ação simples e sem condição: mandar para quem precisa ver, salvar para conferir depois, seguir para mais
+   dicas ou uma pergunta específica e fácil de responder (ex.: "Que horas a sua quarta-feira vira sexta?"). Varie entre essas
+   ações e nunca peça comentário em troca de algo.
 8. Coerência: o gancho, o desenvolvimento e o fechamento falam do MESMO assunto e do mesmo tipo de situação (prazo de trabalho
    não vira proposta de emprego). Antes de responder, releia e confira.
 9. Assuntos técnicos e afirmações científicas (leis, direitos, prazos legais, valores, saúde, psicologia, neurociência,
@@ -40,7 +66,7 @@ Fraco: "Conversar sobre prazos e limites faz parte da rotina profissional e evit
 Melhor: "Recebeu um prazo apertado? Antes de dizer sim, pergunte: para quando exatamente, e o que pode ficar para depois?"
 Fraco: "Tentar render algo produtivo nesse momento costuma ser um exercício de paciência com a própria atenção."
 Melhor: "Sexta à tarde, deixe para o que pede pouco foco: organizar a caixa de entrada, planejar a semana, responder o que ficou pendente."
-"""
+""" + REGRAS_CTA
 
 GUIA_REEL = """
 
@@ -53,7 +79,7 @@ uma informação nova: não repita a mesma ideia com outras palavras nem expliqu
 Nada de afirmação científica ou técnica de que você não tenha certeza (ex.: "o cérebro desliga"): diga o que fazer, não o
 porquê biológico. Não incentive a pessoa a não trabalhar.
 Exemplo de tom (não copie): fraco "Alinhar expectativas evita sobrecarga depois"; melhor "Diga o que dá para entregar e até quando".
-"""
+""" + REGRAS_CTA
 
 # expressões que a revisão aponta (só avisa; não troca nada). (padrão, rótulo)
 EXPRESSOES_DE_MANUAL = [

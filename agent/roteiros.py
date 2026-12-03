@@ -18,7 +18,8 @@ import requests
 
 from . import telegram_io as tg
 from .estilo import GUIA_REEL
-from .config import BANNED_PHRASES, BRAND_NAME, GEMINI_MODELS, HISTORY_FILE, KEYWORDS, PILLARS
+from .config import BANNED_PHRASES, BRAND_NAME, GEMINI_MODELS, HISTORY_FILE, PILLARS
+from .estilo import avisos_cta
 from .generate import API, _extract
 
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -57,7 +58,7 @@ SYSTEM = SYSTEM + GUIA_REEL   # guia de voz da marca (estilo.py)
 ITEM = {"type": "OBJECT", "properties": {
     "tema": {"type": "STRING"}, "gancho": {"type": "STRING"}, "texto_na_tela": {"type": "STRING"},
     "ponto1": {"type": "STRING"}, "ponto2": {"type": "STRING"}, "fecho": {"type": "STRING"},
-    "palavra_chave": {"type": "STRING"}, "chamada": {"type": "STRING"}, "seu_toque": {"type": "STRING"},
+    "chamada": {"type": "STRING"}, "seu_toque": {"type": "STRING"},
     "legenda": {"type": "STRING"}, "hashtags": {"type": "ARRAY", "items": {"type": "STRING"}},
 }, "required": ["tema", "gancho", "texto_na_tela", "ponto1", "ponto2", "fecho", "chamada", "legenda"]}
 SCHEMA = {"type": "OBJECT", "properties": {"roteiros": {"type": "ARRAY", "items": ITEM}}, "required": ["roteiros"]}
@@ -161,6 +162,9 @@ def validar(r):
         return "gancho longo demais"
     if not 35 <= _palavras(r) <= 140:
         return f"tamanho fora do esperado ({_palavras(r)} palavras)"
+    avisos = avisos_cta(" ".join(_limpo(r.get(k)) for k in ("chamada", "fecho", "legenda")))
+    if avisos:
+        return "chamada proibida: " + ", ".join(avisos)
     return None
 
 
@@ -190,13 +194,12 @@ def gerar(qtd=2, hoje=None):
     alvos = list(escolher(qtd, hist, hoje))
     estilos = _estilos(qtd, hist)
     recentes = [i["tema"] for i in hist["itens"][-20:] if i.get("tema")]
-    chaves = random.sample(KEYWORDS, min(qtd, len(KEYWORDS)))
     pedidos = "\n".join(
         f"{n}. Pilar: {PILLARS[p]['nome']} ({PILLARS[p].get('descricao', '')}). Ângulo obrigatório: {a}. "
-        f"Estilo do gancho: {estilos[n - 1]}. Palavra-chave da chamada final: {chaves[n - 1]}."
+        f"Estilo do gancho: {estilos[n - 1]}."
         for n, (p, a) in enumerate(alvos, 1))
     prompt = (f"Escreva {qtd} roteiros diferentes entre si, um para cada pedido abaixo, na mesma ordem.\n{pedidos}\n\n"
-              "A chamada (campo chamada) é uma frase curta de fala que convida a comentar a palavra-chave, sem promessa de resultado. "
+              "A chamada (campo chamada) é uma frase curta de fala convidando a salvar, mandar para quem precisa ou seguir, sem pedir comentário em troca de nada. "
               "O campo seu_toque é uma pergunta curta que ajuda quem grava a encaixar uma experiência REAL sua (não invente nada). "
               "A legenda tem 2 ou 3 linhas curtas, e hashtags são de 3 a 5, em português, sem espaços.\n"
               + ("Assuntos já usados nos últimos roteiros (não repita): " + "; ".join(recentes) if recentes else ""))

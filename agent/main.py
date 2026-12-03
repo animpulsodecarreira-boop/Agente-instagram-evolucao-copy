@@ -43,13 +43,13 @@ MOCK = {
         {"kind": "versus", "title": "Como escrever o seu título", "left": "Analista Administrativo", "right": "Analista Administrativo | Rotinas financeiras e processos"},
         {"kind": "list", "title": "3 ajustes rápidos no Sobre", "items": ["Diga quem você é em uma frase", "Mostre no que você é bom", "Feche com o tipo de oportunidade que busca"]},
         {"kind": "quote", "title": "Recrutador não lê o perfil. Ele escaneia.", "body": "Nos primeiros segundos, o título decide se ele continua."},
-        {"kind": "cta", "title": "Quer saber o que está enfraquecendo o seu LinkedIn?", "body": "Comenta QUERO que eu te mostro o que observar.\n\nSalva e manda para quem precisa."},
+        {"kind": "cta", "title": "Quer saber o que está enfraquecendo o seu LinkedIn?", "body": "Salva para conferir depois.\n\nManda para quem precisa ver."},
     ],
     "stories": [
         {"kind": "riscar", "title": "Título do LinkedIn", "antes": "Analista Administrativo",
          "depois": "Analista Administrativo | Rotinas financeiras e processos"},
     ],
-    "caption": "Seu LinkedIn diz o que você faz? 👀\n\nDesliza e confere.\n\nComenta QUERO e salva este post.",
+    "caption": "Seu LinkedIn diz o que você faz? 👀\n\nDesliza e confere.\n\nSalva este post e manda para quem precisa.",
     "hashtags": ["#LinkedIn", "#Carreira", "#PosicionamentoProfissional"],
 }
 

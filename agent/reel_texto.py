@@ -11,6 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from .config import ASSETS, LINK_LABEL
+from .estilo import avisos_cta
 from .render_v2 import STORY_FIT_JS, STORY_JS, THEMES, clean, css
 
 MAX_TOTAL = 40.0        # segundos: acima disso o robô acelera a leitura, enxuga frases e tira cenas do miolo
@@ -222,7 +223,10 @@ def slides_from_caption(caption, topic=""):
     slides = [{"kind": "cover", "title": paras[0]}]
     if len(paras) > 1:
         slides += [{"kind": "content", "title": "", "body": p} for p in paras[1:-1]]
-        slides.append({"kind": "cta", "title": "", "body": paras[-1]})
+        fecho = paras[-1]
+        if avisos_cta(fecho):   # post antigo com chamada de palavra-chave: troca por uma ação simples
+            fecho = "Salva para conferir depois."
+        slides.append({"kind": "cta", "title": "", "body": fecho})
     return slides
 
 

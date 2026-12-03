@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .estilo import GUIA_POSTS
+from .estilo import GUIA_POSTS, avisos_cta
 from .config import (BANNED_PHRASES, BRAND_NAME, CTAS, FORMATS, FUNNEL, GEMINI_MODELS, HISTORY_FILE, HOOKS,
                      KEYWORDS, MAX_HASHTAGS, MAX_SLIDES, MIN_SLIDES, MISSIONS, OFFER, STORY_FORMATS, STORY_MODES,
                      STORY_MODE_TEXT, THEMES, PILLARS, LEVE_BANNED, LEVE_HOOKS, LEVE_THEMES)
@@ -25,7 +25,7 @@ MODO LEVE (quando a etapa do funil for LEVE, aos fins de semana): tom de convers
 sem jargão de carreira. NÃO venda nada: nada de diagnóstico, consultoria, link na bio, palavra-chave de oferta nem LinkedIn.
 Nunca faça piada com quem está desempregado ou buscando recolocação, com grupos de pessoas, com cargos ou com empresas reais;
 sem estereótipos. Sem estatísticas, estudos, livros, filmes ou autores citados. O objetivo é identificação, um sorriso e conversa.
-No modo leve o CTA é só interação (comentar, marcar alguém, salvar para a segunda).
+No modo leve o CTA é só interação (marcar alguém, salvar para a segunda, mandar para quem precisa).
 
 REGRAS DE CONTEÚDO
 - Nunca invente estatísticas, depoimentos, nomes ou resultados. Use só generalizações seguras.
@@ -369,6 +369,8 @@ def validate(post, strict=True, story_kind=None, pillar=None, funnel=None):
         blob = " ".join([post["caption"], sblob] + [x["title"] + " " + x.get("body", "") + " " + x.get("highlight", "") for x in s]).lower()
         hit = [p for p in BANNED_PHRASES if p in blob]
         assert not hit, f"usou fórmulas repetidas: {hit}"
+        avisos = avisos_cta(blob)
+        assert not avisos, f"chamada com troca proibida: {avisos}"
         if funnel == "leve":
             sales = [w for w in LEVE_BANNED if w in blob]
             assert not sales, f"o modo leve não pode citar: {sales}"

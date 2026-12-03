@@ -15,7 +15,7 @@ from pathlib import Path
 import requests
 from playwright.sync_api import sync_playwright
 
-from .estilo import GUIA_REEL
+from .estilo import GUIA_REEL, avisos_cta
 from .config import ASSETS, BANNED_PHRASES, BRAND_NAME, GEMINI_MODELS, LINK_LABEL
 from .generate import API, _extract
 from .reel_texto import rich
@@ -75,7 +75,7 @@ SCHEMA = {"type": "OBJECT", "properties": {
         "rotulo": {"type": "STRING"}, "antes": {"type": "STRING"}, "texto": {"type": "STRING"}, "apoio": {"type": "STRING"},
         "fala": {"type": "STRING"}},
         "required": ["rotulo", "texto", "fala"]}},
-    "chamada": {"type": "STRING"}, "palavra_chave": {"type": "STRING"},
+    "chamada": {"type": "STRING"},
 }, "required": ["gancho", "cenas", "chamada"]}
 
 CSS_G = """
@@ -170,6 +170,9 @@ def validar(r, formato):
             return "campo 'antes' fora do formato antes e depois"
     if not _txt(r.get("chamada")) or _nw(r["chamada"]) > 10:
         return "chamada vazia ou longa demais"
+    avisos = avisos_cta(_txt(r["chamada"]))
+    if avisos:
+        return "chamada proibida: " + ", ".join(avisos)
     return None
 
 
@@ -201,9 +204,10 @@ def criar_roteiro(slides, meta, seed):
     for formato in ordem[:2]:   # se o primeiro formato não passar na validação, tenta o seguinte
         prompt = (f"Formato: {formato}. {FORMATOS[formato]}\n\nTema do post: {_txt(meta.get('topic'))}\n"
                   f"Conteúdo do post (use só isto): {base}\n\n"
-                  "Campos: gancho; destaque (UMA palavra do gancho para realçar em cor); cenas; chamada (convite final curto, "
-                  "ex.: \"Comenta QUERO e eu te mando\" com a palavra-chave em MAIÚSCULAS); palavra_chave (a mesma da chamada). "
-                  "Em cada cena: rotulo, texto (o cartão), apoio (visual, opcional) e fala (o que o narrador diz; não repita o texto).")
+                  "Campos: gancho; destaque (UMA palavra do gancho para realçar em cor); cenas; chamada (convite final curto para "
+                  "mandar para quem precisa, salvar para conferir depois ou seguir para mais dicas; NUNCA peça comentário em troca "
+                  "de nada). Em cada cena: rotulo, texto (o cartão), apoio (visual, opcional) e fala (o que o narrador diz; não "
+                  "repita o texto).")
         r = limpar_campos_formato(_gemini_json(prompt), formato)
         ultimo = validar(r, formato)
         if not ultimo:
