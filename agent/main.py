@@ -23,6 +23,7 @@ import requests
 from . import storage
 from . import telegram_io as tg
 from .config import PILLARS, QUEUE, STATE_FILE, STORY_FORMATS, THEMES
+from .estilo import avisos_cta
 from .generate import generate_post, pick_theme, pick_variant, record_theme, save_history
 from .render_v2 import render_all
 from .video import make_reel_from_frames, make_reel_video, make_story_video
@@ -72,6 +73,36 @@ STORY_SAMPLES = {
 
 def full_caption(post):
     return post["caption"].strip() + "\n\n" + " ".join(post["hashtags"])
+
+
+def _motivos_cta(post_id, meta, tipo="post"):
+    """Chamadas antigas com palavra-chave não podem ser publicadas: o texto já está na mídia renderizada.
+    Devolve os motivos (lista vazia quando a chamada é uma ação simples)."""
+    textos = [meta.get("caption") or ""]
+    if tipo == "reel":
+        arquivo = QUEUE / post_id / "reel_roteiro.json"
+        if arquivo.exists():
+            try:
+                r = json.loads(arquivo.read_text(encoding="utf-8")).get("roteiro") or {}
+                textos.append(r.get("chamada") or "")
+                for c in r.get("cenas") or []:
+                    textos += [c.get("texto") or "", c.get("fala") or ""]
+            except Exception:
+                pass
+    else:
+        arquivo = QUEUE / post_id / "conteudo.json"
+        if arquivo.exists():
+            try:
+                c = json.loads(arquivo.read_text(encoding="utf-8"))
+                for s in c.get("slides") or []:
+                    textos += [str(s.get(k) or "") for k in ("title", "body", "highlight", "note")]
+                    textos += [str(x) for x in (s.get("items") or [])]
+            except Exception:
+                pass
+    motivos = []
+    for t in textos:
+        motivos += avisos_cta(t)
+    return list(dict.fromkeys(motivos))
 
 
 def reel_caption(meta):
@@ -684,6 +715,15 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
             tg.answer(cb_id, "Reel descartado.")
         _report(chat, msg, f"🗑 Reel do post {post_id} descartado. Nada foi publicado.")
         return
+    motivos = _motivos_cta(post_id, meta, "reel")
+    if motivos:
+        meta["reel_status"], meta["reel_erro"] = "rejected", "chamada antiga: " + ", ".join(motivos)
+        _save_meta(meta_file, meta)
+        if cb_id:
+            tg.answer(cb_id, "Chamada antiga: gere outro Reel.")
+        _report(chat, msg, f"🚫 O Reel de {post_id} não foi publicado: a chamada antiga pedia comentário em troca de algo "
+                           f"({', '.join(motivos)}).\nUse 🎞 Criar Reel novamente para gerar um Reel com a chamada nova.")
+        return
     if cb_id:
         tg.answer(cb_id, "Publicando o Reel...")
     if not meta.get("reel_url") and not (QUEUE / post_id / "reel.mp4").exists():
@@ -836,6 +876,15 @@ def process_action(action, post_id, chat=None, msg=None, retry=False, cb_id=None
         print(f"[poll] ação desconhecida para post: {action!r}")
         if cb_id:
             tg.answer(cb_id, "Ação desconhecida.")
+        return
+    motivos = _motivos_cta(post_id, meta, "post")
+    if motivos:
+        meta["status"], meta["erro"] = "rejected", "chamada antiga: " + ", ".join(motivos)
+        _save_meta(meta_file, meta)
+        if cb_id:
+            tg.answer(cb_id, "Chamada antiga: gere outro post.")
+        _report(chat, msg, f"🚫 O post {post_id} não foi publicado: a chamada antiga pedia comentário em troca de algo "
+                           f"({', '.join(motivos)}).\nUse 🔄 Gerar outro para criar um post com a chamada nova.")
         return
     if cb_id:
         tg.answer(cb_id, "Aprovado! Publicando...")
