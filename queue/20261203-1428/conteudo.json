@@ -1,0 +1,41 @@
+{
+  "topic": "Como fechar o dia de trabalho com clareza em vez de exaustão",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Pare de fechar o computador sem saber o que você fez hoje",
+      "body": "Terminar o expediente com a sensação de que o dia sumiu não é normal."
+    },
+    {
+      "kind": "versus",
+      "title": "O fim da tarde de quem vive apagando incêndio",
+      "left": "Fecha o navegador com 40 abas abertas e a caixa de entrada lotada.",
+      "left_label": "JEITO CAÓTICO",
+      "right": "Lista três entregas reais e desliga a máquina sem culpa às 18h.",
+      "right_label": "JEITO CLARO"
+    },
+    {
+      "kind": "versus",
+      "title": "A preparação para o dia seguinte",
+      "left": "Deixa para descobrir o que fazer só quando sentar na cadeira amanhã.",
+      "left_label": "SEM PLANO",
+      "right": "Deixa a primeira tarefa anotada no bloco de notas antes de sair.",
+      "right_label": "COM CLAREZA"
+    },
+    {
+      "kind": "content",
+      "title": "O segredo está em olhar para trás antes de ir",
+      "body": "Cinco minutos para listar o que saiu do papel mudam a forma como você descansa à noite. O cérebro precisa saber que o dia acabou de verdade.",
+      "highlight": "Trabalhar bem inclui saber a hora de parar."
+    },
+    {
+      "kind": "cta",
+      "title": "Qual é a sua maior dificuldade na hora de encerrar o expediente?",
+      "body": "Responde aqui embaixo nos comentários.",
+      "show_link": false
+    }
+  ]
+}

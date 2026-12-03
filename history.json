@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Como transformamos o título e o resumo de um perfil no diagnóstico",
-    "funnel": "meio",
-    "theme": "claro",
-    "variant": 0,
-    "format": "antes_depois",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "QUERO",
-    "cover": "Experiência de sobra nem sempre gera clareza imediata",
-    "opener": "Achar que quanto mais palavras você usar para explicar o seu trabalho, mais inteligente o seu perfil vai parecer é um en",
-    "story_format": "chat",
-    "story_mode": "paralela",
-    "story_title": "Café da tarde"
-  },
-  {
     "topic": "Comparativo prático de perfis e oferta do diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "azul",
@@ -1741,5 +1726,22 @@
     "angle": null,
     "reel_formato": "resposta_rapida",
     "cover": "O que perguntar no fim da entrevista?"
+  },
+  {
+    "topic": "Como fechar o dia de trabalho com clareza em vez de exaustão",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "format": "comparativo",
+    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
+    "cta": "fazer uma pergunta curta sobre o tema, sem oferecer nada em troca (ex.: qual é a sua maior dúvida sobre o tema?)",
+    "keyword": "PERFIL",
+    "cover": "Pare de fechar o computador sem saber o que você fez hoje",
+    "opener": "Computador fechado, luz apagada, mas a cabeça continua na reunião das quatro da tarde. A sensação é de que você correu o",
+    "story_format": "riscar",
+    "story_mode": "acompanha",
+    "story_title": "Anotação de tarefas",
+    "pillar": "produtividade",
+    "angle": "fechar o dia com clareza"
   }
 ]
