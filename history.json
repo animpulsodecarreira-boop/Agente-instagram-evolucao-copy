@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Sinais silenciosos de que o seu LinkedIn precisa de revisão",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 2,
-    "format": "checklist",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "convidar a seguir o perfil para a próxima dica",
-    "keyword": "AJUDA",
-    "cover": "Você já teve a sensação de que o seu perfil profissional não reflete quem você realmente é?",
-    "opener": "Olhar para a própria trajetória com neutralidade é um dos maiores desafios de quem está buscando novos horizontes na car",
-    "story_format": "checklist",
-    "story_mode": "acompanha",
-    "story_title": "Como está o seu perfil hoje?"
-  },
-  {
     "topic": "Como transformamos o título e o resumo de um perfil no diagnóstico",
     "funnel": "meio",
     "theme": "claro",
@@ -1743,6 +1728,16 @@
     "theme": "azul",
     "variant": 2,
     "pillar": "entrevista",
+    "angle": null,
+    "reel_formato": "resposta_rapida",
+    "cover": "O que perguntar no fim da entrevista?"
+  },
+  {
+    "topic": "Perguntas estratégicas para fazer no final de uma entrevista",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "transicao",
     "angle": null,
     "reel_formato": "resposta_rapida",
     "cover": "O que perguntar no fim da entrevista?"

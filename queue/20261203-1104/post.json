@@ -1,0 +1,26 @@
+{
+  "id": "20261203-1104",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 0,
+  "topic": "Perguntas estratégicas para fazer no final de uma entrevista",
+  "caption": "Saber o que perguntar no final da entrevista ajuda a entender se a vaga combina com seu momento. Salve este post e mande para quem vai fazer uma entrevista em breve.\n\n#entrevista #emprego #carreira #recolocacao #processoseletivo #mercadodetrabalho",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "transicao",
+  "angle": null,
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "resposta_rapida",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "cena 3: “tera” não está no dicionário (sugestões: ter, era, teria)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1104/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1104/reel.mp4"
+}
