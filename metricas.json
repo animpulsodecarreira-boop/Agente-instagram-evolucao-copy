@@ -683,6 +683,42 @@
      "total": 18
     }
    }
+  },
+  "2026-12-03": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 60,
+      "NON_FOLLOWER": 295
+     },
+     "total": 356
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 77,
+      "REEL": 317,
+      "STORY": 150
+     },
+     "total": 356
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 42,
+      "NON_FOLLOWER": 141
+     },
+     "total": 183
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 10,
+      "REEL": 182,
+      "STORY": 11
+     },
+     "total": 183
+    }
+   }
   }
  },
  "midias": {
@@ -3749,6 +3785,19 @@
       "total_interactions": 1,
       "views": 28
      }
+    },
+    {
+     "em": "2026-12-03T08:02:49+0000",
+     "idade": 7.52,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 8,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 28
+     }
     }
    ],
    "media_id": "17943945390391659",
@@ -3795,6 +3844,19 @@
       "total_interactions": 1,
       "views": 17
      }
+    },
+    {
+     "em": "2026-12-03T08:02:49+0000",
+     "idade": 6.52,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 17
+     }
     }
    ],
    "media_id": "17923238754465746",
@@ -3815,7 +3877,21 @@
     "topic": "Educativo",
     "variant": 0
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-03T08:02:49+0000",
+     "idade": 2.55,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 7,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 19
+     }
+    }
+   ],
    "media_id": "17954888991057765",
    "permalink": "https://www.instagram.com/p/DgYE5GxGElD/",
    "post_id": "20261130-1539",
