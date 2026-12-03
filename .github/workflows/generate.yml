@@ -1,9 +1,7 @@
 name: Gerar post
 on:
   schedule:
-    - cron: "30 15 * * 1-5"   # 12:30 Brasília, seg a sex -> CARROSSEL (qua = meio, sex = fundo, demais dias = topo)
-    - cron: "30 13 * * 6,0"   # sábado e domingo 10:30 Brasília -> CARROSSEL leve
-    - cron: "0 20 * * 6,0"    # sábado e domingo 17:00 Brasília -> CARROSSEL leve
+    - cron: "0 13 * * *"    # 13:00 Brasília, todos os dias -> CARROSSEL (qua = meio, sex = fundo, sáb/dom = leve, demais = topo)
   workflow_dispatch:
     inputs:
       funnel:
@@ -69,15 +67,15 @@ jobs:
           F="${{ inputs.funnel }}"
           if [ -z "$F" ]; then
             case "${{ github.event.schedule }}" in
-              "30 15 * * 1-5")
-                # os Reels das 08:00 e 18:00 são do workflow "Reel direto" (sempre topo); o carrossel muda de etapa só na quarta e na sexta
+              "0 13 * * *")
+                # Reels das 08:00 e 18:00 são do workflow "Reel direto" (sempre topo); o carrossal do dia: qua=meio, sex=fundo, fim de semana=leve, demais=topo
                 case "$(TZ=America/Sao_Paulo date +%u)" in
                   3) F="meio" ;;
                   5) F="fundo" ;;
+                  6|0) F="leve" ;;
                   *) F="topo" ;;
-                esac ;;
-              "30 13 * * 6,0") F="leve" ;;
-              "0 20 * * 6,0") F="leve" ;;
+                esac
+              ;;
             esac
           fi
           echo "funnel=$F" >> "$GITHUB_OUTPUT"

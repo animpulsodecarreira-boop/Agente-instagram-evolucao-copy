@@ -1,12 +1,10 @@
 name: Monitor e resumo do dia
 on:
   schedule:
-    # conferência 1 hora depois de cada horário de postagem (só avisa se houver problema)
-    - cron: "0 12 * * 1-5"    # 09:00 Brasília -> confere o Reel das 08:00
-    - cron: "30 16 * * 1-5"   # 13:30 Brasília -> confere o carrossel das 12:30
-    - cron: "0 22 * * 1-5"    # 19:00 Brasília -> confere o Reel das 18:00
-    - cron: "30 14 * * 6,0"   # 11:30 Brasília (fim de semana) -> confere o post das 10:30
-    - cron: "0 21 * * 6,0"    # 18:00 Brasília (fim de semana) -> confere o post das 17:00
+    # conferência depois de cada horário de postagem (só avisa se houver problema)
+    - cron: "0 9 * * *"    # 09:00 Brasília -> confere o Reel das 08:00
+    - cron: "30 13 * * *"   # 13:30 Brasília -> confere o carrossal das 13:00
+    - cron: "0 19 * * *"    # 19:00 Brasília -> confere o Reel das 18:00
     # resumo do dia
     - cron: "0 23 * * *"      # 20:00 Brasília, todos os dias
   workflow_dispatch:

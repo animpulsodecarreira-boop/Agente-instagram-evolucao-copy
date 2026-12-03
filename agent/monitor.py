@@ -24,8 +24,8 @@ GITHUB = os.getenv("GITHUB_API_URL", "https://api.github.com")
 
 # (hora, workflow, rótulo). Seg a sex e fim de semana. O "workflow" é o NOME que aparece em Actions.
 SLOTS = {
-    "semana": [("08:00", "Reel direto", "Reel"), ("12:30", "Gerar post", "Carrossel"), ("18:00", "Reel direto", "Reel")],
-    "fim": [("10:30", "Gerar post", "Carrossel leve"), ("17:00", "Gerar post", "Carrossel leve")],
+    "semana": [("08:00", "Reel direto", "Reel"), ("13:00", "Gerar post", "Carrossal"), ("18:00", "Reel direto", "Reel")],
+    "fim": [("08:00", "Reel direto", "Reel"), ("13:00", "Gerar post", "Carrossal leve"), ("18:00", "Reel direto", "Reel")],
 }
 ATRASO_ACEITO = 55    # minutos depois do horário para avisar (o GitHub costuma atrasar agendamentos em alguns minutos)
 ATRASO_JANELA = 150   # a execução tem que ter começado até 150 min depois do horário para contar
