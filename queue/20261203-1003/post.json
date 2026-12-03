@@ -11,7 +11,7 @@
   "stories": 0,
   "pillar": "curriculo",
   "angle": "tamanho e formato",
-  "reel_status": "pending",
+  "reel_status": "published",
   "reel_modo": "direto",
   "reel_formato": "pov",
   "reel_origem": "gemini",
@@ -19,5 +19,7 @@
   "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
   "revisao": [],
   "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1003/reel_capa.png",
-  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1003/reel.mp4"
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261203-1003/reel.mp4",
+  "reel_publish_started_at": "2026-12-03T10:35:28-03:00",
+  "reel_media_id": "18582945919075856"
 }
