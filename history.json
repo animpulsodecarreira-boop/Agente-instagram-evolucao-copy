@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Por que seu perfil atrai curiosos em vez de quem decide contratar",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 1,
-    "format": "pergunta",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "fazer uma pergunta que a pessoa responde nos comentários (ex.: qual é o seu título hoje?)",
-    "keyword": "CHECK",
-    "cover": "Por que seu perfil atrai muitas visitas, mas nenhuma mensagem de quem decide?",
-    "opener": "Muitas pessoas chegam até a nossa consultoria frustradas porque o perfil recebe visitas, mas o chat continua vazio. A qu",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Falar sobre café no trabalho"
-  },
-  {
     "topic": "Sinais silenciosos de que o seu LinkedIn precisa de revisão",
     "funnel": "topo",
     "theme": "escuro",
@@ -1751,5 +1736,15 @@
     "angle": "tamanho e formato",
     "reel_formato": "pov",
     "cover": "POV: seu currículo tem quatro páginas e pouca clareza"
+  },
+  {
+    "topic": "Perguntas finais na entrevista de emprego",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "pillar": "entrevista",
+    "angle": null,
+    "reel_formato": "resposta_rapida",
+    "cover": "O que perguntar no fim da entrevista?"
   }
 ]

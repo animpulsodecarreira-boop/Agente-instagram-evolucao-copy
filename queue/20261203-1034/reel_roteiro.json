@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O que perguntar no fim da entrevista?",
+  "destaque": "fim",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Pergunte sobre os desafios da vaga",
+    "fala": "Mostre interesse real pelos problemas que a empresa precisa resolver agora",
+    "apoio": "Foque no dia a dia da função"
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Demonstra que você entendeu a função",
+    "fala": "Quem faz boas perguntas evita surpresas desagradáveis depois que é contratado",
+    "apoio": "Evite perguntas sobre benefícios logo no início"
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Questione sobre os próximos passos",
+    "fala": "Pergunte qual é o prazo para o retorno do processo seletivo",
+    "apoio": "Anote a resposta para se organizar"
+   }
+  ],
+  "chamada": "Comenta CHECK e eu te mando"
+ }
+}
