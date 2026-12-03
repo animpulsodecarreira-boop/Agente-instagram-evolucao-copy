@@ -72,6 +72,55 @@ def _palavras(texto, ini, fim):
     return out
 
 
+def _palavras_voz(texto, ini, dur, caminho):
+    """Karaokê ancorado na voz: usa os trechos com som do clipe para marcar onde cada palavra começa.
+    As palavras são divididas entre os trechos na proporção da duração de cada um e, dentro dele, pelo tamanho da palavra.
+    Se o clipe não puder ser lido, cai na estimativa por letras."""
+    base = _palavras(texto, 0.0, 1.0)
+    if not base:
+        return []
+    try:
+        from .narracao import _analisa
+        r = _analisa(caminho)
+    except Exception:
+        r = None
+    if not r:
+        return _palavras(texto, ini, ini + max(dur, 0.4))
+    _a, _taxa, _fr, _db, _pico, brutos = r
+    runs = [(i * 0.01, j * 0.01) for i, j in brutos if (j - i) * 0.01 >= 0.1]
+    if not runs:
+        return _palavras(texto, ini, ini + max(dur, 0.4))
+    total_voz = sum(b - a for a, b in runs)
+    pesos = [max(2, len(re.sub(r"\W", "", w["w"]))) + 1 for w in base]
+    soma = float(sum(pesos))
+    cortes, acc = [], 0.0
+    for a, b in runs:
+        acc += b - a
+        cortes.append(acc / total_voz)
+    grupos = [[] for _ in runs]
+    meio = 0.0
+    for i, p in enumerate(pesos):
+        frac = (meio + p / 2) / soma
+        meio += p
+        g = 0
+        while g < len(cortes) - 1 and frac > cortes[g]:
+            g += 1
+        grupos[g].append(i)
+    tempos = [None] * len(base)
+    for g, idxs in enumerate(grupos):
+        if not idxs:
+            continue
+        a, b = runs[g]
+        peso = sum(pesos[i] for i in idxs)
+        t = a
+        for i in idxs:
+            d = (b - a) * pesos[i] / peso
+            tempos[i] = (t, t + d)
+            t += d
+    return [{"w": w["w"], "t0": round(ini + tempos[i][0], 3), "t1": round(ini + tempos[i][1], 3), "hl": w["hl"]}
+            for i, w in enumerate(base)]
+
+
 def _duracoes(cenas, chamada, gancho, com_apoio):
     hook = max(2.2, round(_w(gancho) / 3.8 + 0.9, 2))
     beats = []
@@ -112,15 +161,15 @@ def montar_dados(roteiro, mostrar_link=False, audios=None):
         fim = t + dur - (0.2 if antes else dur * 0.15)
         caps.append({"ini": round(ini - 0.05, 3), "fim": round(t + dur, 3), "words": _palavras(texto, ini, max(fim, ini + 0.8))})
         t += dur
-    out_cta = {"t0": round(t, 3), "t1": round(t + cta, 3)}
+    out_cta = {"t0": round(t, 3), "t1": round(t + cta, 3), "texto": chamada}
     caps.append({"ini": round(t + 0.1, 3), "fim": out_cta["t1"], "words": _palavras(chamada, t + 0.2, t + cta - 0.3)})
     return {"hook": {"html": _hook_html(gancho, roteiro.get("destaque", "")), "dur": hook}, "beats": out_beats, "cta": out_cta,
             "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link), "link_label": LINK_LABEL}
 
 
-def _blocos(texto, ini, dur):
+def _blocos(texto, ini, dur, caminho=None):
     """Legendas de narração em karaokê: blocos de até 6 palavras, quebrando na pontuação, cada palavra no ritmo da voz."""
-    ps = _palavras(texto, ini, ini + max(dur, 0.4))
+    ps = _palavras_voz(texto, ini, dur, caminho) if caminho else _palavras(texto, ini, ini + max(dur, 0.4))
     blocos, cur = [], []
     for w in ps:
         cur.append(w)
@@ -145,7 +194,7 @@ def _montar_narrado(roteiro, mostrar_link, audios):
     from .narracao import falas
     ft = falas(roteiro)
     cenas = [c for c in roteiro["cenas"] if _t(c.get("texto"))]
-    gancho = _t(roteiro["gancho"])
+    gancho, chamada = _t(roteiro["gancho"]), _t(roteiro["chamada"])
     hc = audios["hook"]
     hook = max(2.4, round(0.15 + hc["dur"] + 0.4, 2))
     voz, caps, out_beats, t = [{"path": str(hc["path"]), "t0": 0.15}], [], [], hook
@@ -156,11 +205,12 @@ def _montar_narrado(roteiro, mostrar_link, audios):
             swap = max(1.4, round(0.15 + ab["antes"]["dur"] + 0.45, 2))
             dur = round(swap + 0.1 + ab["texto"]["dur"] + 0.45, 2)
             voz += [{"path": str(ab["antes"]["path"]), "t0": round(t + 0.15, 3)}, {"path": str(ab["texto"]["path"]), "t0": round(t + swap + 0.1, 3)}]
-            caps += _blocos(fb["antes"], t + 0.15, ab["antes"]["dur"]) + _blocos(fb["texto"], t + swap + 0.1, ab["texto"]["dur"])
+            caps += _blocos(fb["antes"], t + 0.15, ab["antes"]["dur"], ab["antes"]["path"])
+            caps += _blocos(fb["texto"], t + swap + 0.1, ab["texto"]["dur"], ab["texto"]["path"])
         else:
             swap, dur = 0.0, max(2.2, round(0.15 + ab["texto"]["dur"] + 0.45, 2))
             voz.append({"path": str(ab["texto"]["path"]), "t0": round(t + 0.15, 3)})
-            caps += _blocos(fb["texto"], t + 0.15, ab["texto"]["dur"])
+            caps += _blocos(fb["texto"], t + 0.15, ab["texto"]["dur"], ab["texto"]["path"])
         out_beats.append({"t0": round(t, 3), "t1": round(t + dur, 3), "rotulo": rot, "antes": antes, "texto": texto, "apoio": "",
                           "side": -1 if i % 2 == 0 else 1, "react": _reacao(rot, bool(antes)), "swap": swap})
         t += dur
@@ -168,9 +218,9 @@ def _montar_narrado(roteiro, mostrar_link, audios):
     cta = max(2.4, round(0.1 + cc["dur"] + 0.7, 2)) if cc else 2.6
     if cc:
         voz.append({"path": str(cc["path"]), "t0": round(t + 0.1, 3)})
-        caps += _blocos(ft["cta"], t + 0.1, cc["dur"])
+        caps += _blocos(ft["cta"], t + 0.1, cc["dur"], cc["path"])
     return {"hook": {"html": _hook_html(gancho, roteiro.get("destaque", "")), "dur": hook}, "beats": out_beats,
-            "cta": {"t0": round(t, 3), "t1": round(t + cta, 3)}, "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link),
+            "cta": {"t0": round(t, 3), "t1": round(t + cta, 3), "texto": chamada}, "caps": caps, "total": round(t + cta, 3), "link": bool(mostrar_link),
             "link_label": LINK_LABEL, "voz": voz, "narrado": True}
 
 
@@ -184,11 +234,13 @@ html,body{margin:0;background:#0A0E1A;overflow:hidden}
 #bar{position:absolute;left:96px;top:280px;height:10px;width:0;background:#E8A33D;border-radius:5px}
 #kar{position:absolute;left:96px;right:96px;top:1270px;text-align:center;font-family:P;font-weight:700;font-size:64px;line-height:1.1;letter-spacing:-1px;color:#F5F6FA;text-shadow:0 6px 22px rgba(0,0,0,.55)}
 #link{display:none;opacity:0;position:absolute;left:640px;right:96px;top:1135px;padding:16px 12px;border-radius:44px;background:#E8A33D;color:#0B1E3D;text-align:center;font:700 30px P;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translateY(10px)}
+#ctaCard{display:none;opacity:0;position:absolute;left:150px;right:150px;top:600px;padding:44px 28px 50px;border-radius:40px;background:#fff;text-align:center;font:700 58px/1.12 P;letter-spacing:-1px;color:#0B1E3D;box-shadow:0 18px 48px rgba(0,0,0,.35)}
+#ctaCard b{display:block;margin-bottom:20px;font:700 28px P;letter-spacing:3px;color:#E8A33D}
 #kar span{display:inline-block;margin:0 12px;opacity:0;transform:translateY(16px)}
 #kar span.on{color:#E8A33D}
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
-<div id="bar"></div><div id="hl"></div><div id="kar"></div><div id="link">LINK NA BIO</div>
+<div id="bar"></div><div id="hl"></div><div id="kar"></div><div id="link">LINK NA BIO</div><div id="ctaCard"></div>
 <script>
 const W=1080,H=1920,ctx=document.getElementById('c').getContext('2d');
 const D=Math.PI/180,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -261,8 +313,9 @@ function desenha(){lista.sort((a,b)=>b.z-a.z);
   lista=[]}
 // ================= guiado por dados =================
 const DATA=__DATA__;
-const hl=document.getElementById('hl'),bar=document.getElementById('bar'),kar=document.getElementById('kar'),link=document.getElementById('link');
+const hl=document.getElementById('hl'),bar=document.getElementById('bar'),kar=document.getElementById('kar'),link=document.getElementById('link'),ctaCard=document.getElementById('ctaCard');
 hl.innerHTML=DATA.hook.html;
+if(DATA.cta.texto){ctaCard.innerHTML='<b>SEGUE COMIGO</b>';ctaCard.appendChild(document.createTextNode(DATA.cta.texto))}
 link.textContent=DATA.link_label||'Link na bio.';
 (function ajusta(){let fs=96;hl.style.fontSize=fs+'px';while(hl.scrollHeight>372&&fs>56){fs-=4;hl.style.fontSize=fs+'px'}})();
 const NEG=['MITO','O ERRO','EVITE','POR QUE ATRAPALHA','ANTES'],POS=['VERDADE','CORRIJA ASSIM','FAÇA ASSIM','FAÇA ISSO','HOJE','NA PRÁTICA','DEPOIS','COMO RESPONDER'];
@@ -307,13 +360,16 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
   if(t>=DATA.cta.t0){const u=t-DATA.cta.t0,kk=Math.min(1,u*3);r.armL=[-3.1*kk,.95*kk];r.armR=[-3.1*kk,-.95*kk];r.jump=Math.abs(Math.sin(u*4.2))*.7}
   const mp=[px,y0+hop+r.jump,.9];sombra(mp[0],mp[2],1.3,.95,.32-(hop+r.jump)*.08,y0+.02);
   // cartões: no máximo 2 ao mesmo tempo, alternando esquerda e direita
-  B.forEach((b,i)=>{if(t<b.t0)return;const saiT=Math.min(B[i+2]?B[i+2].t0:1e9,DATA.cta.t0),sai=sm((t-saiT)/.5);if(sai>=1)return;
+  B.forEach((b,i)=>{if(t<b.t0)return;const sai=sm((t-b.t1)/.25);if(sai>=1)return;
     const kb=eb((t-b.t0)/.6),x=b.side*2.95;
     cartao([LERP(x,b.side*12,sai),LERP(14,4.9,kb)+Math.sin(t*2+i)*.15,-.6],-b.side*.5,-b.side*.08,.95,TW,TH,desenhaCartao(b,t-b.t0))});
   cubinho({pos:mp,yaw:.15,s:1.12,anim:{bobY:Math.sin(t*3.2)*.05+r.dip,armL:r.armL,armR:r.armR,legL:walk,legR:-walk,tilt:r.tilt,shake:r.shake}});
   desenha();
   const g=ctx.createRadialGradient(W/2,H*.5,H*.3,W/2,H*.5,H*.78);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,6,20,.4)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const kt=eo(t/.4);hl.style.opacity=kt;hl.style.transform=`translateY(${(1-kt)*30}px)`;bar.style.width=(300*eo((t-.3)/.5))+'px';
+  const kt=eo(t/.4),hs=1-sm((t-(DATA.hook.dur-.35))/.35);hl.style.opacity=kt*hs;hl.style.transform=`translateY(${(1-kt)*30-(1-hs)*40}px)`;
+  bar.style.width=(300*eo((t-.3)/.5))+'px';bar.style.opacity=hs;
+  const ck=eo((t-DATA.cta.t0)/.35),cs=1-eo((t-(DATA.cta.t1-.3))/.3),ctaVis=!!DATA.cta.texto&&t>=DATA.cta.t0&&t<DATA.cta.t1;
+  ctaCard.style.display=ctaVis?'block':'none';ctaCard.style.opacity=ctaVis?ck*cs:0;ctaCard.style.transform=`translateY(${(1-ck)*18-(1-cs)*18}px)`;
   const linkK=eo((t-DATA.cta.t0-.5)/.35);link.style.display=DATA.link&&t>=DATA.cta.t0+.5?'block':'none';link.style.opacity=linkK;link.style.transform=`translateY(${(1-linkK)*10}px)`;
   CAPS.forEach(f=>{const vis=t>=f.ini&&t<f.fim;f.el.forEach((e,i)=>{const w=f.words[i],on=vis&&t>=w.t0,k3=eo((t-w.t0)/.18),falando=on&&t<w.t1;e.style.display=vis?'inline-block':'none';
     e.style.opacity=on?1:0;e.style.transform=`translateY(${on?(1-k3)*16:16}px) scale(${falando?1.08:1})`;e.style.color=(falando||e.dataset.hl)?'#E8A33D':'#F5F6FA'})});
@@ -347,7 +403,7 @@ def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostra
             raise RuntimeError("erro no cenário do Reel: " + erros[0])
         if capa:   # capa = título e mascote já no palco, antes dos cartões
             try:
-                pg.evaluate(f"render({dados['hook']['dur'] * 0.95:.3f})")
+                pg.evaluate(f"render({max(1.0, dados['hook']['dur'] - 0.6):.3f})")
                 Path(capa).parent.mkdir(parents=True, exist_ok=True)
                 pg.screenshot(path=str(capa))
             except Exception as e:
