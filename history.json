@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Apresentação da consultoria e oferta do diagnóstico gratuito de LinkedIn",
-    "funnel": "fundo",
-    "theme": "azul",
-    "variant": 0,
-    "format": "oferta",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a mandar DM com a palavra {kw}",
-    "keyword": "TITULO",
-    "cover": "Seu LinkedIn parece um GPS calibrado ou uma bússola sem rumo?",
-    "opener": "É quase impossível ser o autor da própria história e, ao mesmo tempo, o leitor neutro que avalia cada linha. Quando você",
-    "story_format": "digitar",
-    "story_mode": "acompanha",
-    "story_title": "A clareza sobre o seu valor profissional começa com um olhar neutro"
-  },
-  {
     "topic": "Por que seu perfil atrai curiosos em vez de quem decide contratar",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1756,5 +1741,15 @@
     "angle": null,
     "reel_formato": "resposta_rapida",
     "cover": "O que perguntar no fim da entrevista?"
+  },
+  {
+    "topic": "Tamanho e formato do currículo para clareza na candidatura",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": "tamanho e formato",
+    "reel_formato": "pov",
+    "cover": "POV: seu currículo tem quatro páginas e pouca clareza"
   }
 ]

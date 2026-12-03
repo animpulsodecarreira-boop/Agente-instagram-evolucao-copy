@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: seu currículo tem quatro páginas e pouca clareza",
+  "destaque": "quatro páginas",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Documentos longos cansam quem lê",
+    "fala": "Textos extensos geram cansaço em quem precisa avaliar o candidato rapidamente.",
+    "apoio": "Excesso de texto"
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Resuma a trajetória em duas páginas",
+    "fala": "Coloque apenas as experiências essenciais e deixe o documento direto ao ponto.",
+    "apoio": "Foco no essencial"
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "A leitura flui com mais facilidade",
+    "fala": "Quem avalia encontra as informações principais sem precisar procurar muito.",
+    "apoio": "Visual limpo"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
