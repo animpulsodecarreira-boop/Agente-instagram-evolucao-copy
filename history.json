@@ -1,17 +1,5 @@
 [
   {
-    "topic": "Sinais de desalinhamento no perfil do LinkedIn",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 1,
-    "format": "tres_sinais",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
-    "keyword": "QUERO",
-    "cover": "Antes de enviar mais candidaturas, observe estes sinais",
-    "opener": "Mandar dezenas de candidaturas sem resposta quase nunca tem relação com a sua capacidade de entrega."
-  },
-  {
     "topic": "Bastidores e método do nosso trabalho de posicionamento no LinkedIn",
     "funnel": "meio",
     "theme": "claro",
@@ -1760,5 +1748,15 @@
     "story_title": "3 passos para organizar as primeiras semanas de recolocação",
     "pillar": "transicao",
     "angle": "o que fazer nas primeiras semanas"
+  },
+  {
+    "topic": "O que perguntar ao final da entrevista de emprego",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": null,
+    "reel_formato": "resposta_rapida",
+    "cover": "O que perguntar no fim da entrevista?"
   }
 ]
