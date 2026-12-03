@@ -4,6 +4,8 @@ O que faz
 - gerar_narracao(roteiro, pasta): cria um clipe de voz para o gancho, para cada cena (nas cenas "antes e depois", um para o antes e outro
   para o depois) e para a chamada final. Cada clipe é limpo (sem silêncio nas pontas) e nivelado no mesmo volume. A duração de cada
   clipe manda no ritmo do vídeo (reel_palco.py).
+- O que é falado vem do campo "fala" de cada cena (quando existe); o "texto" e o "apoio" do cartão são visuais. Sem "fala", o
+  narrador lê o cartão como antes, para não quebrar roteiros antigos nem o banco de reserva.
 - Se qualquer clipe falhar, devolve erro e o Reel sai sem narração (só com música), como antes. Nunca derruba o Reel.
 - python -m agent.narracao --testar: gera uma frase de teste e manda o áudio ao Telegram (workflow "Testar voz").
 
@@ -34,7 +36,7 @@ import requests
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 VOZ_PADRAO = "Orus"
 PRAZO_TOTAL = 420        # segundos para gerar todos os clipes de um Reel
-TETO_FALA = 38.0         # segundos de vídeo; acima disso a voz é acelerada (até 15%)
+TETO_FALA = 30.0         # segundos de vídeo; acima disso a voz é acelerada (até 15%)
 
 LEAD = {"MITO": "Mito.", "VERDADE": "Verdade.", "O ERRO": "O erro.", "POR QUE ATRAPALHA": "Por que atrapalha?",
         "CORRIJA ASSIM": "Corrija assim.", "FAÇA ASSIM": "Faça assim.", "FAÇA ISSO": "Faça isso.", "POR QUÊ": "Por quê?",
@@ -51,15 +53,31 @@ def _limpo(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def _ponto(t):
+    """Texto falado com pontuação final, para o TTS não emendar uma cena na outra."""
+    t = _limpo(t)
+    return t if not t or t[-1] in ".?!" else t + "."
+
+
 def falas(roteiro):
-    """O que o narrador diz em cada parte: {'hook': str, 'beats': [{'antes': str|None, 'texto': str}], 'cta': str}."""
+    """O que o narrador diz em cada parte: {'hook': str, 'beats': [{'antes': str|None, 'texto': str}], 'cta': str}.
+    Se a cena tiver o campo "fala" (escrito para ser ouvido), ele manda; sem ele, o narrador lê o texto do cartão como antes.
+    O rótulo e o apoio nunca são lidos quando existe "fala": o cartão é visual, a voz é a explicação."""
     beats = []
     for c in roteiro.get("cenas", []):
         texto, apoio, antes = _limpo(c.get("texto")), _limpo(c.get("apoio")), _limpo(c.get("antes"))
+        fala = _ponto(c.get("fala"))
         if not texto:
             continue
         if antes:
-            beats.append({"antes": f"Antes. {antes}.", "texto": f"Depois. {texto}." + (f" {apoio}" if apoio else "")})
+            if fala:
+                depois = fala if re.match(r"(?i)^(depois|agora|em vez disso)\b", fala) else f"Depois. {fala}"
+            else:
+                depois = f"Depois. {_ponto(texto)}" + (f" {apoio}" if apoio else "")
+            beats.append({"antes": f"Antes. {_ponto(antes)}", "texto": depois})
+            continue
+        if fala:
+            beats.append({"antes": None, "texto": fala})
             continue
         rot = _limpo(c.get("rotulo")).upper()
         lead = ORDINAIS.get(rot) or LEAD.get(rot) or ""

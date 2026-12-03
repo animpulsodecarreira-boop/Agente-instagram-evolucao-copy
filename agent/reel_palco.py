@@ -140,7 +140,8 @@ def _blocos(texto, ini, dur):
 
 
 def _montar_narrado(roteiro, mostrar_link, audios):
-    """Linha do tempo guiada pela voz: cada cena dura o que o clipe de voz dura (mais uma pausa), e as legendas seguem a fala."""
+    """Linha do tempo guiada pela voz: cada cena dura o que o clipe de voz dura (mais uma pausa), e as legendas seguem a fala.
+    No modo narrado o cartão mostra só rótulo + texto: o apoio fica no modo sem voz, para o olho não ler o que o ouvido já ouve."""
     from .narracao import falas
     ft = falas(roteiro)
     cenas = [c for c in roteiro["cenas"] if _t(c.get("texto"))]
@@ -149,7 +150,7 @@ def _montar_narrado(roteiro, mostrar_link, audios):
     hook = max(2.4, round(0.15 + hc["dur"] + 0.4, 2))
     voz, caps, out_beats, t = [{"path": str(hc["path"]), "t0": 0.15}], [], [], hook
     for i, (c, fb, ab) in enumerate(zip(cenas, ft["beats"], audios["beats"])):
-        antes, texto, apoio = _t(c.get("antes")), _t(c.get("texto")), _t(c.get("apoio"))
+        antes, texto = _t(c.get("antes")), _t(c.get("texto"))
         rot = _t(c.get("rotulo")).upper()
         if antes and ab.get("antes"):
             swap = max(1.4, round(0.15 + ab["antes"]["dur"] + 0.45, 2))
@@ -160,7 +161,7 @@ def _montar_narrado(roteiro, mostrar_link, audios):
             swap, dur = 0.0, max(2.2, round(0.15 + ab["texto"]["dur"] + 0.45, 2))
             voz.append({"path": str(ab["texto"]["path"]), "t0": round(t + 0.15, 3)})
             caps += _blocos(fb["texto"], t + 0.15, ab["texto"]["dur"])
-        out_beats.append({"t0": round(t, 3), "t1": round(t + dur, 3), "rotulo": rot, "antes": antes, "texto": texto, "apoio": apoio,
+        out_beats.append({"t0": round(t, 3), "t1": round(t + dur, 3), "rotulo": rot, "antes": antes, "texto": texto, "apoio": "",
                           "side": -1 if i % 2 == 0 else 1, "react": _reacao(rot, bool(antes)), "swap": swap})
         t += dur
     cc = audios.get("cta")

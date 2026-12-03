@@ -35,8 +35,8 @@ FORMATOS = {
     "pare": ("Pare de... O gancho começa com \"Pare de\" + um hábito ruim, sem agressividade. Cenas (3): rotulo \"FAÇA ASSIM\" "
              "(o que fazer no lugar), rotulo \"POR QUÊ\" (a razão em linguagem simples), rotulo \"HOJE\" (uma ação de 5 minutos)."),
     "antes_depois": ("Antes e depois. O gancho convida a ver a diferença. Cenas (2): cada uma tem antes (a versão fraca, que será "
-                     "riscada) e texto (a versão melhor), rotulo \"ANTES / DEPOIS\", apoio opcional curto. Use exemplos genéricos, "
-                     "nunca de uma pessoa real."),
+                     "riscada), texto (a versão melhor), rotulo \"ANTES / DEPOIS\" e fala (o que o narrador diz da versão melhor; "
+                     "o sistema já diz \"Depois\" antes dela). Apoio opcional curto. Use exemplos genéricos, nunca de uma pessoa real."),
     "erro": ("O erro número 1. O gancho diz \"O erro nº 1 em\" + o assunto. Cenas (3): rotulo \"O ERRO\", rotulo \"POR QUE ATRAPALHA\", "
              "rotulo \"CORRIJA ASSIM\"."),
     "pov": ("POV, para gerar identificação. O gancho começa com \"POV:\" e descreve a situação de quem está em transição ou "
@@ -49,9 +49,16 @@ SYSTEM = f"""Você escreve roteiros de Reels de TEXTO NA TELA, muito rápidos, p
 profissional no LinkedIn para pessoas em transição ou recolocação). O texto precisa prender nos 2 primeiros segundos e ser entendido
 de relance, com pouquíssimas palavras.
 
+Cada cena tem textos com funções diferentes:
+- "texto": a frase curta que aparece no cartão, para ler de relance (no máximo 8 palavras).
+- "fala": a frase que o narrador diz em voz alta, em português falado (de 8 a 14 palavras). Comece com um conector natural
+  ("No fim", "E lembre", "Por isso", "Na prática") e NÃO repita o texto do cartão nem leia o rótulo. O "apoio" é só visual:
+  não o repita na fala.
+- "apoio": um detalhe visual opcional para o cartão (no máximo 12 palavras); ele não é narrado.
+
 Regras de texto (obrigatórias): português do Brasil correto e natural, revisado; gancho com no máximo 9 palavras; texto de cada
-cena com no máximo 8 palavras; apoio com no máximo 12 palavras; chamada final com no máximo 7 palavras. Frases curtas, palavras
-simples, sem jargão. Sem emojis, sem hashtags, sem markdown.
+cena com no máximo 8 palavras; apoio com no máximo 12 palavras; fala com 8 a 14 palavras; chamada final com no máximo 7 palavras.
+Frases curtas, palavras simples, sem jargão. Sem emojis, sem hashtags, sem markdown.
 
 Regras da marca (obrigatórias): use SOMENTE o conteúdo do post fornecido; não invente fatos, estatísticas, pesquisas, casos ou
 nomes; nenhuma promessa de resultado (nada de "garanto", "você vai conseguir"); para leis, direitos, prazos, valores e saúde use
@@ -63,8 +70,9 @@ SYSTEM = SYSTEM + GUIA_REEL   # guia de voz da marca para texto na tela (estilo.
 SCHEMA = {"type": "OBJECT", "properties": {
     "gancho": {"type": "STRING"}, "destaque": {"type": "STRING"},
     "cenas": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-        "rotulo": {"type": "STRING"}, "antes": {"type": "STRING"}, "texto": {"type": "STRING"}, "apoio": {"type": "STRING"}},
-        "required": ["rotulo", "texto"]}},
+        "rotulo": {"type": "STRING"}, "antes": {"type": "STRING"}, "texto": {"type": "STRING"}, "apoio": {"type": "STRING"},
+        "fala": {"type": "STRING"}},
+        "required": ["rotulo", "texto", "fala"]}},
     "chamada": {"type": "STRING"}, "palavra_chave": {"type": "STRING"},
 }, "required": ["gancho", "cenas", "chamada"]}
 
@@ -147,6 +155,11 @@ def validar(r, formato):
     for c in cenas:
         if not _txt(c.get("texto")) or _nw(c["texto"]) > 11:
             return "texto de cena vazio ou longo demais"
+        fala = _txt(c.get("fala"))
+        if not fala or not (5 <= _nw(fala) <= 16):
+            return "fala vazia ou fora do tamanho (5 a 16 palavras)"
+        if fala.lower() == _txt(c.get("texto")).lower():
+            return "fala repete o texto do cartão"
         if _nw(c.get("apoio")) > 16:
             return "apoio longo demais"
         if formato == "antes_depois" and not _txt(c.get("antes")):
@@ -187,7 +200,8 @@ def criar_roteiro(slides, meta, seed):
         prompt = (f"Formato: {formato}. {FORMATOS[formato]}\n\nTema do post: {_txt(meta.get('topic'))}\n"
                   f"Conteúdo do post (use só isto): {base}\n\n"
                   "Campos: gancho; destaque (UMA palavra do gancho para realçar em cor); cenas; chamada (convite final curto, "
-                  "ex.: \"Comenta QUERO e eu te mando\" com a palavra-chave em MAIÚSCULAS); palavra_chave (a mesma da chamada).")
+                  "ex.: \"Comenta QUERO e eu te mando\" com a palavra-chave em MAIÚSCULAS); palavra_chave (a mesma da chamada). "
+                  "Em cada cena: rotulo, texto (o cartão), apoio (visual, opcional) e fala (o que o narrador diz; não repita o texto).")
         r = limpar_campos_formato(_gemini_json(prompt), formato)
         ultimo = validar(r, formato)
         if not ultimo:

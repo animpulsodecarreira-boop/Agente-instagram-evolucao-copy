@@ -98,13 +98,18 @@ SYSTEM_DIRETO = SYSTEM_BASE + """
 Neste pedido você PREENCHE LACUNAS de um modelo pronto: siga a estrutura, escolha UM molde de gancho e complete as lacunas com o
 assunto do dia. Não invente formato novo. A chamada final NÃO é sua tarefa (o sistema coloca). Escreva também o campo "tema"
 (uma frase curta que descreve o assunto do vídeo), a "legenda" (2 ou 3 linhas curtas; a última convida a salvar ou comentar,
-sem promessa de resultado) e de 5 a 8 hashtags em português, sem espaços."""
+sem promessa de resultado) e de 5 a 8 hashtags em português, sem espaços.
+
+Em cada cena, além de rotulo, texto e apoio, escreva "fala": a frase que o narrador diz em voz alta, em português falado, com
+8 a 14 palavras. Comece com um conector natural ("No fim", "E lembre", "Por isso", "Na prática"), não leia o rótulo e não repita
+o texto do cartão. O "apoio" é só visual: não o repita na fala."""
 
 SCHEMA_DIRETO = {"type": "OBJECT", "properties": {
     "tema": {"type": "STRING"}, "gancho": {"type": "STRING"}, "destaque": {"type": "STRING"},
     "cenas": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-        "rotulo": {"type": "STRING"}, "antes": {"type": "STRING"}, "texto": {"type": "STRING"}, "apoio": {"type": "STRING"}},
-        "required": ["rotulo", "texto"]}},
+        "rotulo": {"type": "STRING"}, "antes": {"type": "STRING"}, "texto": {"type": "STRING"}, "apoio": {"type": "STRING"},
+        "fala": {"type": "STRING"}},
+        "required": ["rotulo", "texto", "fala"]}},
     "legenda": {"type": "STRING"}, "hashtags": {"type": "ARRAY", "items": {"type": "STRING"}},
 }, "required": ["tema", "gancho", "destaque", "cenas", "legenda", "hashtags"]}
 
@@ -213,7 +218,7 @@ def _valida_extra(r):
     if not _txt(r.get("tema")):
         return "sem tema"
     tudo = " ".join(_txt(r.get(k)) for k in ("gancho", "legenda")) + " " + " ".join(
-        _txt(c.get(k)) for c in r["cenas"] for k in ("texto", "apoio", "antes"))
+        _txt(c.get(k)) for c in r["cenas"] for k in ("texto", "apoio", "antes", "fala"))
     for frase in BANNED_PHRASES:
         if frase and frase.lower() in tudo.lower():
             return f"frase proibida: {frase}"
@@ -254,7 +259,8 @@ def criar_reel_direto(etapa, post_id, tema=None, modelo=None):
         prompt = (f"MODELO: {formato}. {MODELOS[formato]}\n"
                   f"Moldes de gancho (escolha um e preencha as lacunas): {json.dumps(MOLDES[formato], ensure_ascii=False)}\n"
                   f"Exemplo COMPLETO do modelo (só de estilo e tamanho; o assunto de hoje é outro): "
-                  f"{json.dumps(EXEMPLOS[formato], ensure_ascii=False)}\n\n"
+                  f"{json.dumps(EXEMPLOS[formato], ensure_ascii=False)}\n"
+                  "O exemplo não traz o campo 'fala'; escreva a fala de cada cena, como o SYSTEM pede.\n\n"
                   f"Etapa do funil: {etapa.upper()} -> {FUNNEL[etapa]}\nMissão: {MISSIONS[etapa]}\n"
                   f"Pilar: {pl['nome']}. {pl['descricao']}\n{assunto}\n"
                   + ("" if pillar == "linkedin" else "Este pilar não é sobre LinkedIn: fale do tema profissional em geral, sem forçar o LinkedIn.\n")
