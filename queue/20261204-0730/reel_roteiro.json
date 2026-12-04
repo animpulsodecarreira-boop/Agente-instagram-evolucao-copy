@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "banco",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de uma entrevista, faça isto",
+  "destaque": "entrevista",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Releia a descrição da vaga",
+    "fala": "Releia a vaga e anote o que a empresa está pedindo.",
+    "apoio": "Ela mostra o que a empresa procura."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Prepare duas histórias reais",
+    "fala": "Escolha duas situações reais em que você resolveu problemas.",
+    "apoio": "Situações em que você resolveu algo."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Tenha uma pergunta para fazer",
+    "fala": "Leve uma pergunta que mostre interesse pelo dia a dia.",
+    "apoio": "Mostra interesse de verdade."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}
