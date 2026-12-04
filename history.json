@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Como transformamos uma trajetória complexa em um perfil claro na consultoria",
-    "funnel": "meio",
-    "theme": "escuro",
-    "variant": 0,
-    "format": "mini_aula",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "convidar a comentar a dúvida para virar tema de um próximo post",
-    "keyword": "CHECK",
-    "cover": "Passar horas olhando para o próprio perfil sem saber o que ajustar cansa",
-    "opener": "Tentar explicar anos de dedicação em poucos parágrafos na internet parece tarefa de outro mundo. No dia a dia da consult",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "O que acontece quando organizamos a sua história profissional?"
-  },
-  {
     "topic": "Bastidores e método do nosso diagnóstico e posicionamento profissional",
     "funnel": "meio",
     "theme": "claro",
@@ -1733,5 +1718,15 @@
     "angle": null,
     "reel_formato": "antes_de",
     "cover": "Antes de uma entrevista, faça isto"
+  },
+  {
+    "topic": "Transformar experiências em conquistas reais",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "experiências e conquistas",
+    "reel_formato": "pare",
+    "cover": "Pare de listar tarefas antigas no seu LinkedIn"
   }
 ]

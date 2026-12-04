@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de listar tarefas antigas no seu LinkedIn",
+  "destaque": "tarefas",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Escreva o problema que você resolveu",
+    "fala": "Mostre qual foi o resultado prático do seu trabalho anterior.",
+    "apoio": "Foque no impacto real gerado na empresa."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "O histórico precisa mostrar valor direto",
+    "fala": "Quem lê a página entende o seu nível de entrega.",
+    "apoio": "Facilita a leitura rápida de quem contrata."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Atualize um cargo antigo agora",
+    "fala": "Abra o perfil e mude a descrição de uma função.",
+    "apoio": ""
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
