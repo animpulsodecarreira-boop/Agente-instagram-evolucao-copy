@@ -121,7 +121,7 @@ def avaliar(dia, hhmm, workflow, runs, pastas, agora):
         return {"estado": "futuro"}
     pasta = None
     if runs is not None:
-        cand = [r for r in runs if r["nome"] == workflow and t0 - timedelta(minutes=10) <= r["inicio"] <= t0 + timedelta(minutes=ATRASO_JANELA)]
+        cand = [r for r in runs if r["nome"] == workflow and t0 - timedelta(hours=2) <= r["inicio"] <= t0 + timedelta(minutes=ATRASO_JANELA)]
         if not cand:
             return {"estado": "nao_rodou"}
         cand.sort(key=lambda r: r["inicio"])
@@ -134,7 +134,7 @@ def avaliar(dia, hhmm, workflow, runs, pastas, agora):
             return {"estado": "andamento", "run": melhor}
         return {"estado": "falhou", "run": melhor}
     # sem acesso ao GitHub: só a pasta queue/
-    pasta = next((p for p in pastas if t0 - timedelta(minutes=10) <= p["hora"] <= t0 + timedelta(minutes=ATRASO_JANELA)), None)
+    pasta = next((p for p in pastas if t0 - timedelta(hours=2) <= p["hora"] <= t0 + timedelta(minutes=ATRASO_JANELA)), None)
     return {"estado": "ok" if pasta else "sem_registro", "pasta": pasta}
 
 
