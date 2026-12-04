@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Bastidores e método do nosso diagnóstico e posicionamento profissional",
-    "funnel": "meio",
-    "theme": "claro",
-    "variant": 1,
-    "format": "passo_a_passo",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a mandar uma DM com a palavra {kw}",
-    "keyword": "AJUDA",
-    "cover": "Arrumar a própria carreira é como tentar enxergar as costas sem espelho",
-    "opener": "Tentar explicar anos de dedicação em poucos parágrafos na internet parece tarefa de outro mundo. No dia a dia da consult",
-    "story_format": "digitar",
-    "story_mode": "paralela",
-    "story_title": "Às vezes a gente gasta mais energia explicando o que faz do que fazendo o trabalho em si."
-  },
-  {
     "topic": "Apresentação da consultoria e oferta de diagnóstico gratuito com caso fictício",
     "funnel": "fundo",
     "theme": "azul",
@@ -1728,5 +1713,15 @@
     "angle": "experiências e conquistas",
     "reel_formato": "pare",
     "cover": "Pare de listar tarefas antigas no seu LinkedIn"
+  },
+  {
+    "topic": "Erros comuns ao mandar mensagens para recrutadores no LinkedIn",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "mensagens a recrutadores",
+    "reel_formato": "lista",
+    "cover": "3 erros na mensagem ao recrutador que fecham portas"
   }
 ]

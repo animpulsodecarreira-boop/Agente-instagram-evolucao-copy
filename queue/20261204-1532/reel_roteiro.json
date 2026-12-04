@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 erros na mensagem ao recrutador que fecham portas",
+  "destaque": "erros",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Copiar e colar o mesmo texto",
+    "fala": "Mandar a mesma mensagem para várias pessoas faz você parecer um robô.",
+    "apoio": "Recrutadores percebem mensagens prontas imediatamente."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Pedir emprego logo no início",
+    "fala": "Apresente quem você é antes de falar sobre vagas abertas.",
+    "apoio": "Foco imediato na vaga gera rejeição rápida."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Texto longo sem objetivo claro",
+    "fala": "Escreva frases curtas e diretas para facilitar a leitura rápida.",
+    "apoio": "Ninguém tem tempo para ler textões no chat."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

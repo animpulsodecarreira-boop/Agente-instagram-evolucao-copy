@@ -1,0 +1,26 @@
+{
+  "id": "20261204-1532",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "escuro",
+  "variant": 2,
+  "topic": "Erros comuns ao mandar mensagens para recrutadores no LinkedIn",
+  "caption": "Enviar mensagens diretas exige cuidado para gerar uma boa impressão profissional. Salve este post para consultar depois e mande para quem precisa saber disso.\n\n#recolocacao #transicaodecarreira #linkedin #recrutadores #carreira #emprego",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "mensagens a recrutadores",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "lista",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "sem narração: limite de uso da voz do Gemini atingido: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more inf",
+  "revisao": [
+    "cena 3: “textões” não está no dicionário (sugestões: testes, tentes, textos)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261204-1532/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261204-1532/reel.mp4"
+}
