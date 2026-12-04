@@ -1,20 +1,5 @@
 [
   {
-    "topic": "Apresentação da consultoria e oferta de diagnóstico gratuito com caso fictício",
-    "funnel": "fundo",
-    "theme": "azul",
-    "variant": 2,
-    "format": "caso_hipotetico",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "convidar a comentar {kw} para receber o diagnóstico",
-    "keyword": "QUERO",
-    "cover": "Imagine ter anos de carreira e um perfil confuso",
-    "opener": "Guardar dez anos de experiência em um texto genérico afasta boas conversas antes mesmo do primeiro contato.",
-    "story_format": "chat",
-    "story_mode": "acompanha",
-    "story_title": "Mensagem inesperada"
-  },
-  {
     "topic": "Manias e rituais engraçados da rotina de trabalho",
     "funnel": "leve",
     "theme": "claro",
@@ -1723,5 +1708,22 @@
     "angle": "mensagens a recrutadores",
     "reel_formato": "lista",
     "cover": "3 erros na mensagem ao recrutador que fecham portas"
+  },
+  {
+    "topic": "Como contar a história da transição de carreira",
+    "funnel": "fundo",
+    "theme": "claro",
+    "variant": 0,
+    "format": "caso_hipotetico",
+    "hook": "observação do dia a dia de quem procura emprego",
+    "cta": "convidar a salvar para quando quiser dar o próximo passo",
+    "keyword": "TITULO",
+    "cover": "Imagine tentar explicar sua trajetória nova sem parecer perdido.",
+    "opener": "Achei que mudar de área significava jogar fora dez anos de crachá e começar do zero. A verdade é bem diferente. Quando v",
+    "story_format": "teaser",
+    "story_mode": "paralela",
+    "story_title": "Imagine tentar explicar sua trajetória nova sem parecer perdido.",
+    "pillar": "transicao",
+    "angle": "como contar a história da transição"
   }
 ]

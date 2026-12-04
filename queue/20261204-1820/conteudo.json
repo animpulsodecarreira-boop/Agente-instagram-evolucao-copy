@@ -1,0 +1,39 @@
+{
+  "topic": "Como contar a história da transição de carreira",
+  "funnel": "fundo",
+  "theme": "claro",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Imagine tentar explicar sua trajetória nova sem parecer perdido.",
+      "body": "Mudar de área gera dúvidas na hora de falar sobre o passado."
+    },
+    {
+      "kind": "content",
+      "title": "O caso de Camila",
+      "body": "Por exemplo: Camila trabalhou anos com atendimento e decidiu migrar para projetos. Na entrevista, ela travava ao tentar justificar a troca."
+    },
+    {
+      "kind": "content",
+      "title": "O erro comum",
+      "body": "Ela tentava apagar o passado e fingir que os anos anteriores não contavam, focando apenas no curso novo que tinha acabado de terminar."
+    },
+    {
+      "kind": "content",
+      "title": "O ajuste de rota",
+      "body": "Quando entendeu que organizar processos no atendimento é a mesma base de gerenciar projetos, a história ganhou sentido e clareza."
+    },
+    {
+      "kind": "quote",
+      "title": "Sua experiência anterior não é um erro no mapa, é a base da sua nova escolha.",
+      "body": "O segredo está em conectar os pontos para quem está ouvindo."
+    },
+    {
+      "kind": "cta",
+      "title": "Quer ajuda para organizar sua história profissional?",
+      "body": "Acesse nosso diagnóstico gratuito do LinkedIn no link da bio e descubra como posicionar sua trajetória. Salve para quando quiser dar o próximo passo.",
+      "show_link": true
+    }
+  ]
+}
