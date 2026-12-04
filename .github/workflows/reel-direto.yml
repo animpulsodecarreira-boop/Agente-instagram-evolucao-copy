@@ -1,7 +1,7 @@
 name: Reel direto
 on:
   schedule:
-    - cron: "0 11 * * *"    # 08:00 Brasília, todos os dias: Reel de topo
+    - cron: "0 23 * * *"    # 20:00 Brasília, todos os dias: Reel de topo
     - cron: "0 21 * * *"    # 18:00 Brasília, todos os dias: Reel de topo
   workflow_dispatch:
     inputs:
