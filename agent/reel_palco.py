@@ -437,7 +437,26 @@ def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_
         browser.close()
     f.unlink(missing_ok=True)
     print(f"[reel-palco] cena {nome}: {len(frames)} quadros, {dur:.0f}s de vídeo", flush=True)
-    return frames, dur, {"voz": None, "total": dur, "beats": []}
+    # a cena tem a timeline própria (window.DURATION), mas a fala precisa entrar no mix: sobe os clipes na sequência
+    voz = []
+    t = 0.15
+    if audios:
+        hc = audios.get("hook") or {}
+        if hc.get("path"):
+            voz.append({"path": str(hc["path"]), "t0": round(t, 3)})
+            t += float(hc.get("dur") or 0)
+        for b in audios.get("beats") or []:
+            antes, texto = b.get("antes") or {}, b.get("texto") or {}
+            if antes.get("path"):
+                voz.append({"path": str(antes["path"]), "t0": round(t, 3)})
+                t += float(antes.get("dur") or 0)
+            if texto.get("path"):
+                voz.append({"path": str(texto["path"]), "t0": round(t, 3)})
+                t += float(texto.get("dur") or 0)
+        cc = audios.get("cta") or {}
+        if cc.get("path"):
+            voz.append({"path": str(cc["path"]), "t0": round(t, 3)})
+    return frames, dur, {"voz": voz, "total": dur, "beats": []}
 
 
 def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None, animacao: str = "plano"):

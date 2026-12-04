@@ -495,23 +495,8 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
                                                     mostrar_link=mostrar_link, audios=audios,
                                                     animacao=os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao())
             _log(f"{len(frames)} quadros prontos (palco); montando o vídeo")
-            voz = dados.get("voz") if audios else None
-            if not voz and audios:
-                # cenas standalone do pool (estilo "cena_*") nao devolvem a linha do tempo de voz; monta a partir dos clipes
-                voz = []
-                _hc = audios.get("hook") or {}
-                if _hc.get("path"):
-                    voz.append({"path": str(_hc["path"]), "t0": 0.15})
-                for _b in audios.get("beats") or []:
-                    if (_b.get("antes") or {}).get("path"):
-                        voz.append({"path": str(_b["antes"]["path"]), "t0": 0.0})
-                    if (_b.get("texto") or {}).get("path"):
-                        voz.append({"path": str(_b["texto"]["path"]), "t0": 0.0})
-                _cc = audios.get("cta") or {}
-                if _cc.get("path"):
-                    voz.append({"path": str(_cc["path"]), "t0": 0.0})
             try:
-                make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=voz)
+                make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=dados.get("voz") if audios else None)
             except Exception:
                 if not audios:
                     raise
