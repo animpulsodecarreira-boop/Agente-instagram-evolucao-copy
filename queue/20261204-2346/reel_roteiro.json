@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Disseram que resposta pronta salva na entrevista. Será?",
+  "destaque": "entrevista",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Decorar respostas garante a vaga",
+    "fala": "Achar que decorar um roteiro pronto convence o recrutador é um erro comum.",
+    "apoio": "Texto ensaiado soa falso"
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "O recrutador busca sua história real",
+    "fala": "Na verdade, quem conduz a conversa quer entender fatos reais da sua vivência.",
+    "apoio": "Exemplos reais geram confiança"
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Conte fatos do seu dia a dia",
+    "fala": "Portanto, conte situações que você viveu de forma simples e direta.",
+    "apoio": "Fale do que você fez"
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}
