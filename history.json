@@ -1,21 +1,5 @@
 [
   {
-    "topic": "Mitos engraçados sobre ter a vida profissional sob controle",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 1,
-    "format": "mitos_trabalho",
-    "hook": "observação engraçada do dia a dia no trabalho",
-    "cta": "convidar a marcar ou mandar para um colega que se identifica",
-    "keyword": "PERFIL",
-    "cover": "A ilusão de que todo mundo adulto sabe o que está fazendo",
-    "opener": "Às vezes dá a impressão de que todo mundo ao redor recebeu um manual secreto da vida adulta e esqueceu de nos passar uma",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Pensamento para o fim de semana",
-    "pillar": "leve_carreira"
-  },
-  {
     "topic": "Como reposicionar sua bagagem profissional na transição e a nossa oferta de diagnóstico",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1719,5 +1703,15 @@
     "angle": "perguntas difíceis",
     "reel_formato": "mito",
     "cover": "Disseram que resposta pronta salva na entrevista. Será?"
+  },
+  {
+    "topic": "Como organizar a rotina diaria de envio de curriculos e busca de emprego",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "pillar": "produtividade",
+    "angle": "rotina de busca de emprego",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 em buscar emprego"
   }
 ]

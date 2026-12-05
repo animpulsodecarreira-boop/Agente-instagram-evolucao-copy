@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O erro nº 1 em buscar emprego",
+  "destaque": "erro",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Enviar o currículo sem critério o dia todo",
+    "fala": "Atirar para todos os lados sem critério cansa e não traz resultados.",
+    "apoio": "Muitas abas abertas no navegador."
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Você perde o foco e o cansaço chega",
+    "fala": "A exaustão toma conta antes mesmo de você achar uma vaga boa.",
+    "apoio": "Rosto cansado na frente da tela."
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Defina horários fixos para a sua busca",
+    "fala": "Separe blocos curtos no relógio só para olhar e enviar vagas.",
+    "apoio": "Agenda aberta com horários marcados."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
