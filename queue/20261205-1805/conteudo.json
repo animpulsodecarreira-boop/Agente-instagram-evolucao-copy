@@ -1,0 +1,42 @@
+{
+  "topic": "Dicionário prático de corporativês para a semana",
+  "funnel": "leve",
+  "theme": "azul",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Time falar direto ou time mandar no corporativês?",
+      "body": "Três ideias bem simples para traduzir o dialeto do escritório e descomplicar a sua rotina nos próximos dias."
+    },
+    {
+      "kind": "content",
+      "title": "Trocar o alinhamento de cinco minutos por uma pergunta clara",
+      "body": "Quando alguém pedir uma reunião só para ver um detalhe, tente responder por mensagem primeiro. Quase sempre a dúvida se resolve antes da chamada começar.",
+      "highlight": "Menos reuniões soltas, mais calma na agenda."
+    },
+    {
+      "kind": "content",
+      "title": "Dizer não sem precisar pedir desculpas em três parágrafos",
+      "body": "Em vez de inventar justificativas gigantes para um prazo impossível, avise logo o que cabe na semana e combine uma data realista sem drama.",
+      "highlight": "Objetividade protege o seu tempo."
+    },
+    {
+      "kind": "content",
+      "title": "Deixar o urgente para o que realmente pega fogo",
+      "body": "Se tudo chega com exclamação no assunto, nada é prioridade. Respirar fundo antes de sair correndo ajuda a enxergar o que pode esperar a poeira baixar.",
+      "highlight": "Nem toda pressa alheia precisa virar sua."
+    },
+    {
+      "kind": "quote",
+      "title": "Falar como gente de verdade poupa metade do trabalho de todo mundo.",
+      "body": "Trabalhar com leveza começa no jeito simples de pedir, responder e combinar as coisas."
+    },
+    {
+      "kind": "cta",
+      "title": "Gostou das reflexões?",
+      "body": "Siga o perfil para acompanhar mais conversas leves e ideias práticas sobre os bastidores do trabalho ao longo da semana.",
+      "show_link": false
+    }
+  ]
+}

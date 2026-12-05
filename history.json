@@ -1,21 +1,5 @@
 [
   {
-    "topic": "Como reposicionar sua bagagem profissional na transição e a nossa oferta de diagnóstico",
-    "funnel": "fundo",
-    "theme": "geometrico",
-    "variant": 0,
-    "format": "oferta",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "convidar a mandar DM com a palavra {kw}",
-    "keyword": "PERFIL",
-    "cover": "Está difícil resumir sua trajetória sem parecer que começou do zero?",
-    "opener": "A sensação de recomeçar do zero ao buscar um novo caminho profissional quase sempre é ilusória.",
-    "story_format": "nota",
-    "story_mode": "paralela",
-    "story_title": "Sobre rotina e pausas",
-    "pillar": "transicao"
-  },
-  {
     "topic": "Bastidores do método da consultoria de LinkedIn",
     "funnel": "meio",
     "theme": "escuro",
@@ -1713,5 +1697,22 @@
     "angle": "rotina de busca de emprego",
     "reel_formato": "erro",
     "cover": "O erro nº 1 em buscar emprego"
+  },
+  {
+    "topic": "Dicionário prático de corporativês para a semana",
+    "funnel": "leve",
+    "theme": "azul",
+    "variant": 2,
+    "format": "recomendacao",
+    "hook": "convite para escolher um lado ('time X ou time Y?')",
+    "cta": "convidar a seguir para mais conteúdo leve",
+    "keyword": "AJUDA",
+    "cover": "Time falar direto ou time mandar no corporativês?",
+    "opener": "Segunda-feira, 9h15. O e-mail chega com o assunto urgente em caixa alta, solicitando uma reunião de alinhamento para con",
+    "story_format": "riscar",
+    "story_mode": "paralela",
+    "story_title": "Assunto do e-mail de segunda",
+    "pillar": "leve_mundo",
+    "angle": "frases de corporativês"
   }
 ]
