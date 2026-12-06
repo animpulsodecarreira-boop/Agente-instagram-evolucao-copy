@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você tenta falar de conquistas sem parecer arrogante",
+  "destaque": "conquistas",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Fale do problema que você resolveu",
+    "fala": "Aproxime seu trabalho do dia a dia mostrando fatos simples e claros.",
+    "apoio": "Mostre números reais sem drama."
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Mostre o processo e os dados exatos",
+    "fala": "Compartilhe o passo a passo que você usou para chegar naquele resultado.",
+    "apoio": "Menos adjetivos e mais exemplos."
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "Seu relato transmite confiança e medida certa",
+    "fala": "No fim, quem ouve entende o seu real valor sem esforço algum.",
+    "apoio": "Tom firme e direto ao ponto."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

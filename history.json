@@ -1,21 +1,5 @@
 [
   {
-    "topic": "3 respostas que travam sua entrevista e como destravar",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 2,
-    "format": "erro_correcao",
-    "hook": "número concreto + promessa moderada (sem garantir resultado)",
-    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
-    "keyword": "CHECK",
-    "cover": "3 respostas na entrevista que você pode ajustar hoje",
-    "opener": "A sensação de sair de uma entrevista pensando que poderia ter explicado melhor a própria trajetória acontece com frequên",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Frase no e-mail de trabalho",
-    "pillar": "entrevista"
-  },
-  {
     "topic": "Como transformar a descrição de experiências no LinkedIn para gerar clareza e atrair oportunidades",
     "funnel": "meio",
     "theme": "azul",
@@ -1708,5 +1692,15 @@
     "angle": "pedir tempo para decidir",
     "reel_formato": "antes_depois",
     "cover": "Proposta recebida: como pedir tempo para decidir?"
+  },
+  {
+    "topic": "Falar de conquistas profissionais sem exageros",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "comunicacao",
+    "angle": "falar de conquistas sem exagero",
+    "reel_formato": "pov",
+    "cover": "POV: você tenta falar de conquistas sem parecer arrogante"
   }
 ]

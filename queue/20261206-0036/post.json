@@ -1,0 +1,26 @@
+{
+  "id": "20261206-0036",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 1,
+  "topic": "Falar de conquistas profissionais sem exageros",
+  "caption": "Falar sobre o que você fez bem não exige exagero ou falsas modéstias. Foque no processo e nos dados reais para contar sua história com firmeza. Salve este post e mande para quem precisa ver.\n\n#transicaodecarreira #desenvolvimentoprofissional #carreira #comunicacao #profissional #trabalho",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "comunicacao",
+  "angle": "falar de conquistas sem exagero",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pov",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "legenda: “modéstias” não está no dicionário (sugestões: modéstia, moléstias)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261206-0036/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261206-0036/reel.mp4"
+}
