@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Proposta recebida: como pedir tempo para decidir?",
+  "destaque": "proposta",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Preciso de dois dias para analisar a oferta",
+    "fala": "Avise que vai ler tudo com calma e responda em breve.",
+    "antes": "Aceito tudo agora mesmo sem pensar",
+    "apoio": "Fale com firmeza"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Retorno com a minha resposta até terça-feira",
+    "fala": "Defina um prazo exato para mostrar organização e interesse real.",
+    "antes": "Depois eu te dou um toque",
+    "apoio": "Cumpra o prazo combinado"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

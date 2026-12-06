@@ -1,21 +1,5 @@
 [
   {
-    "topic": "Bastidores do método da consultoria de LinkedIn",
-    "funnel": "meio",
-    "theme": "escuro",
-    "variant": 1,
-    "format": "bastidor",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "TITULO",
-    "cover": "Um bom perfil no LinkedIn não nasce na tela do computador",
-    "opener": "A maior parte das pessoas abre o LinkedIn disposta a reescrever o perfil na base da tentativa e erro.",
-    "story_format": "pergunta",
-    "story_mode": "acompanha",
-    "story_title": "Se você pudesse destravar apenas uma parte do seu perfil agora, qual seria?",
-    "pillar": "linkedin"
-  },
-  {
     "topic": "3 respostas que travam sua entrevista e como destravar",
     "funnel": "topo",
     "theme": "claro",
@@ -1714,5 +1698,15 @@
     "story_title": "Assunto do e-mail de segunda",
     "pillar": "leve_mundo",
     "angle": "frases de corporativês"
+  },
+  {
+    "topic": "Pedir tempo para decidir uma proposta profissional",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "pillar": "negociacao",
+    "angle": "pedir tempo para decidir",
+    "reel_formato": "antes_depois",
+    "cover": "Proposta recebida: como pedir tempo para decidir?"
   }
 ]
