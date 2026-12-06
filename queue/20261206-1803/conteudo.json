@@ -1,0 +1,34 @@
+{
+  "topic": "Prioridades da semana e organização da rotina profissional",
+  "funnel": "topo",
+  "theme": "azul",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Escolher prioridades é igual arrumar a mala de viagem pequena",
+      "body": "Se você tenta levar tudo, sobra peso e falta espaço para o que importa de verdade."
+    },
+    {
+      "kind": "content",
+      "title": "A lista de tarefas que virou um monstro",
+      "body": "Segunda-feira começa com vinte pendências anotadas no papel. No fim do dia, você fez dez coisas menores e nenhuma das duas grandes que realmente mudavam o jogo."
+    },
+    {
+      "kind": "content",
+      "title": "Menos itens, mais direção",
+      "body": "Escolher três prioridades reais por semana não é recusar trabalho. É decidir onde colocar a sua energia para não apagar incêndio o tempo todo."
+    },
+    {
+      "kind": "content",
+      "title": "O que fica para depois",
+      "body": "Sempre vai existir e-mail novo chegando e pedido de última hora. Se tudo é urgente, nada tem o peso que merece."
+    },
+    {
+      "kind": "cta",
+      "title": "Quem precisa ler isto?",
+      "body": "Mande este post para aquela pessoa que está sempre corrida tentando abraçar o mundo no trabalho ou na busca de emprego.",
+      "show_link": false
+    }
+  ]
+}

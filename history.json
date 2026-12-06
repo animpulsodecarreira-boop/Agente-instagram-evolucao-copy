@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como transformar a descrição de experiências no LinkedIn para gerar clareza e atrair oportunidades",
-    "funnel": "meio",
-    "theme": "azul",
-    "variant": 0,
-    "format": "antes_depois",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a comentar a dúvida para virar tema de um próximo post",
-    "keyword": "AJUDA",
-    "cover": "Antes de escrever outra linha sobre sua carreira",
-    "opener": "Traduzir anos de dedicação profissional em poucas linhas na internet costuma exigir mais esforço do que parece. No dia a",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Como contar sua experiência sem parecer genérico",
-    "pillar": "linkedin",
-    "angle": "experiências e conquistas"
-  },
-  {
     "topic": "Quebra de objeções sobre a consultoria de LinkedIn e o diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1702,5 +1685,22 @@
     "angle": "falar de conquistas sem exagero",
     "reel_formato": "pov",
     "cover": "POV: você tenta falar de conquistas sem parecer arrogante"
+  },
+  {
+    "topic": "Prioridades da semana e organização da rotina profissional",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "format": "pergunta",
+    "hook": "comparação inesperada entre duas coisas",
+    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
+    "keyword": "CHECK",
+    "cover": "Escolher prioridades é igual arrumar a mala de viagem pequena",
+    "opener": "Segunda-feira de manhã e a sua lista de pendências já parece um livro de receitas sem fim. O erro clássico é tratar tudo",
+    "story_format": "teaser",
+    "story_mode": "acompanha",
+    "story_title": "Escolher prioridades é igual arrumar a mala de viagem pequena",
+    "pillar": "produtividade",
+    "angle": "prioridades da semana"
   }
 ]
