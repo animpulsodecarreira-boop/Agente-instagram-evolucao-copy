@@ -339,18 +339,14 @@ def sintetizar_clipe(key, modelos, voz, texto, destino, grave=1.0, tempo=1.0, es
     raise ultimo or RuntimeError("nenhum modelo de voz funcionou")
 
 
-def gerar_narracao(roteiro, pasta):
-    """Clipes de voz do Reel. Devolve {'hook':clipe,'beats':[{'antes':clipe|None,'texto':clipe}],'cta':clipe,'voz':..,'modelo':..}
-    com clipe = {'path': Path, 'dur': segundos}. Levanta RuntimeError se algo falhar."""
+def _tts_clipes(texts, pasta):
+    """Gera um clip de voz por texto da sequencia (a ordem importa) e devolve {'clips': [...], 'modelo': ...}."""
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         raise RuntimeError("GEMINI_API_KEY ausente")
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     voz, grave = _cfg()
-    t_fala = falas(roteiro)
-    if not t_fala["hook"] or not t_fala["beats"]:
-        raise RuntimeError("roteiro sem texto para narrar")
     modelos = modelos_tts(key)
     inicio, usado = time.time(), {"modelo": modelos[0]}
     n = [0]
@@ -365,13 +361,9 @@ def gerar_narracao(roteiro, pasta):
         modelos[:] = [m] + [x for x in modelos if x != m]
         print(f"[voz] clipe {n[0]} ({d:.1f}s) com {m}/{voz}", flush=True)
         return {"path": p, "dur": d}
-    out = {"hook": clipe(t_fala["hook"]), "beats": []}
-    for b in t_fala["beats"]:
-        out["beats"].append({"antes": clipe(b["antes"]) if b["antes"] else None, "texto": clipe(b["texto"])})
-    out["cta"] = clipe(t_fala["cta"]) if t_fala["cta"] else None
-    # se a fala não cabe no teto do vídeo, acelera todos os clipes (no máximo 15%)
-    todos = [out["hook"], out["cta"]] + [c for b in out["beats"] for c in (b["antes"], b["texto"])]
-    todos = [c for c in todos if c]
+
+    clips = [clipe(t) for t in (texts or []) if t]
+    todos = list(clips)
     estimado = sum(c["dur"] for c in todos) + 0.6 * len(todos) + 1.0
     if estimado > TETO_FALA:
         fator = min(1.15, estimado / TETO_FALA)
@@ -379,7 +371,44 @@ def gerar_narracao(roteiro, pasta):
             acel = c["path"].with_suffix(".rapido.wav")
             _ffmpeg(["-i", str(c["path"]), "-af", f"atempo={fator:.4f}", "-ar", "24000", "-ac", "1", str(acel)])
             c["path"], c["dur"] = acel, _duracao(acel)
-    out.update(voz=voz, modelo=usado["modelo"])
+    return {"clips": clips, "modelo": usado["modelo"]}
+
+
+def gerar_clipes_seq(texts, pasta):
+    """Clips de voz para uma sequencia de textos (a ordem importa). Devolve {'clips': [...], 'modelo': ...}."""
+    return _tts_clipes(texts, pasta)
+
+
+def gerar_narracao(roteiro, pasta):
+    """Clips de voz do Reel. Devolve {'hook':clipe,'beats':[{'antes':clipe|None,'texto':clipe}],'cta':clipe,'voz':..,'modelo':..} com clipe = {'path': Path, 'dur': segundos}. Levanta RuntimeError se algo falhar."""
+    t_fala = falas(roteiro)
+    if not t_fala["hook"] or not t_fala["beats"]:
+        raise RuntimeError("roteiro sem texto para narrar")
+    seq = [t_fala["hook"]]
+    for b in t_fala["beats"]:
+        if b.get("antes"):
+            seq.append(b["antes"])
+        if b.get("texto"):
+            seq.append(b["texto"])
+    if t_fala["cta"]:
+        seq.append(t_fala["cta"])
+    got = _tts_clipes(seq, pasta)
+    clips = got["clips"]
+    voz, grave = _cfg()
+    out = {"hook": None, "beats": [], "cta": None, "voz": voz, "modelo": got["modelo"]}
+    i = 0
+    if clips:
+        out["hook"] = clips[i]
+        i += 1
+    for b in t_fala["beats"]:
+        antes = clips[i] if b.get("antes") else None
+        if b.get("antes") and i < len(clips):
+            i += 1
+        texto = clips[i] if i < len(clips) else None
+        i += 1
+        out["beats"].append({"antes": antes, "texto": texto})
+    if t_fala["cta"] and i < len(clips):
+        out["cta"] = clips[i]
     return out
 
 

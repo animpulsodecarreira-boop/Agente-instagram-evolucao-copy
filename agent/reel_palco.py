@@ -398,7 +398,7 @@ function render(t){camera(t);ctx.clearRect(0,0,W,H);fundo(t);
 '''
 
 
-def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None):
+def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None, roteiro=None):
     """Renderiza uma cena standalone enviada como arquivo HTML (ex.: as que o Claude entregou) e devolve
     (frames, duracao, dados da cena). A timeline da cena vem dela mesma (window.DURATION / window.seek)."""
     html = Path(arquivo).read_text(encoding="utf-8")
@@ -412,6 +412,43 @@ def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_
         pg = browser.new_page(viewport={"width": 1080, "height": 1920})
         erros = []
         pg.on("pageerror", lambda e: erros.append(str(e)[:200]))
+        fala = {}
+        if roteiro:
+            from .narracao import falas, _limpo, _ponto
+            nar = falas(roteiro) or {}
+            beats = nar.get("beats") or []
+            cta = nar.get("cta") or ""
+            gancho = nar.get("hook") or _limpo(roteiro.get("gancho"))
+            cenas = roteiro.get("cenas") or []
+            def fb(i):
+                b = beats[i] if i < len(beats) else {}
+                return b.get("texto") or (_ponto(cenas[i].get("texto")) if i < len(cenas) else "")
+            if nome == "cena_quadro_fluxo":
+                etapas = []
+                for i, c in enumerate(cenas):
+                    if not c.get("texto"):
+                        continue
+                    etapas.append({"texto": _limpo(c.get("texto")), "fala": fb(i)})
+                fala = {"titulo": gancho, "etapas": etapas, "fecho": cta}
+            elif nome.startswith("cena_passos"):
+                passos = []
+                for i, c in enumerate(cenas):
+                    if not c.get("texto"):
+                        continue
+                    passos.append({"rotulo": _limpo(c.get("rotulo")) or f"PASSO {i + 1}", "texto": _limpo(c.get("texto")), "fala": fb(i)})
+                fala = {"titulo": gancho, "passos": passos, "fecho": cta}
+            elif nome == "cena_quadro_checklist":
+                itens = []
+                for i, c in enumerate(cenas):
+                    if not c.get("texto"):
+                        continue
+                    itens.append({"texto": _limpo(c.get("texto")), "fala": fb(i)})
+                fala = {"titulo": gancho, "itens": itens, "fecho": cta}
+            elif nome == "cena_pergunta_mascote":
+                fala = {"titulo": gancho, "pergunta": gancho, "falaPergunta": fb(0) if beats else gancho,
+                        "resposta": fb(1) if len(beats) > 1 else cta, "falaResposta": fb(1) if len(beats) > 1 else cta}
+        if fala:
+            pg.add_init_script(f"window.REEL_FALA = {json.dumps(fala)};")
         pg.goto(f"file://{f}")
         pg.wait_for_timeout(500)
         if erros:
@@ -437,26 +474,13 @@ def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_
         browser.close()
     f.unlink(missing_ok=True)
     print(f"[reel-palco] cena {nome}: {len(frames)} quadros, {dur:.0f}s de vídeo", flush=True)
-    # a cena tem a timeline própria (window.DURATION), mas a fala precisa entrar no mix: sobe os clipes na sequência
-    voz = []
-    t = 0.15
-    if audios:
-        hc = audios.get("hook") or {}
-        if hc.get("path"):
-            voz.append({"path": str(hc["path"]), "t0": round(t, 3)})
-            t += float(hc.get("dur") or 0)
-        for b in audios.get("beats") or []:
-            antes, texto = b.get("antes") or {}, b.get("texto") or {}
-            if antes.get("path"):
-                voz.append({"path": str(antes["path"]), "t0": round(t, 3)})
-                t += float(antes.get("dur") or 0)
-            if texto.get("path"):
-                voz.append({"path": str(texto["path"]), "t0": round(t, 3)})
-                t += float(texto.get("dur") or 0)
-        cc = audios.get("cta") or {}
-        if cc.get("path"):
-            voz.append({"path": str(cc["path"]), "t0": round(t, 3)})
-    return frames, dur, {"voz": voz, "total": dur, "beats": []}
+    cronas = []
+    try:
+        cronas = pg.evaluate("window.CRONAS") or []
+    except Exception as e:
+        print(f"[reel-palco] nao consegui ler a linha do tempo da cena ({str(e)[:120]}); usando a fala da roteiro", flush=True)
+    cronas = [c for c in (cronas or []) if c.get("texto")]
+    return frames, dur, {"voz": None, "total": dur, "beats": [], "cronas": cronas}
 
 
 def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostrar_link: bool = False, audios=None, animacao: str = "plano"):
@@ -464,13 +488,13 @@ def render_reel_palco(roteiro, formato, workdir: Path, capa: Path = None, mostra
     `animacao` escolhe qual variante do palco renderizar; sem ela, sorteia do pool."""
     roteiro = limpar_campos_formato(roteiro, formato)
     if animacao == "cena_passos_mascote":
-        return _render_cena("cena_passos_mascote", Path(ASSETS) / "reel_cena_passos_mascote.html", workdir, capa, mostrar_link, audios)
+        return _render_cena("cena_passos_mascote", Path(ASSETS) / "reel_cena_passos_mascote.html", workdir, capa, mostrar_link, audios, roteiro)
     if animacao == "cena_pergunta_mascote":
-        return _render_cena("cena_pergunta_mascote", Path(ASSETS) / "reel_cena_pergunta_mascote.html", workdir, capa, mostrar_link, audios)
+        return _render_cena("cena_pergunta_mascote", Path(ASSETS) / "reel_cena_pergunta_mascote.html", workdir, capa, mostrar_link, audios, roteiro)
     if animacao == "cena_quadro_checklist":
-        return _render_cena("cena_quadro_checklist", Path(ASSETS) / "reel_cena_quadro_checklist.html", workdir, capa, mostrar_link, audios)
+        return _render_cena("cena_quadro_checklist", Path(ASSETS) / "reel_cena_quadro_checklist.html", workdir, capa, mostrar_link, audios, roteiro)
     if animacao == "cena_quadro_fluxo":
-        return _render_cena("cena_quadro_fluxo", Path(ASSETS) / "reel_cena_quadro_fluxo.html", workdir, capa, mostrar_link, audios)
+        return _render_cena("cena_quadro_fluxo", Path(ASSETS) / "reel_cena_quadro_fluxo.html", workdir, capa, mostrar_link, audios, roteiro)
     if animacao and animacao != "plano":
         print(f"[reel-palco] animacao '{animacao}' ainda nao implementada; usando a 'plano'", flush=True)
         animacao = "plano"

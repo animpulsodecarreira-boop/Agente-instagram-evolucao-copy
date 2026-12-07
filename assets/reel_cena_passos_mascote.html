@@ -31,7 +31,7 @@
 </div>
 <script>
 /* ===== CONFIG: é só isto que o Gemini precisa preencher ===== */
-const CONFIG = {
+const CONFIG = window.REEL_FALA || {
   titulo: "Como se preparar para uma <b>entrevista</b>",
   passos: [
     { rotulo: "PASSO", texto: "Pesquise a empresa", fala: "Primeiro, pesquise a empresa" },
@@ -186,7 +186,7 @@ function comemora(t){
   tl.to({},{duration:.01},t+durFala(cfg.fecho)+1.2);
 }
 
-window.DURATION=tl.duration();
+window.CRONAS=lista;window.DURATION=tl.duration();
 tl.eventCallback('onUpdate',()=>atualiza(tl.time()));
 atualiza(0);
 window.seek=s=>{tl.pause(s);atualiza(s)};

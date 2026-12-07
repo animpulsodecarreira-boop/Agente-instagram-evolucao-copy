@@ -31,7 +31,7 @@
 </div>
 <script>
 /* ===== CONFIG: é só isto que o Gemini precisa preencher ===== */
-const CONFIG = {
+const CONFIG = window.REEL_FALA || {
   titulo: "O caminho até a entrevista",
   etapas: [
     { texto: "Currículo", fala: "Tudo começa no seu currículo" },
@@ -208,7 +208,7 @@ function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:
   legenda(lista);tl.to({},{duration:.01},fim);
 }
 
-window.DURATION=tl.duration();
+window.CRONAS=lista;window.DURATION=tl.duration();
 tl.eventCallback('onUpdate',()=>atualiza(tl.time()));
 atualiza(0);
 window.seek=s=>{tl.pause(s);atualiza(s)};

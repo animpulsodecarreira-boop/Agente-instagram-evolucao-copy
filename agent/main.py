@@ -480,30 +480,43 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
     roteiro = limpar_campos_formato(roteiro, formato)
     if os.getenv("REEL_ESTILO", "palco") == "palco":
         audios, narr = None, "desligada"
-        if os.getenv("NARRACAO", "1").strip() != "0" and os.getenv("GEMINI_API_KEY"):
-            try:
-                from .narracao import gerar_narracao
-                _log("gerando a narração (voz do Gemini)")
-                audios = gerar_narracao(roteiro, out / "_voz")
-                narr = f"voz {audios['voz']} ({audios['modelo']})"
-            except Exception as e:
-                print(tg.redact(traceback.format_exc()), file=sys.stderr)
-                audios, narr = None, "sem narração: " + tg.redact(str(e))[:140]
         try:
             from .reel_palco import escolher_animacao, render_reel_palco
-            frames, _seg, dados = render_reel_palco(roteiro, formato, frames_dir, capa=out / "reel_capa.png",
-                                                    mostrar_link=mostrar_link, audios=audios,
-                                                    animacao=os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao())
-            _log(f"{len(frames)} quadros prontos (palco); montando o vídeo")
-            try:
-                make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=dados.get("voz") if audios else None)
-            except Exception:
-                if not audios:
-                    raise
-                print(tg.redact(traceback.format_exc()), file=sys.stderr)
-                _log("não consegui misturar a voz; montando o vídeo sem narração")
-                narr = "sem narração: erro ao misturar o áudio"
-                make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True)
+            animacao = os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao()
+            if animacao.startswith("cena_"):
+                frames, dur, dados = render_reel_palco(roteiro, formato, frames_dir, capa=out / "reel_capa.png",
+                                                      mostrar_link=mostrar_link, audios=None, animacao=animacao)
+                _log(f"{len(frames)} quadros prontos (palco); montando o vídeo")
+                cronas = dados.get("cronas") or []
+                cronas = sorted(cronas, key=lambda c: c.get("ini") or 0)
+                texts = [str(c.get("texto") or "") for c in cronas if c.get("texto")]
+                from .narracao import gerar_clipes_seq
+                if texts:
+                    audios = gerar_clipes_seq(texts, out / "_voz")
+                    narr = f"voz {audios.get('modelo')}"
+                voz = []
+                clips = (audios or {}).get("clips") or []
+                for c, cl in zip(cronas, clips):
+                    voz.append({"path": str(cl["path"]), "t0": round(float(c.get("ini") or 0), 3)})
+                make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=voz)
+            else:
+                if os.getenv("NARRACAO", "1").strip() != "0" and os.getenv("GEMINI_API_KEY"):
+                    from .narracao import gerar_narracao
+                    _log("gerando a narração (voz do Gemini)")
+                    audios = gerar_narracao(roteiro, out / "_voz")
+                    narr = f"voz {audios['voz']} ({audios['modelo']})"
+                frames, _seg, dados = render_reel_palco(roteiro, formato, frames_dir, capa=out / "reel_capa.png",
+                                                        mostrar_link=mostrar_link, audios=audios, animacao=animacao)
+                _log(f"{len(frames)} quadros prontos (palco); montando o vídeo")
+                try:
+                    make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=dados.get("voz") if audios else None)
+                except Exception:
+                    if not audios:
+                        raise
+                    print(tg.redact(traceback.format_exc()), file=sys.stderr)
+                    _log("não consegui misturar o áudio; montando o vídeo sem narração")
+                    narr = "sem narração: erro ao misturar o áudio"
+                    make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True)
             return "palco", roteiro, narr
         except Exception:
             print(tg.redact(traceback.format_exc()), file=sys.stderr)
