@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como falar de salário sem travar na entrevista?",
+  "destaque": "salário",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Pesquise valores antes da reunião",
+    "fala": "Pesquise a média do mercado para o seu cargo antes da reunião.",
+    "apoio": "Conhecer os números da sua função traz segurança na hora."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Chutes mostram falta de preparo",
+    "fala": "Falar valores sem base técnica demonstra que você não conhece seu valor.",
+    "apoio": "Argumente com base nas suas entregas e no seu tempo de carreira."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Deixe a empresa falar primeiro",
+    "fala": "Espere a outra parte abrir os números antes de dar sua proposta.",
+    "apoio": "Ouça a faixa salarial oferecida para só depois negociar os detalhes."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

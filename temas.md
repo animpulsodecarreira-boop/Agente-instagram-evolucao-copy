@@ -77,7 +77,7 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 | benefícios além do salário | 1 | 2026-11-23 |
 | dizer não com educação | 1 | 2026-11-22 |
 | pedir tempo para decidir | 1 | 2026-12-05 |
-| preparar a conversa sobre salário | 0 | - |
+| preparar a conversa sobre salário | 1 | 2026-12-06 |
 
 ## Desenvolvimento e aprendizado contínuo
 

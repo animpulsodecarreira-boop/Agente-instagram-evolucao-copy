@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Quebra de objeções sobre a consultoria de LinkedIn e o diagnóstico gratuito",
-    "funnel": "fundo",
-    "theme": "geometrico",
-    "variant": 1,
-    "format": "comparativo",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "QUERO",
-    "cover": "A sensação de atualizar o LinkedIn e achar que nada muda",
-    "opener": "Quem passa horas tentando adivinhar o que escrever no perfil para destravar a recolocação costuma esbarrar em crenças qu",
-    "story_format": "digitar",
-    "story_mode": "paralela",
-    "story_title": "A única pessoa que não consegue ler suas próprias entrelinhas é você mesmo",
-    "pillar": "linkedin",
-    "angle": null
-  },
-  {
     "topic": "Transição e recolocação de carreira com reposicionamento da experiência anterior",
     "funnel": "fundo",
     "theme": "escuro",
@@ -1702,5 +1685,15 @@
     "story_title": "Escolher prioridades é igual arrumar a mala de viagem pequena",
     "pillar": "produtividade",
     "angle": "prioridades da semana"
+  },
+  {
+    "topic": "Como preparar a conversa sobre salário",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "negociacao",
+    "angle": "preparar a conversa sobre salário",
+    "reel_formato": "resposta_rapida",
+    "cover": "Como falar de salário sem travar na entrevista?"
   }
 ]
