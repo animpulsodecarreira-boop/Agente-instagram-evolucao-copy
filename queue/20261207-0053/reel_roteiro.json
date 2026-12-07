@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: quer saber como cobrar o resultado da entrevista?",
+  "destaque": "resultado",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Seu interesse real na vaga aberta",
+    "fala": "Ele avalia o seu real interesse na vaga e na empresa.",
+    "apoio": "Mostra que você realmente quer trabalhar ali."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Mande mensagem após o prazo combinado",
+    "fala": "Espere o prazo combinado passar antes de enviar qualquer mensagem.",
+    "apoio": "Respeite o tempo do processo seletivo."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Cobrar todo dia com tom de pressa",
+    "fala": "Evite cobrar diariamente com tom de pressa ou cobrança.",
+    "apoio": "Mantenha a calma e a postura profissional."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}

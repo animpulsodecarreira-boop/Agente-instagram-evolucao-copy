@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Transição e recolocação de carreira com reposicionamento da experiência anterior",
-    "funnel": "fundo",
-    "theme": "escuro",
-    "variant": 2,
-    "format": "caso_hipotetico",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a comentar {kw} para receber o diagnóstico",
-    "keyword": "PERFIL",
-    "cover": "Mudar de carreira é como desmontar uma casa antiga para construir outra no mesmo terreno",
-    "opener": "Mudar de rumo profissional costuma trazer aquela sensação incômoda de estar começando do zero, como se todo o tempo inve",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Mudar de carreira é como desmontar uma casa antiga para construir outra no mesmo",
-    "pillar": "transicao",
-    "angle": "reposicionar a experiência anterior"
-  },
-  {
     "topic": "Como as palavras-chave no LinkedIn ajudam recrutadores a encontrarem seu perfil e a importância do diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "claro",
@@ -1695,5 +1678,15 @@
     "angle": "preparar a conversa sobre salário",
     "reel_formato": "resposta_rapida",
     "cover": "Como falar de salário sem travar na entrevista?"
+  },
+  {
+    "topic": "Como perguntar o resultado da entrevista de emprego sem parecer ansioso",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "entrevista",
+    "angle": "acompanhamento depois da entrevista",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: quer saber como cobrar o resultado da entrevista?"
   }
 ]
