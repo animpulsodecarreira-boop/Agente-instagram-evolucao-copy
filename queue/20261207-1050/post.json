@@ -1,0 +1,30 @@
+{
+  "id": "20261207-1050",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 2,
+  "topic": "Sinais de confusao no titulo e Sobre do LinkedIn",
+  "caption": "Um perfil confuso faz a pessoa que esta contratando fechar a aba em segundos. Compartilhe com quem precisa ajustar o LinkedIn hoje.\n\n#transicaodecarreira #recolocacao #linkedin #curriculo #posicionamentoprofissional",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "título e Sobre",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "antes_de",
+  "reel_origem": "gemini",
+  "reel_estilo": "gancho",
+  "reel_narracao": "sem narração: estilo simples (o palco falhou)",
+  "revisao": [
+    "cena 1: “dificeis” não está no dicionário (sugestões: difíceis)",
+    "cena 1: “funcao” não está no dicionário (sugestões: nunca, fundo, função)",
+    "cena 1: “voce” não está no dicionário (sugestões: você, doce, vice)",
+    "cena 2: “nao” não está no dicionário (sugestões: não, no, na)",
+    "cena 2: “tecnica” não está no dicionário (sugestões: técnica)",
+    "cena 3: “situacao” não está no dicionário (sugestões: situação, situada, situado)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261207-1050/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261207-1050/reel.mp4"
+}

@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como as palavras-chave no LinkedIn ajudam recrutadores a encontrarem seu perfil e a importância do diagnóstico gratuito",
-    "funnel": "fundo",
-    "theme": "claro",
-    "variant": 0,
-    "format": "oferta",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "convidar a mandar DM com a palavra {kw}",
-    "keyword": "TITULO",
-    "cover": "Por que o seu perfil não aparece nas buscas de quem contrata?",
-    "opener": "Muitas pessoas capricham na trajetória, mas esquecem que as palavras certas são a ponte para serem encontradas no Linked",
-    "story_format": "chat",
-    "story_mode": "paralela",
-    "story_title": "Dúvida no trabalho",
-    "pillar": "linkedin",
-    "angle": "palavras-chave"
-  },
-  {
     "topic": "Uma música para o fim de semana e desligar da rotina",
     "funnel": "leve",
     "theme": "claro",
@@ -1688,5 +1671,15 @@
     "angle": "acompanhamento depois da entrevista",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: quer saber como cobrar o resultado da entrevista?"
+  },
+  {
+    "topic": "Sinais de confusao no titulo e Sobre do LinkedIn",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "título e Sobre",
+    "reel_formato": "antes_de",
+    "cover": "Antes de atualizar o perfil, confira 3 coisas"
   }
 ]

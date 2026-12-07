@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "gancho",
+ "roteiro": {
+  "gancho": "Antes de atualizar o perfil, confira 3 coisas",
+  "destaque": "perfil",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Seu titulo usa termos dificeis de entender",
+    "fala": "Evite palavras complicadas e diga exatamente qual funcao voce executa todos os dias",
+    "apoio": "Excesso de siglas confunde quem busca profissionais."
+   },
+   {
+    "rotulo": "2",
+    "texto": "O resumo parece uma lista de adjetivos",
+    "fala": "Mostre exemplos reais de projetos que voce liderou em vez de apenas elogios",
+    "apoio": "Palavras soltas nao provam sua capacidade tecnica."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Falta dizer o que voce faz hoje",
+    "fala": "Deixe claro o momento atual da sua carreira logo nos primeiros parágrafos",
+    "apoio": "Quem chega precisa saber sua situacao imediata."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}
