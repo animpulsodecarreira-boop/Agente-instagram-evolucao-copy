@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "gancho",
+ "roteiro": {
+  "gancho": "Pare de inventar desculpas para a sua pausa",
+  "destaque": "pausa",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Coloque o período e os aprendizados",
+    "fala": "Insira as datas exatas e o que você estudou ou fez no intervalo.",
+    "apoio": "Meses e anos claros."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "O recrutador quer clareza nas datas",
+    "fala": "A transparência gera confiança imediata em quem lê o seu documento.",
+    "apoio": "Sem esconder nada."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Atualize as datas no documento",
+    "fala": "Abra o seu arquivo agora e ajuste o período que ficou sem emprego.",
+    "apoio": "Cinco minutos."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

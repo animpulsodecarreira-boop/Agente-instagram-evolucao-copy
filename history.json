@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Uma música para o fim de semana e desligar da rotina",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 2,
-    "format": "primeira_semana",
-    "hook": "exagero de brincadeira (deixe claro que é brincadeira)",
-    "cta": "perguntar o que a pessoa vai fazer no fim de semana",
-    "keyword": "TITULO",
-    "cover": "Aviso oficial: proibido pensar em trabalho nos proximos dois dias",
-    "opener": "A unica playlist valida para este momento e aquela que faz a gente esquecer qualquer boleto ou pendencia. O fim de seman",
-    "story_format": "chat",
-    "story_mode": "acompanha",
-    "story_title": "Plano para o sabado",
-    "pillar": "leve_fora",
-    "angle": "uma música para o fim de semana"
-  },
-  {
     "topic": "Domingo à noite vs. segunda cedo",
     "funnel": "leve",
     "theme": "azul",
@@ -1681,5 +1664,15 @@
     "angle": "título e Sobre",
     "reel_formato": "antes_de",
     "cover": "Antes de atualizar o perfil, confira 3 coisas"
+  },
+  {
+    "topic": "Como lidar com lacunas no histórico ao montar o currículo",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "curriculo",
+    "angle": "lacunas no histórico",
+    "reel_formato": "pare",
+    "cover": "Pare de inventar desculpas para a sua pausa"
   }
 ]
