@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "gancho",
+ "roteiro": {
+  "gancho": "3 coisas que ninguém conta sobre perguntas ao recrutador",
+  "destaque": "perguntas ao recrutador",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Pergunte sobre os desafios da vaga",
+    "fala": "Descubra os maiores desafios da vaga para entender o que esperam de voce.",
+    "apoio": "Mostra interesse real nos problemas do dia a dia."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Questione sobre os proximos passos",
+    "fala": "Pergunte quais sao as proximas etapas para saber o ritmo do processo.",
+    "apoio": "Evita a ansiedade de ficar esperando sem saber o prazo."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Pergunte o que define sucesso no cargo",
+    "fala": "Saiba o que define um bom desempenho nos primeiros meses na empresa.",
+    "apoio": "Ajuda a alinhar o que e prioridade para a gestao."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}
