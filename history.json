@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Feriado com fim de semana e a arte de desligar de verdade",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 1,
-    "format": "descanso",
-    "hook": "confissão leve ('ninguém fala, mas...')",
-    "cta": "pedir uma palavra que resuma a semana da pessoa",
-    "keyword": "AJUDA",
-    "cover": "Ninguém fala, mas feriado colado no fim de semana dá até uma ponta de culpa",
-    "opener": "Parece ironia: a gente espera semanas por um feriado colado no sábado e domingo, mas quando ele finalmente chega, o cére",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Nota mental de folga prolongada",
-    "pillar": "leve_rotina",
-    "angle": null
-  },
-  {
     "topic": "Sábado de tarde e a arte de descansar sem pressa",
     "funnel": "leve",
     "theme": "azul",
@@ -1667,5 +1650,22 @@
     "angle": "perguntas para fazer ao recrutador",
     "reel_formato": "lista",
     "cover": "3 coisas que ninguém conta sobre perguntas ao recrutador"
+  },
+  {
+    "topic": "Mensagens objetivas no trabalho",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "format": "checklist",
+    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
+    "cta": "convidar a seguir o perfil para a próxima dica",
+    "keyword": "AJUDA",
+    "cover": "Por que aquela sua mensagem no chat do trabalho foi lida e ignorada?",
+    "opener": "Você manda uma pergunta direta e recebe de volta um ponto de interrogação seguido de silêncio. Muitas vezes o problema n",
+    "story_format": "chat",
+    "story_mode": "paralela",
+    "story_title": "Café da tarde",
+    "pillar": "comunicacao",
+    "angle": "mensagens objetivas"
   }
 ]

@@ -61,9 +61,9 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
+| mensagens objetivas | 2 | 2026-12-08 |
 | falar de conquistas sem exagero | 1 | 2026-12-06 |
 | feedback | 1 | 2026-12-02 |
-| mensagens objetivas | 1 | 2026-11-04 |
 | networking sem constrangimento | 1 | 2026-11-30 |
 | pedir ajuda ou indicação | 1 | 2026-11-20 |
 | reuniões | 1 | 2026-11-27 |

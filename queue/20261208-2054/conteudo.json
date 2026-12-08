@@ -1,0 +1,42 @@
+{
+  "topic": "Mensagens objetivas no trabalho",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Por que aquela sua mensagem no chat do trabalho foi lida e ignorada?",
+      "body": "Teste rápido para saber se o seu texto vai direto ao ponto ou pede muita interpretação."
+    },
+    {
+      "kind": "check",
+      "title": "Autoavaliação rápida",
+      "items": [
+        "O assunto está logo na primeira linha",
+        "A pergunta final pede apenas um sim ou não",
+        "O texto cabe inteiro na tela sem rolar",
+        "Não tem bom dia seguido de como vai você"
+      ],
+      "note": "Se marcou menos de duas, a sua mensagem está exigindo esforço demais de quem lê."
+    },
+    {
+      "kind": "content",
+      "title": "O perigo do bom dia solto",
+      "body": "Mandar um oi e esperar a pessoa responder antes de explicar o motivo paralisa o outro lado. Coloque a dúvida junto com a saudação.",
+      "highlight": "Quem recebe precisa adivinhar o tamanho do problema."
+    },
+    {
+      "kind": "content",
+      "title": "Contexto demais confunde",
+      "body": "Ninguém precisa do histórico de ontem para resolver a urgência de hoje. Resuma a história em uma frase e vá direto ao pedido.",
+      "highlight": "Menos rodeio, mais clareza na resposta."
+    },
+    {
+      "kind": "cta",
+      "title": "Gostou da dica de clareza?",
+      "body": "Siga o perfil para receber mais orientações sobre comunicação profissional todos os dias.",
+      "show_link": false
+    }
+  ]
+}
