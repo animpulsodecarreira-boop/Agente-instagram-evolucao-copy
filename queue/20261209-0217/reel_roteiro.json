@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "gancho",
+ "roteiro": {
+  "gancho": "Resumo longo no currículo funciona? Mito",
+  "destaque": "Mito",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Parágrafos longos contam toda a sua história",
+    "fala": "Textos longos na abertura do currículo acabam cansando quem vai fazer a leitura.",
+    "apoio": "Texto longo"
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "Frases curtas entregam seu foco mais rápido",
+    "fala": "Na prática, frases diretas mostram sua especialidade principal logo nos primeiros segundos de contato.",
+    "apoio": "Foco direto"
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Escreva três linhas com sua principal especialidade",
+    "fala": "Resuma sua trajetória em poucas linhas destacando apenas a sua principal entrega atual.",
+    "apoio": "Três linhas"
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

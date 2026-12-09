@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Sábado de tarde e a arte de descansar sem pressa",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 2,
-    "format": "recomendacao",
-    "hook": "convite para escolher um lado ('time X ou time Y?')",
-    "cta": "convidar a contar nos comentários a situação mais engraçada que já viveu no trabalho (sem citar empresas ou pessoas)",
-    "keyword": "QUERO",
-    "cover": "Time soneca no sofá ou time passeio na rua?",
-    "opener": "Chega essa hora do sábado e parece que o tempo finalmente resolve andar no ritmo certo.",
-    "story_format": "pergunta",
-    "story_mode": "paralela",
-    "story_title": "Qual café ou lanche salva o seu humor numa tarde qualquer?",
-    "pillar": "leve_fora",
-    "angle": null
-  },
-  {
     "topic": "Tradutor sincero das mensagens no grupo do trabalho",
     "funnel": "leve",
     "theme": "claro",
@@ -1667,5 +1650,15 @@
     "story_title": "Café da tarde",
     "pillar": "comunicacao",
     "angle": "mensagens objetivas"
+  },
+  {
+    "topic": "Tamanho ideal do resumo profissional no currículo",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "pillar": "curriculo",
+    "angle": "resumo profissional",
+    "reel_formato": "mito",
+    "cover": "Resumo longo no currículo funciona? Mito"
   }
 ]
