@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Tradutor sincero das mensagens no grupo do trabalho",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 0,
-    "format": "tradutor_corporativo",
-    "hook": "pergunta bem-humorada que gera identificação",
-    "cta": "pedir para comentar qual opção ou time a pessoa é",
-    "keyword": "PERFIL",
-    "cover": "Você também precisa de um tradutor para o grupo da firma?",
-    "opener": "Quem nunca parou olhando para uma notificação no chat da equipe tentando decifrar o subtexto por trás de um simples ok?",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Existe um dicionário não oficial para as mensagens da firma",
-    "pillar": "leve_mundo",
-    "angle": "o grupo do trabalho"
-  },
-  {
     "topic": "Dia das bruxas e o descanso no fim de semana",
     "funnel": "leve",
     "theme": "azul",
@@ -1660,5 +1643,15 @@
     "angle": "resumo profissional",
     "reel_formato": "mito",
     "cover": "Resumo longo no currículo funciona? Mito"
+  },
+  {
+    "topic": "Controlar a ansiedade durante a busca por emprego",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 1,
+    "pillar": "transicao",
+    "angle": "lidar com a ansiedade da busca",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 em controlar a ansiedade na busca por emprego"
   }
 ]

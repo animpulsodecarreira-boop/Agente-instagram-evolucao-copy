@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "gemini",
+ "estilo": "gancho",
+ "roteiro": {
+  "gancho": "O erro nº 1 em controlar a ansiedade na busca por emprego",
+  "destaque": "ansiedade",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Ficar conferindo vagas o dia todo",
+    "fala": "Passar o dia inteiro atualizando a página de vagas desgasta sua energia mental.",
+    "apoio": "Limite o tempo de busca na rotina."
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Aumenta o cansaço e a pressa",
+    "fala": "Isso apenas gera mais desgaste emocional e sensação de paralisação diária.",
+    "apoio": "O excesso de estímulos cansa a mente."
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Defina horários certos para a busca",
+    "fala": "Na prática, estabeleça blocos específicos do dia para enviar currículos e depois desligue.",
+    "apoio": "Separe momentos do dia para focar em outras atividades."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
