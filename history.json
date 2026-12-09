@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Dia das bruxas e o descanso no fim de semana",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 1,
-    "format": "pergunta_leve",
-    "hook": "observação engraçada do dia a dia no trabalho",
-    "cta": "convidar a marcar ou mandar para um colega que se identifica",
-    "keyword": "TITULO",
-    "cover": "Qual monstro assombra o seu fim de semana?",
-    "opener": "A verdade é que descansar de verdade deveria contar como habilidade essencial no currículo da vida. Quem foi que invento",
-    "story_format": "digitar",
-    "story_mode": "paralela",
-    "story_title": "A unica bruxaria que a gente queria dominar agora era a arte de sumir com os boletos",
-    "pillar": "leve_descanso",
-    "angle": null
-  },
-  {
     "topic": "leve: rituais e manias engraçadas do expediente",
     "funnel": "leve",
     "theme": "claro",
@@ -1653,5 +1636,15 @@
     "angle": "lidar com a ansiedade da busca",
     "reel_formato": "erro",
     "cover": "O erro nº 1 em controlar a ansiedade na busca por emprego"
+  },
+  {
+    "topic": "Como responder à pergunta fale sobre você na entrevista",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "pillar": "entrevista",
+    "angle": "'fale sobre você'",
+    "reel_formato": "antes_depois",
+    "cover": "Fale sobre você: veja a diferença"
   }
 ]

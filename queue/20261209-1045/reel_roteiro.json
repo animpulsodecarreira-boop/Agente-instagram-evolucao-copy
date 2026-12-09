@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Fale sobre você: veja a diferença",
+  "destaque": "fale sobre você",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Trabalhei com vendas e busco novos desafios",
+    "fala": "Apresente sua trajetória profissional resumindo sua experiência recente e o seu foco atual.",
+    "antes": "Sou formado em administração e gosto de desafios",
+    "apoio": "Resuma sua trajetória profissional"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Foquei em projetos de atendimento e gestão",
+    "fala": "Mostre quais foram as suas principais entregas e os resultados obtidos na carreira.",
+    "antes": "Minha vida pessoal começou assim e tal",
+    "apoio": "Destaque entregas reais e relevantes"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
