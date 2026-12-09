@@ -154,7 +154,7 @@ function atualiza(t){
 function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:'back.out(1.5)'},t)}
 
 {
-  const cfg=CONFIG;const lista=[];
+  const cfg=CONFIG;var lista=[];
   S.t=0;cfg.itens.forEach((_,k)=>S['i'+k]=0);S.hl=0;
   criaQuadro((x,S)=>{
     x.fillStyle='#f5a524';x.fillRect(0,0,800,150);

@@ -154,7 +154,7 @@ function atualiza(t){
 function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:'back.out(1.5)'},t)}
 
 {
-  const cfg=CONFIG;const lista=[];
+  const cfg=CONFIG;var lista=[];
   S.t=0;cfg.etapas.forEach((_,k)=>{S['b'+k]=0;S['a'+k]=0});S.ok=0;
   const Y=[170,470,770];
   const bulb=new THREE.Group();bulb.position.set(0,3.5,0);bulb.scale.setScalar(.001);palco.add(bulb);
