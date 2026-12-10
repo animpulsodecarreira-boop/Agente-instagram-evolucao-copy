@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como sua rede de contatos lê seu perfil?",
+  "destaque": "rede de contatos",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Eles olham o título e o resumo",
+    "fala": "As pessoas batem o olho direto no seu título e no resumo rápido.",
+    "apoio": "Informação direta no topo."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Ninguém perde tempo lendo texto longo",
+    "fala": "Ninguém tem paciência para ler textos longos e confusos na internet.",
+    "apoio": "Visão geral em segundos."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Deixe sua principal função bem clara",
+    "fala": "Na prática, escreva exatamente o que você faz de forma muito simples.",
+    "apoio": "Esclareça sua função atual."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
