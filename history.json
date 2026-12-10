@@ -1,22 +1,5 @@
 [
   {
-    "topic": "leve: rituais e manias engraçadas do expediente",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 2,
-    "format": "time_quiz",
-    "hook": "exagero de brincadeira (deixe claro que é brincadeira)",
-    "cta": "perguntar o que a pessoa vai fazer no fim de semana",
-    "keyword": "CHECK",
-    "cover": "Você é do time que tem 84 abas abertas por pura sobrevivência?",
-    "opener": "Entre canecas esquecidas no micro-ondas e dezenas de abas que ninguém nunca vai ler, todo mundo desenvolve seus próprios",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Você é do time que tem 84 abas abertas por pura sobrevivência?",
-    "pillar": "leve_rotina",
-    "angle": null
-  },
-  {
     "topic": "Pequenas coisas da rotina pelas quais agradecer com humor leve",
     "funnel": "leve",
     "theme": "azul",
@@ -1646,5 +1629,22 @@
     "angle": "'fale sobre você'",
     "reel_formato": "antes_depois",
     "cover": "Fale sobre você: veja a diferença"
+  },
+  {
+    "topic": "Pausas e energia no trabalho",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "format": "antes_depois",
+    "hook": "pergunta direta que gera identificação",
+    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
+    "keyword": "QUERO",
+    "cover": "Você sente culpa quando para por dez minutos no trabalho?",
+    "opener": "Sexta-feira, 16h. Você relê a mesma frase pela quarta vez e continua sem entender o sentido. O erro foi tentar empurrar ",
+    "story_format": "pergunta",
+    "story_mode": "acompanha",
+    "story_title": "Qual foi a última vez que você parou dez minutos de verdade?",
+    "pillar": "produtividade",
+    "angle": "pausas e energia"
   }
 ]
