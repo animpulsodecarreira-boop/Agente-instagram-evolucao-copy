@@ -11,7 +11,7 @@
   "stories": 0,
   "pillar": "linkedin",
   "angle": "rede de contatos",
-  "reel_status": "pending",
+  "reel_status": "published",
   "reel_modo": "gancho",
   "reel_origem": "gemini",
   "reel_estilo": "palco",
@@ -19,5 +19,7 @@
   "revisao": [],
   "reel_formato": "pare",
   "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0756/reel_capa.png",
-  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0756/reel.mp4"
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0756/reel.mp4",
+  "reel_publish_started_at": "2026-12-10T11:39:20-03:00",
+  "reel_media_id": "18103048331119271"
 }
