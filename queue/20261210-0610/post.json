@@ -1,0 +1,25 @@
+{
+  "id": "20261210-0610",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 1,
+  "topic": "O que colocar na mensagem de apresentação ao enviar o currículo",
+  "caption": "Enviar o currículo acompanhado de uma mensagem clara ajuda quem está recrutando a entender seu foco de imediato. Salve este post para lembrar da dica ou mande para quem precisa saber.\n\n#transicaodecarreira #curriculo #buscadeemprego #mercadodetrabalho #recolocacaoprofissional",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "curriculo",
+  "angle": "carta ou mensagem de apresentação",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pov",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0610/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0610/reel.mp4"
+}

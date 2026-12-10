@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você anexa o currículo sem escrever nada na mensagem",
+  "destaque": "sem escrever nada",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Quem recebe precisa entender seu foco logo",
+    "fala": "A pessoa que lê precisa saber sua intenção logo nos primeiros segundos.",
+    "apoio": "Mensagem vazia passa a impressão de envio em massa."
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Escreva seu objetivo e cite uma habilidade chave",
+    "fala": "Coloque qual vaga busca e qual habilidade principal resolve o problema deles.",
+    "apoio": "Seja direto sobre o cargo e a experiência central."
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "Sua apresentação mostra clareza antes da leitura",
+    "fala": "O texto curto facilita a leitura e valoriza o documento enviado em anexo.",
+    "apoio": "Mostra preparo e respeito pelo tempo de quem contrata."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}

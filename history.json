@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Pequenas coisas da rotina pelas quais agradecer com humor leve",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 0,
-    "format": "mitos_trabalho",
-    "hook": "comparação inesperada entre duas situações",
-    "cta": "convidar a salvar para ler na segunda-feira",
-    "keyword": "AJUDA",
-    "cover": "Ganhar na loteria é bom, mas você já teve uma reunião cancelada?",
-    "opener": "Nem só de grandes conquistas vive o expediente. Às vezes, o motivo genuíno de alegria do dia cabe em uma mensagem dizend",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Desculpa sincera no chat",
-    "pillar": "leve_fora",
-    "angle": "pequenas coisas pelas quais agradecer"
-  },
-  {
     "topic": "Sinais de que o seu dia terminou sem clareza sobre o que você realmente fez",
     "funnel": "topo",
     "theme": "azul",
@@ -1646,5 +1629,15 @@
     "story_title": "Qual foi a última vez que você parou dez minutos de verdade?",
     "pillar": "produtividade",
     "angle": "pausas e energia"
+  },
+  {
+    "topic": "O que colocar na mensagem de apresentação ao enviar o currículo",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": "carta ou mensagem de apresentação",
+    "reel_formato": "pov",
+    "cover": "POV: você anexa o currículo sem escrever nada na mensagem"
   }
 ]
