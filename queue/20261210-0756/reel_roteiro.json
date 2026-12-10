@@ -6,24 +6,24 @@
   "cenas": [
    {
     "rotulo": "FAÇA ASSIM",
-    "texto": "Atualize seu resumo profissional agora",
-    "fala": "Mostre claramente quem você é e qual problema resolve para o mercado.",
-    "apoio": "Tela limpa com fonte grande"
+    "texto": "Atualize seu resumo com clareza",
+    "fala": "Mostre seus projetos atuais para que os colegas entendam seu trabalho.",
+    "apoio": "Foto de perfil atualizada"
    },
    {
     "rotulo": "POR QUÊ",
-    "texto": "Sua rede avalia tudo todo dia",
-    "fala": "Contatos e parceiros olham suas atualizações para entender seu momento atual.",
-    "apoio": "Linha do tempo simulando o feed"
+    "texto": "Contatos avaliam seu momento profissional",
+    "fala": "Eles olham suas atualizações diárias para saber em que você está focando.",
+    "apoio": "Lista de conexões"
    },
    {
     "rotulo": "HOJE",
-    "texto": "Revise suas últimas experiências publicadas",
-    "fala": "Abra seu perfil e confira se os cargos e datas estão certos.",
-    "apoio": "Cursor clicando na área de edição"
+    "texto": "Revise suas experiências recentes",
+    "fala": "Abra seu perfil e ajuste os cargos que mudaram no último ano.",
+    "apoio": "Cronômetro de cinco minutos"
    }
   ],
-  "chamada": "Envie para quem precisa melhorar o perfil.",
+  "chamada": "Mande este roteiro para quem precisa melhorar o perfil.",
   "destaque": "ignorar"
  }
 }

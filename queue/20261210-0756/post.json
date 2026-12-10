@@ -16,7 +16,9 @@
   "reel_origem": "gemini",
   "reel_estilo": "palco",
   "reel_narracao": "voz gemini-3.8-flash-lite-tts",
-  "revisao": [],
+  "revisao": [
+    "cena 3: “Cronômetro” não está no dicionário (sugestões: cronómetro, cronometro)"
+  ],
   "reel_formato": "pare",
   "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0756/reel_capa.png",
   "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261210-0756/reel.mp4",
