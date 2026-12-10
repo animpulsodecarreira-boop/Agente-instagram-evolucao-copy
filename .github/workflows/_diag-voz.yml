@@ -1,0 +1,40 @@
+name: Diagnostico voz
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Post cujo reel_roteiro.json será narrado"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ffmpeg
+        timeout-minutes: 5
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Instalar dependências
+        run: pip install requests
+      - name: Gerar clipes (bruto e limpo)
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_VOZ: ${{ vars.TTS_VOZ }}
+          TTS_GRAVE: ${{ vars.TTS_GRAVE }}
+          TTS_MODELO: ${{ vars.TTS_MODELO }}
+          POST_ID: ${{ inputs.post_id }}
+        run: python -m agent._diag_voz
+      - name: Guardar os clipes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clipes-voz
+          path: _diag_voz
+          if-no-files-found: warn
