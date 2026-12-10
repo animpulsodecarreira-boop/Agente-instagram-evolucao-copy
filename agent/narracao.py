@@ -225,9 +225,11 @@ def _analisa(caminho):
 
 
 def _tira_ruido_final(caminho):
-    """Remove o estouro de ruído que o Gemini TTS deixa no FIM de cada clipe: um trecho de uns 160 ms, o mais ALTO do clipe, separado da fala
-    por 150 ms ou mais de quase silêncio (soava como \"TV de tubo trocando de canal\" entre as falas do Reel). Corta esse trecho final
-    (de 100 a 220 ms) e a pausa antes dele, guardando 50 ms depois da fala.
+    """Remove o estouro de ruído que o Gemini TTS deixa no FIM de cada clipe: um estalo curto e ALTO (~150 ms, às vezes o ponto mais alto
+    do clipe) separado da fala por uma fresta de silêncio (soava como \"TV de tubo trocando de canal\" nas pausas do Reel). Acha a última
+    fresta funda perto do fim do clipe e corta dali até o fim, guardando ~20 ms de silêncio depois da fala.
+    A fresta é procurada pelo nível, não pelo tamanho do trecho: o estouro costuma ser tão alto quanto a fala, então uma separação de
+    \"150 ms abaixo do pico\" não aparecia e o corte era pulado.
     Imprime no log um mapa dos trechos com som de cada clipe (\"[voz-diag]\"). Devolve os ms cortados (0 se não havia nada)."""
     r = _analisa(caminho)
     if not r:
@@ -235,13 +237,35 @@ def _tira_ruido_final(caminho):
     a, taxa, fr, db, pico, runs = r
     mapa = " | ".join(f"{ini * 0.01:.2f}-{fim * 0.01:.2f}s ({max(db[ini:fim]) - pico:+.0f} dB)" for ini, fim in runs)
     print(f"[voz-diag] clipe de {len(a) / taxa:.2f}s, trechos com som: {mapa}", flush=True)
-    if len(runs) < 2:
+    n = len(db)
+    lim = pico - 45.0                      # bem abaixo da fala: só as frestas de silêncio entram aqui
+    # o estouro termina o clipe e tem uma fresta de ~30 ms de silêncio NO MEIO dele; acha a última fresta perto do fim
+    inicio = None
+    i = n - 1
+    while i >= 2:
+        if db[i] < lim:
+            j = i
+            while j > 0 and db[j - 1] < lim:
+                j -= 1
+            if (i - j + 1) >= 2 and i + 1 < n and (n - i - 1) * 0.01 <= 0.35 and max(db[i + 1:]) > pico - 30:
+                inicio = j
+                break
+            i = j - 1
+        else:
+            i -= 1
+    if inicio is None:
         return 0
-    ini, fim = runs[-1]
-    if not (10 <= fim - ini <= 22):
+    # o estouro começa no último salto forte de volume antes da fresta
+    s = None
+    for k in range(inicio - 1, max(0, inicio - 30) - 1, -1):
+        antes = max(db[max(0, k - 4):k], default=lim)
+        if db[k] > pico - 30 and db[k] >= antes + 12:
+            s = k
+            break
+    if s is None or (n - s) * 0.01 > 0.6:
         return 0
-    corte = (runs[-2][1] + 5) * fr
-    if (len(a) - corte) / taxa > 0.8:       # trava de segurança: nunca corta mais de 0,8 s
+    corte = max(0, s - 1) * fr             # corta antes do estouro, preservando o fim da fala
+    if (len(a) - corte) / taxa > 0.8:      # trava de segurança: nunca corta mais de 0,8 s
         return 0
     novo = array.array("h", a[:corte])
     try:

@@ -168,7 +168,10 @@ function comemora(t){
 
 {
   const cfg=CONFIG;let t=3.1;var lista=[];
-  titulo(cfg.titulo,.3,2.8);entrada();
+  const dh=durFala(cfg.titulo||'');
+  t=Math.max(t,.3+dh+.1);
+  titulo(cfg.titulo,.3,.3+dh);entrada();
+  lista.push({texto:cfg.titulo,ini:.3,dur:dh,hook:true});
   const q=cartaoFlutuante('PERGUNTA','?',cfg.pergunta);
   const dq=durFala(cfg.falaPergunta);
   cartaoEntra(q,t,[-1.75,3.9,1.0],[.1,.38]);
@@ -183,8 +186,18 @@ function comemora(t){
   const da=durFala(cfg.falaResposta);
   comemora(t+.45);
   lista.push({texto:cfg.falaResposta,ini:t+.65,dur:da});
-  legenda(lista);
-  tl.to({},{duration:.01},t+.65+da+1.3);
+  const fecho=cfg.fecho||'';
+  const tf=t+.65+da+.7;
+  if(fecho){
+    const df=durFala(fecho);
+    lista.push({texto:fecho,ini:tf,dur:df});
+    comemora(tf+.15);
+    legenda(lista.filter(c=>!c.hook));
+    tl.to({},{duration:.01},tf+df+1.3);
+  }else{
+    legenda(lista.filter(c=>!c.hook));
+    tl.to({},{duration:.01},t+.65+da+1.3);
+  }
 }
 
 window.CRONAS=lista;window.DURATION=tl.duration();

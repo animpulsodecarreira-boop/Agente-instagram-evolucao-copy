@@ -155,6 +155,8 @@ function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:
 
 {
   const cfg=CONFIG;var lista=[];
+  const dh=durFala(cfg.titulo||'');
+  lista.push({texto:cfg.titulo,ini:.3,dur:dh,hook:true});
   S.t=0;cfg.etapas.forEach((_,k)=>{S['b'+k]=0;S['a'+k]=0});S.ok=0;
   const Y=[170,470,770];
   const bulb=new THREE.Group();bulb.position.set(0,3.5,0);bulb.scale.setScalar(.001);palco.add(bulb);
@@ -187,7 +189,7 @@ function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:
   tl.fromTo(palco.position,{x:6},{x:PX,duration:1.2,ease:'power1.out'},.1);
   [.2,.5,.8].forEach(t=>pulo(tl,t,.3));
   entradaQuadro(.5);tl.to(S,{t:1,duration:.8,ease:'none'},.9);
-  let t0=2.3;const alvoLy=[2.5,2.0,1.6];
+  let t0=Math.max(2.3,.3+dh+.25);const alvoLy=[2.5,2.0,1.6];
   cfg.etapas.forEach((e,k)=>{
     const d=durFala(e.fala);
     tl.to(bracoE.rotation,{z:angPara(650,Y[k]+95),duration:.4,ease:'power2.inOut'},t0-.1);
@@ -205,7 +207,7 @@ function entradaQuadro(t){tl.to(quadro.g.scale,{x:BS,y:BS,z:BS,duration:.6,ease:
   lista.push({texto:cfg.fecho,ini:t0,dur:durFala(cfg.fecho)});
   comemora(t0+.1);
   const fim=t0+durFala(cfg.fecho)+1.2;
-  legenda(lista);tl.to({},{duration:.01},fim);
+  legenda(lista.filter(c=>!c.hook));tl.to({},{duration:.01},fim);
 }
 
 window.CRONAS=lista;window.DURATION=tl.duration();

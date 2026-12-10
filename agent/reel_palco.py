@@ -66,9 +66,16 @@ def _hook_html(gancho, destaque):
 ANIMACOES_PALCO = ["plano", "cena_passos_mascote", "cena_pergunta_mascote", "cena_quadro_checklist", "cena_quadro_fluxo"]
 
 
-def escolher_animacao(rng=None):
-    """Sorteia a animação do palco para este Reel a partir do pool (aleatório por padrão)."""
-    return (rng or random).choice(ANIMACOES_PALCO)
+def escolher_animacao(roteiro=None, rng=None):
+    """Sorteia a animação do palco para este Reel a partir do pool (aleatório por padrão).
+    A cena de pergunta só tem espaço para a pergunta e a resposta: se o roteiro tiver mais cenas (ou uma chamada),
+    ela fica fora do sorteio para nenhuma fala ficar de fora (dá para forçar com REEL_ANIMACAO)."""
+    pool = list(ANIMACOES_PALCO)
+    if roteiro is not None:
+        cenas = [c for c in (roteiro.get("cenas") or []) if c.get("texto")]
+        if len(cenas) != 2 or (roteiro.get("chamada") or "").strip():
+            pool = [a for a in pool if a != "cena_pergunta_mascote"]
+    return (rng or random).choice(pool)
 
 
 def _palavras(texto, ini, fim):
@@ -446,7 +453,8 @@ def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_
                 fala = {"titulo": gancho, "itens": itens, "fecho": cta}
             elif nome == "cena_pergunta_mascote":
                 fala = {"titulo": gancho, "pergunta": gancho, "falaPergunta": fb(0) if beats else gancho,
-                        "resposta": fb(1) if len(beats) > 1 else cta, "falaResposta": fb(1) if len(beats) > 1 else cta}
+                        "resposta": fb(1) if len(beats) > 1 else cta, "falaResposta": fb(1) if len(beats) > 1 else cta,
+                        "fecho": cta if len(beats) > 1 else ""}
         if fala:
             pg.add_init_script(f"window.REEL_FALA = {json.dumps(fala)};")
         pg.goto(f"file://{f}")

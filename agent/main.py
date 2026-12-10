@@ -482,7 +482,7 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
         audios, narr = None, "desligada"
         try:
             from .reel_palco import escolher_animacao, render_reel_palco
-            animacao = os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao()
+            animacao = os.getenv("REEL_ANIMACAO", "").strip() or escolher_animacao(roteiro)
             if animacao.startswith("cena_"):
                 frames, dur, dados = render_reel_palco(roteiro, formato, frames_dir, capa=out / "reel_capa.png",
                                                       mostrar_link=mostrar_link, audios=None, animacao=animacao)

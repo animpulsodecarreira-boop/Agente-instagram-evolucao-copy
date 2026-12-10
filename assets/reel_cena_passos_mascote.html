@@ -170,7 +170,10 @@ function comemora(t){
 
 {
   const cfg=CONFIG;let t=3.1;var lista=[];
-  titulo(cfg.titulo,.3,2.8);entrada();
+  const dh=durFala(cfg.titulo||'');
+  t=Math.max(t,.3+dh+.1);
+  titulo(cfg.titulo,.3,.3+dh);entrada();
+  lista.push({texto:cfg.titulo,ini:.3,dur:dh,hook:true});
   cfg.passos.forEach((p,i)=>{
     const c=cartaoFlutuante(p.rotulo,String(i+1),p.texto);
     const d=durFala(p.fala);
@@ -182,7 +185,7 @@ function comemora(t){
   });
   lista.push({texto:cfg.fecho,ini:t,dur:durFala(cfg.fecho)});
   comemora(t);
-  legenda(lista);
+  legenda(lista.filter(c=>!c.hook));
   tl.to({},{duration:.01},t+durFala(cfg.fecho)+1.2);
 }
 
