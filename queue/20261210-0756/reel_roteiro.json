@@ -1,30 +1,29 @@
 {
- "formato": "resposta_rapida",
- "origem": "gemini",
+ "formato": "pare",
  "estilo": "palco",
  "roteiro": {
-  "gancho": "Como sua rede de contatos lê seu perfil?",
-  "destaque": "rede de contatos",
+  "gancho": "Pare de ignorar sua rede no LinkedIn",
   "cenas": [
    {
-    "rotulo": "RESPOSTA CURTA",
-    "texto": "Eles olham o título e o resumo",
-    "fala": "As pessoas batem o olho direto no seu título e no resumo rápido.",
-    "apoio": "Informação direta no topo."
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Atualize suas conquistas recentes",
+    "fala": "Mostre o que você tem feito de novo na sua carreira atual.",
+    "apoio": "Coloque projetos recentes"
    },
    {
     "rotulo": "POR QUÊ",
-    "texto": "Ninguém perde tempo lendo texto longo",
-    "fala": "Ninguém tem paciência para ler textos longos e confusos na internet.",
-    "apoio": "Visão geral em segundos."
+    "texto": "Sua rede vê tudo",
+    "fala": "As pessoas notam quando suas informações estão paradas no tempo.",
+    "apoio": "Atividades visíveis"
    },
    {
-    "rotulo": "DICA",
-    "texto": "Deixe sua principal função bem clara",
-    "fala": "Na prática, escreva exatamente o que você faz de forma muito simples.",
-    "apoio": "Esclareça sua função atual."
+    "rotulo": "HOJE",
+    "texto": "Revise seu resumo agora",
+    "fala": "Entre no seu perfil e ajuste o texto principal em poucos minutos.",
+    "apoio": "Abra o perfil"
    }
   ],
-  "chamada": "Salva para ver quando precisar"
+  "chamada": "Envie para quem precisa melhorar o perfil.",
+  "destaque": "ignorar"
  }
 }
