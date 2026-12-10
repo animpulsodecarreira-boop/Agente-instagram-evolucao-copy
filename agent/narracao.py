@@ -134,7 +134,7 @@ def _estilo():
     return os.getenv("TTS_ESTILO", "").strip()
 
 
-def _uma_chamada(key, modelo, voz, texto, destino, estilo=None):
+def _uma_chamada(key, modelo, voz, texto, destino, estilo=None, espera_quota=True):
     corpo = {"contents": [{"parts": [{"text": f"{estilo}: {texto}" if estilo else texto}]}],
              "generationConfig": {"responseModalities": ["AUDIO"],
                                   "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}}}}
@@ -157,7 +157,7 @@ def _uma_chamada(key, modelo, voz, texto, destino, estilo=None):
                 continue
         if r.status_code == 429:
             espera = _espera_429(r)
-            if tentativa == 3 or "limit: 0" in r.text:
+            if tentativa >= 1 or not espera_quota or "limit: 0" in r.text:
                 raise RuntimeError("limite de uso da voz do Gemini atingido: " + _erro_http(r))
             print(f"[voz] limite de pedidos; esperando {espera:.0f}s", flush=True)
             time.sleep(espera)
@@ -344,7 +344,7 @@ def sintetizar_clipe(key, modelos, voz, texto, destino, grave=1.0, tempo=1.0, es
     ultimo = None
     for modelo in modelos[:3]:
         try:
-            _uma_chamada(key, modelo, voz, texto, bruto, estilo)
+            _uma_chamada(key, modelo, voz, texto, bruto, estilo, espera_quota=(modelo == modelos[0]))
             _limpa(bruto, destino, grave, tempo)
             bruto.unlink(missing_ok=True)
             dur = _duracao(destino)
@@ -357,9 +357,14 @@ def sintetizar_clipe(key, modelos, voz, texto, destino, grave=1.0, tempo=1.0, es
             return modelo, dur
         except RuntimeError as e:
             ultimo = e
-            if not re.search(r"HTTP (400|403|404)", str(e)):
-                raise
-            print(f"[voz] modelo {modelo} não serviu ({str(e)[:120]}); tentando o próximo", flush=True)
+            if re.search(r"HTTP (400|403|404)", str(e)):
+                print(f"[voz] modelo {modelo} não serviu ({str(e)[:120]}); tentando o próximo", flush=True)
+                continue
+            if re.search(r"HTTP 429|limite de uso da voz", str(e)) and modelo != modelos[:3][-1]:
+                # cota de um modelo pode estar esgotada enquanto outro ainda responde (ex.: o -lite tem cota maior)
+                print(f"[voz] modelo {modelo} sem cota agora ({str(e)[:100]}); tentando o próximo", flush=True)
+                continue
+            raise
     raise ultimo or RuntimeError("nenhum modelo de voz funcionou")
 
 
