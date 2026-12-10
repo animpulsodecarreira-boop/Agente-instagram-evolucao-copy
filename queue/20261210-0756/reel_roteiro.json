@@ -1,26 +1,26 @@
 {
  "formato": "pare",
- "estilo": "palco",
+ "estilo": "gancho",
  "roteiro": {
-  "gancho": "Pare de ignorar sua rede no LinkedIn",
+  "gancho": "Pare de ignorar o que sua rede lê.",
   "cenas": [
    {
     "rotulo": "FAÇA ASSIM",
-    "texto": "Atualize suas conquistas recentes",
-    "fala": "Mostre o que você tem feito de novo na sua carreira atual.",
-    "apoio": "Coloque projetos recentes"
+    "texto": "Atualize seu resumo agora mesmo.",
+    "fala": "Mostre exatamente qual problema você resolve para quem visita sua página hoje.",
+    "apoio": "Texto limpo na tela"
    },
    {
     "rotulo": "POR QUÊ",
-    "texto": "Sua rede vê tudo",
-    "fala": "As pessoas notam quando suas informações estão paradas no tempo.",
-    "apoio": "Atividades visíveis"
+    "texto": "Sua rede avalia sua experiência diariamente.",
+    "fala": "Quem acompanha seu dia a dia percebe rapidamente se sua trajetória faz sentido.",
+    "apoio": "Exemplo de perfil"
    },
    {
     "rotulo": "HOJE",
-    "texto": "Revise seu resumo agora",
-    "fala": "Entre no seu perfil e ajuste o texto principal em poucos minutos.",
-    "apoio": "Abra o perfil"
+    "texto": "Revise seu cargo e suas principais entregas.",
+    "fala": "Abra seu perfil e ajuste o título principal para refletir sua atuação real.",
+    "apoio": "Ação rápida"
    }
   ],
   "chamada": "Envie para quem precisa melhorar o perfil.",
