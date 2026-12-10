@@ -471,14 +471,16 @@ def _render_cena(nome, arquivo: Path, workdir: Path, capa: Path = None, mostrar_
         if erros:
             browser.close()
             raise RuntimeError("erro no cenário da cena: " + erros[0])
+        cronas = []
+        try:
+            # Ler a timeline com o navegador ainda aberto: depois do browser.close() o Playwright já foi
+            # encerrado e o evaluate falha ("Event loop is closed"), deixando o Reel sem narração.
+            cronas = pg.evaluate("window.CRONAS") or []
+        except Exception as e:
+            print(f"[reel-palco] nao consegui ler a linha do tempo da cena ({str(e)[:120]}); o Reel vai sair sem narracao", flush=True)
         browser.close()
     f.unlink(missing_ok=True)
     print(f"[reel-palco] cena {nome}: {len(frames)} quadros, {dur:.0f}s de vídeo", flush=True)
-    cronas = []
-    try:
-        cronas = pg.evaluate("window.CRONAS") or []
-    except Exception as e:
-        print(f"[reel-palco] nao consegui ler a linha do tempo da cena ({str(e)[:120]}); usando a fala da roteiro", flush=True)
     cronas = [c for c in (cronas or []) if c.get("texto")]
     return frames, dur, {"voz": None, "total": dur, "beats": [], "cronas": cronas}
 

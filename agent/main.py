@@ -494,6 +494,9 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
                 if texts:
                     audios = gerar_clipes_seq(texts, out / "_voz")
                     narr = f"voz {audios.get('modelo')}"
+                elif os.getenv("NARRACAO", "1").strip() != "0":
+                    _log("a cena nao informou a linha do tempo; o Reel vai sair sem narracao")
+                    narr = "sem narração: a cena não informou a linha do tempo"
                 voz = []
                 clips = (audios or {}).get("clips") or []
                 for c, cl in zip(cronas, clips):
