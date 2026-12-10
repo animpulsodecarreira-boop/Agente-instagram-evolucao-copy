@@ -935,6 +935,42 @@
      "total": 71
     }
    }
+  },
+  "2026-12-10": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 60,
+      "NON_FOLLOWER": 294
+     },
+     "total": 354
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 21,
+      "REEL": 315,
+      "STORY": 146
+     },
+     "total": 354
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 21,
+      "NON_FOLLOWER": 32
+     },
+     "total": 53
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 8,
+      "REEL": 51,
+      "STORY": 7
+     },
+     "total": 53
+    }
+   }
   }
  },
  "midias": {
@@ -4305,6 +4341,21 @@
       "total_interactions": 3,
       "views": 71
      }
+    },
+    {
+     "em": "2026-12-10T23:20:52+0000",
+     "idade": 7.41,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2478,
+      "likes": 2,
+      "reach": 58,
+      "reels_skip_rate": 82.5,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 3,
+      "views": 71
+     }
     }
    ],
    "media_id": "18582945919075856",
@@ -4331,6 +4382,25 @@
    "post_id": "20261208-2054",
    "publicado_em": "2026-12-09T13:39:03+0000",
    "tipo": "carrossel"
+  },
+  "20261210-0756:reel": {
+   "atributos": {
+    "angle": "rede de contatos",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "linkedin",
+    "reel_formato": "pare",
+    "theme": "azul",
+    "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
+    "variant": 2
+   },
+   "coletas": [],
+   "media_id": "18103048331119271",
+   "permalink": "https://www.instagram.com/reel/DgxY3jHQHH2/",
+   "post_id": "20261210-0756",
+   "publicado_em": "2026-12-10T14:39:47+0000",
+   "tipo": "reel"
   }
  },
  "versao": 1
