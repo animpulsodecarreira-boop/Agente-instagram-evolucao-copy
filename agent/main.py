@@ -499,8 +499,15 @@ def _montar_reel_video(roteiro, formato, theme, frames_dir, out, post_id, mostra
                     narr = "sem narração: a cena não informou a linha do tempo"
                 voz = []
                 clips = (audios or {}).get("clips") or []
+                fim_fala = 0.0
                 for c, cl in zip(cronas, clips):
-                    voz.append({"path": str(cl["path"]), "t0": round(float(c.get("ini") or 0), 3)})
+                    t0 = float(c.get("ini") or 0)
+                    # a cena agenda pelo texto; se a voz real passou do espaço, empurra a próxima fala
+                    # em vez de deixar duas vozes falando juntas (o mix soma as duas, sem abafar)
+                    if voz and t0 < fim_fala + 0.05:
+                        t0 = fim_fala + 0.05
+                    voz.append({"path": str(cl["path"]), "t0": round(t0, 3)})
+                    fim_fala = t0 + float(cl.get("dur") or 0)
                 make_reel_from_frames(frames, out / "reel.mp4", post_id, fade_in=0.0, animado=True, voz=voz)
             else:
                 if os.getenv("NARRACAO", "1").strip() != "0" and os.getenv("GEMINI_API_KEY"):
