@@ -1,0 +1,27 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: por que este cargo",
+  "destaque": "cargo",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Seu interesse real na vaga",
+    "fala": "O recrutador busca entender sua motivação genuína para ocupar esta posição agora."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Ligue sua experiência aos desafios",
+    "fala": "Mostre como suas habilidades anteriores ajudam a resolver os problemas específicos da empresa."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Falar apenas dos seus benefícios",
+    "fala": "Evite focar somente no que o emprego vai trazer de bom para você."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

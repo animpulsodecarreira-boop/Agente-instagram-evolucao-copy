@@ -1,0 +1,25 @@
+{
+  "id": "20261211-0746",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "escuro",
+  "variant": 1,
+  "topic": "Como adaptar o currículo para cada vaga",
+  "caption": "Adaptar o currículo para cada vaga exige mostrar como suas experiências resolvem o problema da empresa. Salve este post para consultar depois.\n\n#curriculo #transicaoprofissional #recolocacao #entrevista #carreira",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "curriculo",
+  "angle": "adaptar o currículo a cada vaga",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pergunta_recrutador",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261211-0746/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261211-0746/reel.mp4"
+}

@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Reorganizar a rotina de busca na transição e recolocação de carreira usando método de consultoria",
-    "funnel": "meio",
-    "theme": "geometrico",
-    "variant": 2,
-    "format": "mini_aula",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a mandar uma DM com a palavra {kw}",
-    "keyword": "AJUDA",
-    "cover": "Passar o dia inteiro buscando emprego não acelera sua recolocação",
-    "opener": "Achar que passar dez horas por dia enviando currículos é a única forma de mostrar compromisso com a recolocação é um eng",
-    "story_format": "nota",
-    "story_mode": "paralela",
-    "story_title": "Reflexão do dia",
-    "pillar": "transicao",
-    "angle": "reorganizar a rotina de busca"
-  },
-  {
     "topic": "Como montar e adaptar o currículo e se candidatar com mais clareza focando em conquistas reais sem inventar números",
     "funnel": "meio",
     "theme": "escuro",
@@ -1632,5 +1615,15 @@
     "story_title": "Responder mensagem de trabalho no sábado à noite nunca adiantou a segunda",
     "pillar": "linkedin",
     "angle": "foto, banner e primeira impressão"
+  },
+  {
+    "topic": "Como adaptar o currículo para cada vaga",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": "adaptar o currículo a cada vaga",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: por que este cargo"
   }
 ]
