@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Coisas que ninguém avisa sobre a semana com 4 dias úteis",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 1,
-    "format": "primeira_semana",
-    "hook": "confissão leve ('ninguém fala, mas...')",
-    "cta": "pedir uma palavra que resuma a semana da pessoa",
-    "keyword": "QUERO",
-    "cover": "Ninguém fala, mas a semana com 4 dias úteis tem seus mistérios",
-    "opener": "Ninguém avisa que encolher a semana útil em quatro dias parece uma ótima ideia até o relógio começar a correr o dobro do",
-    "story_format": "chat",
-    "story_mode": "acompanha",
-    "story_title": "Feriado e confusão mental",
-    "pillar": "leve_carreira",
-    "angle": null
-  },
-  {
     "topic": "Reorganizar a rotina de busca na transição e recolocação de carreira usando método de consultoria",
     "funnel": "meio",
     "theme": "geometrico",
@@ -1632,5 +1615,22 @@
     "angle": "rede de contatos",
     "reel_formato": "resposta_rapida",
     "cover": "Como sua rede de contatos lê seu perfil?"
+  },
+  {
+    "topic": "Diagnóstico gratuito do LinkedIn focado na primeira impressão do perfil",
+    "funnel": "fundo",
+    "theme": "geometrico",
+    "variant": 0,
+    "format": "oferta",
+    "hook": "afirmação contraintuitiva que quebra uma crença comum",
+    "cta": "convidar a mandar para alguém que pode se interessar",
+    "keyword": "PERFIL",
+    "cover": "Ninguém lê seu histórico antes de julgar o topo do perfil",
+    "opener": "Se a imagem do topo não transmite clareza e autoridade logo de cara, quase ninguém rola a página para ler o resto.",
+    "story_format": "digitar",
+    "story_mode": "paralela",
+    "story_title": "Responder mensagem de trabalho no sábado à noite nunca adiantou a segunda",
+    "pillar": "linkedin",
+    "angle": "foto, banner e primeira impressão"
   }
 ]

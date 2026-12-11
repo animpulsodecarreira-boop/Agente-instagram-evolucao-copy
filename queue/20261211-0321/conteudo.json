@@ -1,0 +1,41 @@
+{
+  "topic": "Diagnóstico gratuito do LinkedIn focado na primeira impressão do perfil",
+  "funnel": "fundo",
+  "theme": "geometrico",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Ninguém lê seu histórico antes de julgar o topo do perfil",
+      "body": "Achar que o recrutador começa pelas suas experiências é a razão de muita gente boa ser ignorada em três segundos."
+    },
+    {
+      "kind": "content",
+      "title": "Para quem serve essa análise",
+      "body": "Para quem tem sólida bagagem profissional, mas sente que foto, banner e título atual parecem amadores ou desconectados do momento em que deseja atuar.",
+      "highlight": "Ideal para quem quer recolocação ou transição segura."
+    },
+    {
+      "kind": "list",
+      "title": "O que você recebe no diagnóstico",
+      "items": [
+        "Avaliação do alinhamento entre foto e seu mercado",
+        "Revisão do banner de fundo para comunicar autoridade",
+        "Ajuste da mensagem imediata do seu título profissional",
+        "Plano de correção com próximos passos pontuais"
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "Como funciona na prática",
+      "body": "Você acessa o link na bio, preenche os dados do seu perfil atual e recebe nossa análise detalhada por mensagem, sem nenhum custo ou pegadinha.",
+      "highlight": "Um olhar externo e estratégico sobre o que você projeta."
+    },
+    {
+      "kind": "cta",
+      "title": "O link direto está disponível na bio",
+      "body": "Acesse agora para solicitar o seu diagnóstico gratuito. Conhece alguém que está buscando emprego ou querendo reposicionar a imagem profissional? Mande este post.",
+      "show_link": true
+    }
+  ]
+}
