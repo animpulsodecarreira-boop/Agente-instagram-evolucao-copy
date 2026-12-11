@@ -1,0 +1,25 @@
+{
+  "id": "20261211-0852",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 2,
+  "topic": "Uso de palavras-chave no LinkedIn para ser encontrado",
+  "caption": "Usar os termos certos no perfil ajuda quem contrata a achar você mais rápido. Salve para revisar depois e mande para quem precisa.\n\n#transicaodecarreira #recolocacao #linkedin #curriculo #buscadeemprego #mercadodetrabalho",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "palavras-chave",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "antes_de",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 3: “seção” não está no dicionário (sugestões: serão, senão, secção)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261211-0852/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261211-0852/reel.mp4"
+}

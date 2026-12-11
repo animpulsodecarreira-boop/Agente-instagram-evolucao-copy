@@ -1,0 +1,27 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de enviar seu currículo, confira 3 coisas",
+  "destaque": "currículo",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Use termos exatos da sua área",
+    "fala": "Insira os termos exatos da sua profissão para facilitar a busca do recrutador"
+   },
+   {
+    "rotulo": "2",
+    "texto": "Espalhe palavras-chave no seu título",
+    "fala": "Coloque essas palavras importantes logo no seu título principal para destacar o perfil"
+   },
+   {
+    "rotulo": "3",
+    "texto": "Atualize a lista de competências",
+    "fala": "Revise a seção de competências com as habilidades mais buscadas no mercado"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como montar e adaptar o currículo e se candidatar com mais clareza focando em conquistas reais sem inventar números",
-    "funnel": "meio",
-    "theme": "escuro",
-    "variant": 0,
-    "format": "passo_a_passo",
-    "hook": "número concreto + promessa moderada (sem garantir resultado)",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "QUERO",
-    "cover": "3 passos para montar um currículo claro sem inventar números",
-    "opener": "Escrever sobre o próprio trabalho sem recorrer a números grandiosos ou fórmulas prontas costuma ser um dos maiores desaf",
-    "story_format": "pergunta",
-    "story_mode": "acompanha",
-    "story_title": "Qual é a sua maior dificuldade na hora de resumir suas conquistas no currículo?",
-    "pillar": "curriculo",
-    "angle": "conquistas sem inventar números"
-  },
-  {
     "topic": "Como funciona o método de bastidores da consultoria de LinkedIn focado em mensagens a recrutadores",
     "funnel": "meio",
     "theme": "claro",
@@ -1625,5 +1608,15 @@
     "angle": "adaptar o currículo a cada vaga",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: por que este cargo"
+  },
+  {
+    "topic": "Uso de palavras-chave no LinkedIn para ser encontrado",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "palavras-chave",
+    "reel_formato": "antes_de",
+    "cover": "Antes de enviar seu currículo, confira 3 coisas"
   }
 ]
