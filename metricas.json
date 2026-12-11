@@ -971,6 +971,42 @@
      "total": 53
     }
    }
+  },
+  "2026-12-11": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 59,
+      "NON_FOLLOWER": 306
+     },
+     "total": 363
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 20,
+      "REEL": 327,
+      "STORY": 143
+     },
+     "total": 363
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 25,
+      "NON_FOLLOWER": 48
+     },
+     "total": 73
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 9,
+      "REEL": 72,
+      "STORY": 7
+     },
+     "total": 73
+    }
+   }
   }
  },
  "midias": {
@@ -4356,6 +4392,21 @@
       "total_interactions": 3,
       "views": 71
      }
+    },
+    {
+     "em": "2026-12-11T23:50:38+0000",
+     "idade": 8.43,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2478,
+      "likes": 2,
+      "reach": 58,
+      "reels_skip_rate": 82.5,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 3,
+      "views": 71
+     }
     }
    ],
    "media_id": "18582945919075856",
@@ -4376,7 +4427,21 @@
     "topic": "Mensagens objetivas no trabalho",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-11T23:50:38+0000",
+     "idade": 2.42,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 9,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 26
+     }
+    }
+   ],
    "media_id": "18175837873422824",
    "permalink": "https://www.instagram.com/p/DgutJ0Klprs/",
    "post_id": "20261208-2054",
@@ -4400,6 +4465,25 @@
    "permalink": "https://www.instagram.com/reel/DgxY3jHQHH2/",
    "post_id": "20261210-0756",
    "publicado_em": "2026-12-10T14:39:47+0000",
+   "tipo": "reel"
+  },
+  "20261211-0852:reel": {
+   "atributos": {
+    "angle": "palavras-chave",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "linkedin",
+    "reel_formato": "antes_de",
+    "theme": "claro",
+    "topic": "Uso de palavras-chave no LinkedIn para ser encontrado",
+    "variant": 2
+   },
+   "coletas": [],
+   "media_id": "17946297687386535",
+   "permalink": "https://www.instagram.com/reel/Dgz1-AShD_n/",
+   "post_id": "20261211-0852",
+   "publicado_em": "2026-12-11T13:32:34+0000",
    "tipo": "reel"
   }
  },
