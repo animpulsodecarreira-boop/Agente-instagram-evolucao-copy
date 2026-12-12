@@ -1007,6 +1007,42 @@
      "total": 73
     }
    }
+  },
+  "2026-12-12": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 59,
+      "NON_FOLLOWER": 306
+     },
+     "total": 363
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 20,
+      "REEL": 327,
+      "STORY": 143
+     },
+     "total": 363
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 27,
+      "NON_FOLLOWER": 47
+     },
+     "total": 74
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 9,
+      "REEL": 74,
+      "STORY": 7
+     },
+     "total": 74
+    }
+   }
   }
  },
  "midias": {
@@ -4440,6 +4476,19 @@
       "total_interactions": 1,
       "views": 26
      }
+    },
+    {
+     "em": "2026-12-12T22:36:51+0000",
+     "idade": 3.37,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 9,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 28
+     }
     }
    ],
    "media_id": "18175837873422824",
@@ -4460,7 +4509,23 @@
     "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-12T22:36:51+0000",
+     "idade": 2.33,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2178,
+      "likes": 1,
+      "reach": 58,
+      "reels_skip_rate": 82.8,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 76
+     }
+    }
+   ],
    "media_id": "18103048331119271",
    "permalink": "https://www.instagram.com/reel/DgxY3jHQHH2/",
    "post_id": "20261210-0756",
