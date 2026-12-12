@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Mensagens objetivas no trabalho",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 0,
-    "format": "checklist",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a seguir o perfil para a próxima dica",
-    "keyword": "CHECK",
-    "cover": "Escrever um e-mail de trabalho é como tentar explicar uma piada longa por mensagem de texto",
-    "opener": "Escrever um texto direto no trabalho sem parecer seco exige um equilíbrio que a gente aprende errando o tom algumas veze",
-    "story_format": "teaser",
-    "story_mode": "paralela",
-    "story_title": "Escrever um e-mail de trabalho é como tentar explicar uma piada longa por mensag",
-    "pillar": "comunicacao",
-    "angle": "mensagens objetivas"
-  },
-  {
     "topic": "Como lidar com nervosismo na hora da entrevista",
     "funnel": "leve",
     "theme": "azul",
@@ -1611,5 +1594,15 @@
     "angle": "metas pequenas",
     "reel_formato": "pare",
     "cover": "Pare de aceitar todas as tarefas do dia"
+  },
+  {
+    "topic": "Como destacar conquistas no currículo sem inventar métricas",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": "conquistas sem inventar números",
+    "reel_formato": "lista",
+    "cover": "3 coisas que ninguém conta sobre conquistas no currículo"
   }
 ]

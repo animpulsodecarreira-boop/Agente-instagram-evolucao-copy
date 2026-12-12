@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 coisas que ninguém conta sobre conquistas no currículo",
+  "destaque": "conquistas no currículo",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Nem todo resultado precisa de porcentagem",
+    "fala": "Você pode relatar melhorias de rotina sem precisar colocar porcentagens inventadas.",
+    "apoio": "Processos organizados e entregas no prazo já mostram valor."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Resolver problemas antigos conta muito",
+    "fala": "Explique um erro que você corrigiu e como isso facilitou o trabalho.",
+    "apoio": "Conte o antes e depois da sua chegada no setor."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Projetos entregues no prazo valem ouro",
+    "fala": "Na prática, cumprir prazos difíceis comprova sua organização com muita clareza.",
+    "apoio": "Destaque projetos concluídos com sucesso e apoio da equipe."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "20261212-0902",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 1,
+  "topic": "Como destacar conquistas no currículo sem inventar métricas",
+  "caption": "Você não precisa inventar dados para valorizar sua trajetória profissional no currículo.\nFocar em soluções concretas e rotinas que melhoraram já destaca seu trabalho real.\nEnvie este conteúdo para quem está atualizando o currículo agora.\n\n#curriculo #carreira #recolocacao #emprego #dicasdecurriculo #processoseletivo",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "curriculo",
+  "angle": "conquistas sem inventar números",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "lista",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 1: “porcentagem” não está no dicionário (sugestões: percentagem)",
+    "cena 1: “porcentagens” não está no dicionário (sugestões: percentagens)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261212-0902/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261212-0902/reel.mp4"
+}
