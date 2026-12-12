@@ -1,0 +1,26 @@
+{
+  "id": "20261212-0753",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 0,
+  "topic": "Metas pequenas para organizar o trabalho diario",
+  "caption": "Organizar o dia com metas menores ajuda a manter o foco e reduz o desgaste no trabalho. Salve este post para consultar depois e mande para quem precisa ver.\n\n#produtividade #rotinadetrabalho #organizacao #foco #gestaodetime #carreira",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "produtividade",
+  "angle": "metas pequenas",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pare",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 3: “tres” não está no dicionário (sugestões: três, teres, trás)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261212-0753/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261212-0753/reel.mp4"
+}

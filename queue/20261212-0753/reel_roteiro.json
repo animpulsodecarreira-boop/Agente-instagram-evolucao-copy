@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de aceitar todas as tarefas do dia",
+  "destaque": "tarefas",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Divida o projeto em passos curtos",
+    "fala": "Separe a grande demanda do dia em pedaços bem menores e fáceis de executar.",
+    "apoio": "Foque em finalizar uma etapa antes de começar outra."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Listas longas geram cansaço mental",
+    "fala": "Olhar para uma pilha gigante de obrigações apenas paralisa a sua energia.",
+    "apoio": "O cérebro lida melhor com entregas rápidas."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Escolha tres prioridades agora",
+    "fala": "Anote apenas três coisas essenciais para resolver antes de fechar o computador.",
+    "apoio": "Escreva em um papel e deixe visível."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}

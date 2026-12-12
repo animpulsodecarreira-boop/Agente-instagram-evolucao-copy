@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Épocas para procurar emprego",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 2,
-    "format": "pergunta",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
-    "keyword": "TITULO",
-    "cover": "Será que existe mesmo o momento certo do ano para buscar emprego?",
-    "opener": "Ficar esperando o mês ideal no calendário para começar a olhar para o mercado costuma gerar uma pausa que não ajuda em n",
-    "story_format": "digitar",
-    "story_mode": "acompanha",
-    "story_title": "Esperar a época perfeita do ano para buscar emprego é só mais um jeito de adiar o recomeço",
-    "pillar": "aprendizado",
-    "angle": null
-  },
-  {
     "topic": "Mensagens objetivas no trabalho",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1618,5 +1601,15 @@
     "story_title": "Saiu para caminhar sem destino e acabou pensando em trabalho? O dicionário do fim de seman",
     "pillar": "leve_descanso",
     "angle": "um passeio sem objetivo"
+  },
+  {
+    "topic": "Metas pequenas para organizar o trabalho diario",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "produtividade",
+    "angle": "metas pequenas",
+    "reel_formato": "pare",
+    "cover": "Pare de aceitar todas as tarefas do dia"
   }
 ]
