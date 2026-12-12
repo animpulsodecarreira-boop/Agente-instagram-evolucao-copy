@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como funciona o método de bastidores da consultoria de LinkedIn focado em mensagens a recrutadores",
-    "funnel": "meio",
-    "theme": "claro",
-    "variant": 1,
-    "format": "bastidor",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a comentar a dúvida para virar tema de um próximo post",
-    "keyword": "PERFIL",
-    "cover": "Pare de enviar mensagens para recrutadores sem antes ajustar esta base",
-    "opener": "Abordar quem decide contratar sem uma estratégia clara de posicionamento costuma gerar apenas vácuo nas respostas. No di",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Mensagem para recrutador",
-    "pillar": "linkedin",
-    "angle": "mensagens a recrutadores"
-  },
-  {
     "topic": "Épocas para procurar emprego",
     "funnel": "topo",
     "theme": "azul",
@@ -1618,5 +1601,22 @@
     "angle": "palavras-chave",
     "reel_formato": "antes_de",
     "cover": "Antes de enviar seu currículo, confira 3 coisas"
+  },
+  {
+    "topic": "Tradutor de corporativês para quem decidiu dar uma volta sem rumo no fim de semana",
+    "funnel": "leve",
+    "theme": "claro",
+    "variant": 0,
+    "format": "tradutor_corporativo",
+    "hook": "pergunta bem-humorada que gera identificação",
+    "cta": "convidar a mandar para alguém que precisa de uma pausa",
+    "keyword": "QUERO",
+    "cover": "Decidiu caminhar sem rumo neste fim de semana?",
+    "opener": "Sair para caminhar sem rumo parecia um plano relaxante até você perceber que está elaborando mentalmente a resposta daqu",
+    "story_format": "teaser",
+    "story_mode": "acompanha",
+    "story_title": "Saiu para caminhar sem destino e acabou pensando em trabalho? O dicionário do fim de seman",
+    "pillar": "leve_descanso",
+    "angle": "um passeio sem objetivo"
   }
 ]

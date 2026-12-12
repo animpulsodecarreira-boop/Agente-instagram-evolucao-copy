@@ -1,0 +1,43 @@
+{
+  "topic": "Tradutor de corporativês para quem decidiu dar uma volta sem rumo no fim de semana",
+  "funnel": "leve",
+  "theme": "claro",
+  "keyword": "QUERO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Decidiu caminhar sem rumo neste fim de semana?",
+      "body": "Cuidado para o seu cérebro não traduzir o silêncio em reunião urgente."
+    },
+    {
+      "kind": "versus",
+      "title": "O que significa dar uma voltinha rápida",
+      "left": "Vou dar uma olhada na rua e já volto para casa.",
+      "left_label": "ELE DISSE",
+      "right": "Vou andar até a padaria mais longe só para fingir que fiz cardio.",
+      "right_label": "SIGNIFICA"
+    },
+    {
+      "kind": "versus",
+      "title": "O que significa caminhar sem destino",
+      "left": "Só quero espairecer um pouco e ver o movimento.",
+      "left_label": "ELE DISSE",
+      "right": "Estou fugindo mentalmente de qualquer decisão que envolva boleto.",
+      "right_label": "SIGNIFICA"
+    },
+    {
+      "kind": "versus",
+      "title": "O que significa olhar para o horizonte",
+      "left": "Estou pensando na vida e planejando os próximos passos.",
+      "left_label": "ELE DISSE",
+      "right": "Meu cérebro desligou o modo útil e agora só pensa em bolo de cenoura.",
+      "right_label": "SIGNIFICA"
+    },
+    {
+      "kind": "cta",
+      "title": "Manda para quem precisa caminhar hoje",
+      "body": "Envie para aquela pessoa que esqueceu como é olhar para cima sem ter pressa.",
+      "show_link": false
+    }
+  ]
+}

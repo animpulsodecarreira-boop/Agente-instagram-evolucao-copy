@@ -107,10 +107,10 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 |---|---|---|
 | domingo sem a ansiedade de segunda | 1 | 2026-10-31 |
 | dormir sem alarme | 1 | 2026-11-07 |
+| um passeio sem objetivo | 1 | 2026-12-12 |
 | desligar de verdade | 0 | - |
 | hobby que não precisa dar resultado | 0 | - |
 | pausa sem culpa | 0 | - |
-| um passeio sem objetivo | 0 | - |
 
 ## Situações do dia a dia no trabalho
 
