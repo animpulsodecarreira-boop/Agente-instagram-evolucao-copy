@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como o título e o resumo do LinkedIn mudam a clareza do seu perfil para recrutadores",
-    "funnel": "fundo",
-    "theme": "claro",
-    "variant": 2,
-    "format": "comparativo",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "QUERO",
-    "cover": "Seu título do LinkedIn diz quem você é ou apenas repete seu cargo antigo?",
-    "opener": "Traduzir anos de experiência em poucas palavras no topo do perfil costuma gerar aquela dúvida sobre o que colocar primei",
-    "story_format": "chat",
-    "story_mode": "paralela",
-    "story_title": "E-mail de última hora",
-    "pillar": "linkedin",
-    "angle": "título e Sobre"
-  },
-  {
     "topic": "Sexta feira",
     "funnel": "leve",
     "theme": "claro",
@@ -1597,5 +1580,15 @@
     "angle": "pedir ajuda ou indicação",
     "reel_formato": "mito",
     "cover": "Isso sobre pedir indicação é mito"
+  },
+  {
+    "topic": "O erro mais comum ao mandar mensagem para recrutadores no LinkedIn",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "mensagens a recrutadores",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 em mensagens a recrutadores"
   }
 ]

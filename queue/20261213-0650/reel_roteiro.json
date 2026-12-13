@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O erro nº 1 em mensagens a recrutadores",
+  "destaque": "erro nº 1",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Pedir vaga logo na primeira mensagem",
+    "fala": "Mandar um pedido direto de emprego logo no primeiro contato afasta quem lê.",
+    "apoio": "Sem antes se apresentar ou citar uma vaga aberta."
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Transfere a busca de vaga para outros",
+    "fala": "O recrutador não tem tempo para descobrir onde você se encaixa na empresa.",
+    "apoio": "Quem recebe a mensagem não sabe seu foco profissional."
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Cite a vaga certa e seu perfil",
+    "fala": "Indique o código do cargo aberto e resuma sua experiência em duas linhas.",
+    "apoio": "Facilite o trabalho de quem está contratando."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

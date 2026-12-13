@@ -1,0 +1,25 @@
+{
+  "id": "20261213-0650",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 1,
+  "topic": "O erro mais comum ao mandar mensagem para recrutadores no LinkedIn",
+  "caption": "Abordar recrutadores no LinkedIn exige foco e direcionamento claro.\nAponte a vaga que você quer e resuma seus pontos fortes em poucas linhas.\nEnvie este vídeo para quem está buscando recolocação profissional.\n\n#carreira #linkedin #recolocacao #entrevista #dicasdecarreira #processoseletivo",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "mensagens a recrutadores",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "erro",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 1: “contato” não está no dicionário (sugestões: contacto, contrato, contado)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261213-0650/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261213-0650/reel.mp4"
+}
