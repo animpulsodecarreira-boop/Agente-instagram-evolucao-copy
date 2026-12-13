@@ -1,0 +1,45 @@
+{
+  "topic": "3 mitos sobre reposicionar a experiência anterior na transição",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 mitos sobre usar sua bagagem antiga ao mudar de rumo",
+      "body": "Trocar de área não apaga o que você construiu. Veja como conectar as pontas sem parecer iniciante."
+    },
+    {
+      "kind": "content",
+      "title": "Mito 1: Você precisa recomeçar do zero",
+      "left_label": "MITO",
+      "right_label": "VERDADE",
+      "body": ""
+    },
+    {
+      "kind": "content",
+      "title": "Mito 2: Deve listar todos os termos técnicos antigos",
+      "left_label": "MITO",
+      "right_label": "VERDADE",
+      "body": ""
+    },
+    {
+      "kind": "content",
+      "title": "Mito 3: A mudança precisa parecer casual",
+      "left_label": "MITO",
+      "right_label": "VERDADE",
+      "body": ""
+    },
+    {
+      "kind": "quote",
+      "title": "Mudar de área não é jogar o passado fora. É dar novo contexto ao que você já sabe fazer.",
+      "body": "Quem avalia sua trajetória quer ver lógica na escolha, não uma linha reta sem curvas."
+    },
+    {
+      "kind": "cta",
+      "title": "Qual ponto do seu passado é mais difícil de explicar?",
+      "body": "Conta aqui nos comentários ou envie este conteúdo para quem está encarando uma transição profissional.",
+      "show_link": false
+    }
+  ]
+}

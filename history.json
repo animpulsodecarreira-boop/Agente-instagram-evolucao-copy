@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como lidar com nervosismo na hora da entrevista",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 2,
-    "format": "domingo_segunda",
-    "hook": "convite para escolher um lado ('time X ou time Y?')",
-    "cta": "convidar a contar nos comentários a situação mais engraçada que já viveu no trabalho (sem citar empresas ou pessoas)",
-    "keyword": "PERFIL",
-    "cover": "Time domingo à noite ou time segunda cedo?",
-    "opener": "Quem inventou que a semana precisa começar logo depois de um domingo tão curto deveria receber uma multa moral. Parece q",
-    "story_format": "checklist",
-    "story_mode": "paralela",
-    "story_title": "Checklist mental para este domingo:",
-    "pillar": "leve_mundo",
-    "angle": null
-  },
-  {
     "topic": "Como transformamos uma mensagem enviada a uma rede de contatos para gerar conversas reais no LinkedIn",
     "funnel": "meio",
     "theme": "escuro",
@@ -1604,5 +1587,22 @@
     "angle": "conquistas sem inventar números",
     "reel_formato": "lista",
     "cover": "3 coisas que ninguém conta sobre conquistas no currículo"
+  },
+  {
+    "topic": "3 mitos sobre reposicionar a experiência anterior na transição",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "format": "mito_verdade",
+    "hook": "número concreto + promessa moderada (sem garantir resultado)",
+    "cta": "fazer uma pergunta curta sobre o tema, sem oferecer nada em troca (ex.: qual é a sua maior dúvida sobre o tema?)",
+    "keyword": "TITULO",
+    "cover": "3 mitos sobre usar sua bagagem antiga ao mudar de rumo",
+    "opener": "Olhar para a trajetória anterior quando você decide mudar de área dá um nó na cabeça.",
+    "story_format": "nota",
+    "story_mode": "acompanha",
+    "story_title": "Anotação rápida",
+    "pillar": "transicao",
+    "angle": "reposicionar a experiência anterior"
   }
 ]
