@@ -1,0 +1,25 @@
+{
+  "id": "20261213-0558",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 0,
+  "topic": "Mito sobre pedir indicação profissional apenas para amigos próximos",
+  "caption": "Pedir indicação não depende de intimidade, mas da entrega que você realizou.\nLembrar um projeto em comum deixa o contato direto e sem rodeios.\nSiga o perfil para mais orientações sobre comunicação no trabalho.\n\n#comunicacaoprofissional #carreira #indicacaoprofissional #relacionamentoprofissional #networkingpratico",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "comunicacao",
+  "angle": "pedir ajuda ou indicação",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "mito",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "cena 3: “contato” não está no dicionário (sugestões: contacto, contrato, contado)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261213-0558/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261213-0558/reel.mp4"
+}

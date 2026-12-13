@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Isso sobre pedir indicação é mito",
+  "destaque": "é mito",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Pedir indicação só vale com amigos",
+    "fala": "Muita gente acha que apenas amigos bem próximos aceitam fazer indicações.",
+    "apoio": "Quem trabalhou com você lembra do seu trabalho."
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "Quem viu sua entrega pode ajudar",
+    "fala": "Pessoas que já viram suas entregas costumam recomendar seu nome com segurança.",
+    "apoio": "A confiança nasce dos resultados que vocês alcançaram juntos."
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Relembre um trabalho feito em conjunto",
+    "fala": "Na prática, cite um projeto recente compartilhado antes de pedir o contato.",
+    "apoio": "Contexto facilita a resposta da outra pessoa."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}

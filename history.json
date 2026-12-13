@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como transformamos uma mensagem enviada a uma rede de contatos para gerar conversas reais no LinkedIn",
-    "funnel": "meio",
-    "theme": "escuro",
-    "variant": 1,
-    "format": "antes_depois",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "convidar a mandar uma DM com a palavra {kw}",
-    "keyword": "AJUDA",
-    "cover": "Por que algumas abordagens no LinkedIn viram silêncio absoluto?",
-    "opener": "Abordar conexões pedindo ajuda direta na primeira linha costuma gerar aquela resposta padrão ou, pior, o silêncio total.",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Bastidores",
-    "pillar": "linkedin",
-    "angle": "rede de contatos"
-  },
-  {
     "topic": "Como o título e o resumo do LinkedIn mudam a clareza do seu perfil para recrutadores",
     "funnel": "fundo",
     "theme": "claro",
@@ -1604,5 +1587,15 @@
     "story_title": "Anotação rápida",
     "pillar": "transicao",
     "angle": "reposicionar a experiência anterior"
+  },
+  {
+    "topic": "Mito sobre pedir indicação profissional apenas para amigos próximos",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "pillar": "comunicacao",
+    "angle": "pedir ajuda ou indicação",
+    "reel_formato": "mito",
+    "cover": "Isso sobre pedir indicação é mito"
   }
 ]
