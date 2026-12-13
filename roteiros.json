@@ -160,6 +160,13 @@
    "angulo": "primeiros minutos da conversa",
    "tema": "Primeiros minutos da entrevista de emprego",
    "gancho_estilo": "uma observação do dia a dia de quem busca emprego"
+  },
+  {
+   "data": "2026-12-12",
+   "pillar": "linkedin",
+   "angulo": "título e Sobre",
+   "tema": "Título e Sobre no LinkedIn",
+   "gancho_estilo": "pergunta direta que gera identificação"
   }
  ]
 }
