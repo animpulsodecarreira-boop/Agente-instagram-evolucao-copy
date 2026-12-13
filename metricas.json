@@ -1043,6 +1043,42 @@
      "total": 74
     }
    }
+  },
+  "2026-12-13": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 59,
+      "NON_FOLLOWER": 306
+     },
+     "total": 363
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 20,
+      "REEL": 327,
+      "STORY": 143
+     },
+     "total": 363
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 27,
+      "NON_FOLLOWER": 46
+     },
+     "total": 73
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 10,
+      "REEL": 73,
+      "STORY": 7
+     },
+     "total": 73
+    }
+   }
   }
  },
  "midias": {
@@ -4489,6 +4525,19 @@
       "total_interactions": 1,
       "views": 28
      }
+    },
+    {
+     "em": "2026-12-13T22:05:50+0000",
+     "idade": 4.35,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 10,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 31
+     }
     }
    ],
    "media_id": "18175837873422824",
@@ -4524,6 +4573,21 @@
       "total_interactions": 2,
       "views": 76
      }
+    },
+    {
+     "em": "2026-12-13T22:05:50+0000",
+     "idade": 3.31,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2167,
+      "likes": 1,
+      "reach": 58,
+      "reels_skip_rate": 83.1,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 77
+     }
     }
    ],
    "media_id": "18103048331119271",
@@ -4544,7 +4608,23 @@
     "topic": "Uso de palavras-chave no LinkedIn para ser encontrado",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-13T22:05:50+0000",
+     "idade": 2.36,
+     "metricas": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 2809,
+      "likes": 2,
+      "reach": 24,
+      "reels_skip_rate": 83.3,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 3,
+      "views": 29
+     }
+    }
+   ],
    "media_id": "17946297687386535",
    "permalink": "https://www.instagram.com/reel/Dgz1-AShD_n/",
    "post_id": "20261211-0852",
