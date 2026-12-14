@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Sexta feira",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 0,
-    "format": "descanso",
-    "hook": "pergunta bem-humorada que gera identificação",
-    "cta": "pedir para comentar qual opção ou time a pessoa é",
-    "keyword": "TITULO",
-    "cover": "Afinal, o que acontece com o cérebro assim que a sexta-feira chega?",
-    "opener": "A sensação de fechar a aba de trabalho na sexta-feira deveria vir com direito a fogos de artifício. De repente, os probl",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Modo Sexta",
-    "pillar": "leve_fora",
-    "angle": null
-  },
-  {
     "topic": "Como tamanho e formato do currículo ajudam na clareza da candidatura",
     "funnel": "meio",
     "theme": "azul",
@@ -1590,5 +1573,22 @@
     "angle": "mensagens a recrutadores",
     "reel_formato": "erro",
     "cover": "O erro nº 1 em mensagens a recrutadores"
+  },
+  {
+    "topic": "Reorganizar a rotina de busca de emprego focando em energia e clareza de posicionamento",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "format": "mini_aula",
+    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
+    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
+    "keyword": "CHECK",
+    "cover": "Pare de tratar a busca de emprego como um segundo turno exaustivo",
+    "opener": "Segunda-feira, 9h da manhã. Você abre dez abas no navegador, atualiza a página de vagas e sente aquele aperto no peito a",
+    "story_format": "checklist",
+    "story_mode": "paralela",
+    "story_title": "Faz tempo que você não faz isso?",
+    "pillar": "transicao",
+    "angle": "reorganizar a rotina de busca"
   }
 ]

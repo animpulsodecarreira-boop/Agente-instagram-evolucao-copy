@@ -1,0 +1,49 @@
+{
+  "topic": "Reorganizar a rotina de busca de emprego focando em energia e clareza de posicionamento",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Pare de tratar a busca de emprego como um segundo turno exaustivo",
+      "body": "Passar oito horas seguidas mandando currículo só drena sua energia e deixa sua história confusa."
+    },
+    {
+      "kind": "quote",
+      "title": "Cansaço acumulado não é prova de dedicação. É sinal de que falta método na sua rotina.",
+      "body": "Quem abraça qualquer vaga sem filtro acaba se distanciando do próprio posicionamento."
+    },
+    {
+      "kind": "content",
+      "title": "Pense na busca como um projeto de cozinha",
+      "body": "Imagine que você precisa fazer o jantar para a família. Se abrir a geladeira e tentar cozinhar tudo o que vê de uma vez só, o prato sai sem sabor."
+    },
+    {
+      "kind": "content",
+      "title": "O segredo está em separar os ingredientes",
+      "body": "Na recolocação é a mesma coisa. Você precisa separar o momento de pesquisar o mercado, o momento de ajustar o perfil e o momento de descansar."
+    },
+    {
+      "kind": "content",
+      "title": "Sua trajetória precisa aparecer com clareza",
+      "body": "Quando você organiza a rotina, sobra clareza para mostrar sua verdadeira bagagem. Até no seu perfil profissional, como no LinkedIn, a mensagem fica mais firme."
+    },
+    {
+      "kind": "list",
+      "title": "Como dividir os seus dias de busca",
+      "items": [
+        "Defina janelas curtas para focar em vagas alinhadas",
+        "Use pausas reais para a cabeça respirar longe da tela",
+        "Revise sua história para contar com segurança",
+        "Desconecte no horário combinado sem carregar culpa"
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Conhece alguém que está nessa fase?",
+      "body": "Mande este post para aquela pessoa que está tentando abraçar o mundo inteiro na busca por recolocação.",
+      "show_link": false
+    }
+  ]
+}
