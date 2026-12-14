@@ -1,0 +1,25 @@
+{
+  "id": "20261214-0721",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 1,
+  "topic": "Tamanho e formato do currículo para clareza na candidatura",
+  "caption": "Um currículo direto ajuda quem está avaliando a entender sua trajetória rapidamente. Salve este post para consultar depois e siga para mais dicas.\n\n#curriculo #transicaoprofissional #recolocacao #carreira #processoseletivo #mercadodetrabalho",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "curriculo",
+  "angle": "tamanho e formato",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pov",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261214-0721/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261214-0721/reel.mp4"
+}
