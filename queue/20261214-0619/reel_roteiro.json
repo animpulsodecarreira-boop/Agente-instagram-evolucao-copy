@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Experiências: veja a diferença",
+  "destaque": "experiências",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Liderava equipe de vendas",
+    "fala": "Mostre o tamanho da equipe e a meta batida no período.",
+    "antes": "Fazia relatórios mensais",
+    "apoio": "Coloque números reais"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Aumentei as vendas em vinte por cento",
+    "fala": "Explique a ação prática que gerou esse resultado na empresa.",
+    "antes": "Responsável por projetos",
+    "apoio": "Diga o que você fez"
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

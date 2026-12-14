@@ -1,0 +1,25 @@
+{
+  "id": "20261214-0619",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "escuro",
+  "variant": 0,
+  "topic": "Transformar experiências em conquistas reais no LinkedIn",
+  "caption": "Descrever o histórico profissional com clareza ajuda quem visita seu perfil a entender seu valor. Salve este post para conferir depois.\n\n#linkedin #carreira #transicaoprofissional #recrutamento #curriculo #posicionamento",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "experiências e conquistas",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "antes_depois",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261214-0619/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261214-0619/reel.mp4"
+}

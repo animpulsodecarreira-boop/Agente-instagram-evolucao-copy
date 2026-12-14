@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como tamanho e formato do currículo ajudam na clareza da candidatura",
-    "funnel": "meio",
-    "theme": "azul",
-    "variant": 0,
-    "format": "caso_hipotetico",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "PERFIL",
-    "cover": "Mais páginas nunca significaram mais clareza para quem lê",
-    "opener": "Resumir uma trajetória inteira em poucas páginas costuma gerar aquela dúvida sobre o que deixar de fora. No dia a dia da",
-    "story_format": "pergunta",
-    "story_mode": "acompanha",
-    "story_title": "Quantas páginas tem o seu currículo hoje em dia?",
-    "pillar": "curriculo",
-    "angle": "tamanho e formato"
-  },
-  {
     "topic": "Foto, banner e primeira impressão no LinkedIn e oferta do diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1590,5 +1573,15 @@
     "story_title": "Faz tempo que você não faz isso?",
     "pillar": "transicao",
     "angle": "reorganizar a rotina de busca"
+  },
+  {
+    "topic": "Transformar experiências em conquistas reais no LinkedIn",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "pillar": "linkedin",
+    "angle": "experiências e conquistas",
+    "reel_formato": "antes_depois",
+    "cover": "Experiências: veja a diferença"
   }
 ]
