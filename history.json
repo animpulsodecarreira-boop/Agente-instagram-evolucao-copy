@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Descanso, recarga de energia no fim de semana e o hábito de dormir sem alarme",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 1,
-    "format": "recomendacao",
-    "hook": "observação engraçada do dia a dia no trabalho",
-    "cta": "convidar a marcar ou mandar para um colega que se identifica",
-    "keyword": "CHECK",
-    "cover": "A única tecnologia de ponta que a gente quer ver no sábado de manhã é o botão de soneca",
-    "opener": "Parece exagero, mas a sensação de programar o alarme para tocar apenas no dia seguinte é uma das pequenas alegrias da vi",
-    "story_format": "pergunta",
-    "story_mode": "paralela",
-    "story_title": "Qual foi a última vez que você acordou sem alarme e sem nenhuma pressa?",
-    "pillar": "leve_descanso",
-    "angle": "dormir sem alarme"
-  },
-  {
     "topic": "Tradutor sincero do que a mesa de trabalho diz sobre você",
     "funnel": "leve",
     "theme": "claro",
@@ -1576,5 +1559,22 @@
     "angle": "tamanho e formato",
     "reel_formato": "pov",
     "cover": "POV: seu currículo tem quatro páginas"
+  },
+  {
+    "topic": "Como reescrever o título e o Sobre do LinkedIn para atrair olhares certos",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "format": "erro_correcao",
+    "hook": "observação do dia a dia de quem procura emprego",
+    "cta": "convidar a seguir o perfil para a próxima dica",
+    "keyword": "AJUDA",
+    "cover": "Abriu o LinkedIn hoje e achou seu perfil meio vazio por dentro?",
+    "opener": "Terça-feira, 11h. Você olha para o seu perfil no LinkedIn e tem a sensação de que ele podia falar muito mais sobre quem ",
+    "story_format": "riscar",
+    "story_mode": "acompanha",
+    "story_title": "Resumo do perfil",
+    "pillar": "linkedin",
+    "angle": "título e Sobre"
   }
 ]

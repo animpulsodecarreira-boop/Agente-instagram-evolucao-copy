@@ -1,0 +1,44 @@
+{
+  "topic": "Como reescrever o título e o Sobre do LinkedIn para atrair olhares certos",
+  "funnel": "topo",
+  "theme": "azul",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Abriu o LinkedIn hoje e achou seu perfil meio vazio por dentro?",
+      "body": "O topo da sua página diz muito antes de alguém ler o resto da história."
+    },
+    {
+      "kind": "versus",
+      "title": "O que você escreve versus o que funciona",
+      "left": "Busco nova oportunidade em aberto",
+      "left_label": "O ERRO COMUM",
+      "right": "Especialista em Logística com foco em eficiência",
+      "right_label": "A MELHOR VERSÃO"
+    },
+    {
+      "kind": "versus",
+      "title": "Apresentação no Sobre do perfil",
+      "left": "Profissional dedicado com ampla vivência no mercado",
+      "left_label": "GENÉRICO",
+      "right": "Ajudo empresas a reduzirem custos operacionais usando dados",
+      "right_label": "DIRETO AO PONTO"
+    },
+    {
+      "kind": "list",
+      "title": "Passos para arrumar o seu topo hoje",
+      "items": [
+        "Troque termos vagos por cargo e área clara",
+        "Use o Sobre para contar o seu valor principal",
+        "Deixe a leitura leve e sem blocos gigantes de texto"
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Quer ver mais dicas como esta?",
+      "body": "Siga o perfil para não perder os próximos conteúdos sobre posicionamento profissional.",
+      "show_link": false
+    }
+  ]
+}
