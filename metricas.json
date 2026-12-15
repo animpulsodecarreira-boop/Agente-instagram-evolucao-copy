@@ -1085,34 +1085,34 @@
     "follow_type": {
      "partes": {
       "FOLLOWER": 59,
-      "NON_FOLLOWER": 305
+      "NON_FOLLOWER": 306
      },
-     "total": 362
+     "total": 363
     },
     "superficie": {
      "partes": {
       "CAROUSEL_CONTAINER": 19,
-      "REEL": 326,
+      "REEL": 328,
       "STORY": 143
      },
-     "total": 362
+     "total": 363
     }
    },
    "7": {
     "follow_type": {
      "partes": {
-      "FOLLOWER": 27,
-      "NON_FOLLOWER": 46
+      "FOLLOWER": 29,
+      "NON_FOLLOWER": 60
      },
-     "total": 73
+     "total": 89
     },
     "superficie": {
      "partes": {
       "CAROUSEL_CONTAINER": 10,
-      "REEL": 73,
+      "REEL": 89,
       "STORY": 7
      },
-     "total": 73
+     "total": 89
     }
    }
   }
@@ -4574,6 +4574,19 @@
       "total_interactions": 1,
       "views": 31
      }
+    },
+    {
+     "em": "2026-12-15T02:28:21+0000",
+     "idade": 5.53,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 10,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 33
+     }
     }
    ],
    "media_id": "18175837873422824",
@@ -4624,6 +4637,21 @@
       "total_interactions": 2,
       "views": 77
      }
+    },
+    {
+     "em": "2026-12-15T02:28:21+0000",
+     "idade": 4.49,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2200,
+      "likes": 1,
+      "reach": 58,
+      "reels_skip_rate": 82.4,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 82
+     }
     }
    ],
    "media_id": "18103048331119271",
@@ -4659,12 +4687,46 @@
       "total_interactions": 3,
       "views": 29
      }
+    },
+    {
+     "em": "2026-12-15T02:28:21+0000",
+     "idade": 3.54,
+     "metricas": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 2679,
+      "likes": 2,
+      "reach": 26,
+      "reels_skip_rate": 84.6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 3,
+      "views": 31
+     }
     }
    ],
    "media_id": "17946297687386535",
    "permalink": "https://www.instagram.com/reel/Dgz1-AShD_n/",
    "post_id": "20261211-0852",
    "publicado_em": "2026-12-11T13:32:34+0000",
+   "tipo": "reel"
+  },
+  "20261214-0721:reel": {
+   "atributos": {
+    "angle": "tamanho e formato",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "curriculo",
+    "reel_formato": "pov",
+    "theme": "claro",
+    "topic": "Tamanho e formato do currículo para clareza na candidatura",
+    "variant": 1
+   },
+   "coletas": [],
+   "media_id": "18005419938013762",
+   "permalink": "https://www.instagram.com/reel/Dg7lAJJtj8L/",
+   "post_id": "20261214-0721",
+   "publicado_em": "2026-12-14T13:38:13+0000",
    "tipo": "reel"
   }
  },
