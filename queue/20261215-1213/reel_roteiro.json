@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como explicar uma pausa na carreira na entrevista?",
+  "destaque": "pausa",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Diga a verdade com tranquilidade",
+    "fala": "A melhor saída é falar a verdade com tranquilidade e sem inventar desculpas.",
+    "apoio": "Falar com firmeza transmite confiança imediata ao recrutador."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Recrutador valoriza quem não esconde fatos",
+    "fala": "Quem conduz a seleção valoriza candidatos transparentes que não escondem os fatos.",
+    "apoio": "Histórias mal contadas geram desconfiança na equipe de contratação."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Foque no aprendizado daquele período",
+    "fala": "Mostre o que você aprendeu e fez de produtivo durante aquele tempo parado.",
+    "apoio": "Cursos e projetos paralelos contam pontos positivos."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

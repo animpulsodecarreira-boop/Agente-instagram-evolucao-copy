@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Tradutor sincero do que a mesa de trabalho diz sobre você",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 2,
-    "format": "tradutor_corporativo",
-    "hook": "exagero de brincadeira (deixe claro que é brincadeira)",
-    "cta": "perguntar o que a pessoa vai fazer no fim de semana",
-    "keyword": "AJUDA",
-    "cover": "Cientistas afirmam: sua mesa de trabalho revela todos os seus segredos",
-    "opener": "Dizem que o ambiente de trabalho reflete a mente, mas às vezes ele reflete apenas a quantidade de café necessária para c",
-    "story_format": "digitar",
-    "story_mode": "acompanha",
-    "story_title": "A melhor decoração para qualquer mesa de trabalho é um fim de semana inteiro pela frente",
-    "pillar": "leve_rotina",
-    "angle": "o que a mesa diz sobre a pessoa"
-  },
-  {
     "topic": "A tentação de começar um hobby novo no fim de semana",
     "funnel": "leve",
     "theme": "azul",
@@ -1576,5 +1559,15 @@
     "story_title": "Resumo do perfil",
     "pillar": "linkedin",
     "angle": "título e Sobre"
+  },
+  {
+    "topic": "Como explicar lacuna no currículo na entrevista",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "entrevista",
+    "angle": "como falar de uma saída ou lacuna",
+    "reel_formato": "resposta_rapida",
+    "cover": "Como explicar uma pausa na carreira na entrevista?"
   }
 ]
