@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "banco",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: fale sobre você",
+  "destaque": "você",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Quem é você para esta vaga",
+    "fala": "Responda pensando no que a vaga precisa ouvir de você.",
+    "apoio": "Não é a sua história de vida inteira."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Presente, passado e foco",
+    "fala": "Fale do seu momento atual, do que já fez e do que busca.",
+    "apoio": "Quem você é hoje, o que já fez e o que busca."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Ler o currículo em voz alta",
+    "fala": "Evite repetir o currículo; conte uma história com sentido.",
+    "apoio": ""
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

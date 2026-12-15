@@ -1,22 +1,5 @@
 [
   {
-    "topic": "A tentação de começar um hobby novo no fim de semana",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 0,
-    "format": "pergunta_leve",
-    "hook": "comparação inesperada entre duas situações",
-    "cta": "convidar a salvar para ler na segunda-feira",
-    "keyword": "QUERO",
-    "cover": "Adotar um hobby novo ou só acumular itens no carrinho?",
-    "opener": "Basta uma tarde livre no sábado para o cérebro inventar que agora somos padeiros artesanais, pintores de aquarela ou mar",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Resposta de sexta à tarde",
-    "pillar": "leve_fora",
-    "angle": "um hobby novo"
-  },
-  {
     "topic": "Negociação e limites: como avaliar uma proposta de trabalho com segurança",
     "funnel": "topo",
     "theme": "escuro",
@@ -1569,5 +1552,15 @@
     "angle": "como falar de uma saída ou lacuna",
     "reel_formato": "resposta_rapida",
     "cover": "Como explicar uma pausa na carreira na entrevista?"
+  },
+  {
+    "topic": "Como responder fale sobre você",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "entrevista",
+    "angle": null,
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: fale sobre você"
   }
 ]
