@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 erros ao avaliar uma proposta de trabalho",
+  "destaque": "proposta",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Olhar apenas para o valor do salário",
+    "fala": "Olhar apenas para o valor do salário impede ver o pacote completo de benefícios.",
+    "apoio": "Analise custos de transporte, plano de saúde e horários."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Aceitar a primeira oferta sem negociar",
+    "fala": "Muitos aceitam a primeira oferta sem negociar por medo de perder a vaga.",
+    "apoio": "Empresas costumam ter margem para conversar sobre remuneração."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Esquecer de alinhar o modelo de trabalho",
+    "fala": "Esquecer de alinhar o modelo presencial ou remoto gera desgaste logo no começo.",
+    "apoio": "Garanta que a rotina combinada esteja clara no contrato."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

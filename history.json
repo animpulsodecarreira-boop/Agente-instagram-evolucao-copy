@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Mitos engraçados sobre a segunda-feira",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 2,
-    "format": "mitos_trabalho",
-    "hook": "convite para escolher um lado ('time X ou time Y?')",
-    "cta": "convidar a contar nos comentários a situação mais engraçada que já viveu no trabalho (sem citar empresas ou pessoas)",
-    "keyword": "TITULO",
-    "cover": "Time segunda-feira é o pior dia ou time tanto faz?",
-    "opener": "Quem foi que espalhou a fofoca de que a segunda-feira dura uma eternidade inteira enquanto o fim de semana passa num pis",
-    "story_format": "chat",
-    "story_mode": "paralela",
-    "story_title": "Bate-papo de domingo à noite",
-    "pillar": "leve_descanso",
-    "angle": null
-  },
-  {
     "topic": "Como transformar o histórico de experiências em conquistas reais no LinkedIn",
     "funnel": "fundo",
     "theme": "azul",
@@ -1548,5 +1531,15 @@
     "angle": "foto, banner e primeira impressão",
     "reel_formato": "pare",
     "cover": "Pare de usar uma foto escura no LinkedIn"
+  },
+  {
+    "topic": "Negociação e limites ao avaliar uma proposta de trabalho",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "pillar": "negociacao",
+    "angle": "avaliar uma proposta",
+    "reel_formato": "lista",
+    "cover": "3 erros ao avaliar uma proposta de trabalho"
   }
 ]
