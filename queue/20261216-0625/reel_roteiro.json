@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de enviar o currículo com lacunas, confira 3 coisas",
+  "destaque": "lacunas",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Agrupe os empregos por anos",
+    "fala": "Agrupe seus empregos apenas por anos para focar no tempo de casa.",
+    "apoio": "Mostra o período geral sem detalhar meses parados."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Destaque projetos feitos fora",
+    "fala": "Destaque projetos paralelos ou estudos feitos no período sem trabalho formal.",
+    "apoio": "Mantém o foco em atividade relevante."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Seja direto sobre o intervalo",
+    "fala": "Escreva uma linha simples explicando o tempo fora se achar necessário.",
+    "apoio": "Evita suposições erradas de quem lê."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}
