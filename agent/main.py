@@ -2,7 +2,7 @@
   python -m agent.main reel-direto [--etapa topo|meio|fundo] [--tema "assunto"] [--modelo lista|mito|pare|erro|pov|...]   # Reel sem carrossel
   python -m agent.main generate [--funnel topo|meio|fundo|leve] [--saida post|reel] [--tema "assunto"] [--outro ID]   # gera post + story, renderiza e manda pro Telegram
   python -m agent.main poll                                  # lê aprovações e publica
-  python -m agent.main approve --post-id ID [--action ap|po|rj|re|rr]   # aprova/reprocessa um post (ou o Reel dele) pelo GitHub
+  python -m agent.main approve --post-id ID [--action ap|po|rj|rs|re|rr]   # aprova/reprocessa um post (ou o Reel dele) pelo GitHub
   python -m agent.main storage-test   # confere o armazenamento externo (KV)
   python -m agent.main reel --post-id ID [--modo texto|slides] [--enviar]   # monta o Reel do post (--enviar: só manda ao Telegram)
   python -m agent.main preview [--mock] [--theme escuro] [--variant 0|1|2] [--story digitar|riscar|chat|checklist|nota|pergunta|teaser|all]   # teste local
@@ -170,7 +170,7 @@ def _saida_ci(post_id, saida):
 
 def _gerar_so_reel(post, funnel, theme, variant, post_id, out, prev, prev_file, outro):
     """Posts de Reel: só o conteúdo-base é gerado e guardado (sem slides nem stories). O vídeo é montado em seguida pelo
-    comando `reel` e vai ao Telegram com os botões Publicar Reel / Descartar."""
+    comando `reel` e vai ao Telegram com os botões Aprovar Reel + story / Só o Reel / Descartar."""
     out.mkdir(parents=True, exist_ok=True)
     rc, src = post["recipe"], post["story_recipe"]
     meta = {"id": post_id, "status": "reel_only", "saida": "reel", "funnel": funnel, "theme": theme, "variant": variant,
@@ -431,6 +431,84 @@ def _limpar_midia_local(folder):
             p.unlink(missing_ok=True)
 
 
+def _story_reel_payload(meta, roteiro=None):
+    """Story simples que acompanha o Reel: mesmo modelo de teaser do carrossel (sem narração)."""
+    gancho = ""
+    if roteiro:
+        gancho = str(roteiro.get("gancho") or "").strip()
+    gancho = gancho or str(meta.get("topic") or "").strip() or "Novo por aqui"
+    # mesmo formato do story teaser do carrossel, no modo mais simples: só o gancho + seta "Novo no feed"
+    return {"kind": "teaser", "title": gancho[:90]}
+
+
+def _montar_story_reel(out, post_id, meta, roteiro=None):
+    """Gera um story simples (teaser) para acompanhar o Reel. Se falhar, avisa em meta['story_erro'] e o Reel segue."""
+    # Só cria para posts de Reel (reel direto / saída só Reel). Não sobrescreve o story de um carrossel.
+    if meta.get("saida") not in ("reel", "reel_direto"):
+        return None
+    # Uma regeneração não pode herdar o story (nem a URL) da tentativa anterior.
+    for chave in ("stories", "story_format", "story_mode", "story_url", "stories_published", "story_erro"):
+        meta.pop(chave, None)
+    try:
+        from .render_v2 import render_all
+        story = _story_reel_payload(meta, roteiro)
+        theme = meta.get("theme") or "escuro"
+        _log("montando o story que acompanha o Reel")
+        _, clips = render_all([], [story], out, theme, int(meta.get("variant") or 0), brand_logo=False)
+        if not clips:
+            return None
+        video = make_story_video(clips[0], out / "story1.mp4", f"{post_id}-reel-story")
+        shutil.rmtree(out / "_frames", ignore_errors=True)
+        meta["stories"] = 1
+        meta["story_format"] = "teaser"
+        meta["story_mode"] = "reel"
+        return video
+    except Exception as e:
+        print(tg.redact(traceback.format_exc()), file=sys.stderr)
+        print("[story-reel] falha ao montar o story do Reel; seguindo sem story", flush=True)
+        shutil.rmtree(out / "_frames", ignore_errors=True)
+        meta["story_erro"] = tg.redact(str(e))[:300]
+        return None
+
+
+def _subir_story_reel(post_id, out, meta):
+    """Sobe o story do Reel (vídeo + imagem de reserva) para o armazenamento externo, se houver."""
+    story_mp4 = out / "story1.mp4"
+    if not story_mp4.exists() and not (out / "story1.png").exists():
+        return
+    meta.pop("story_url", None)
+    if not storage.enabled():
+        if storage.required():
+            raise RuntimeError("Armazenamento externo obrigatório, mas faltam segredos: " + ", ".join(storage.faltando()))
+        return
+    subiu = False
+    for nome in ("story1.mp4", "story1.png"):
+        p = out / nome
+        if not p.exists():
+            continue
+        try:
+            storage.upload_file(p, f"posts/{post_id}/{nome}")
+            ok, info = storage.verify_public(post_id, nome)
+            if not ok:
+                print(f"[armazenamento] {nome} do story não ficou público ({info}); mantendo no GitHub", flush=True)
+                if storage.required():
+                    _apagar_sobras(post_id)
+                    raise RuntimeError(f"A URL pública do story falhou na validação: {info}")
+                continue
+            meta.setdefault("media_base", storage.media_base(post_id))
+            if nome == "story1.mp4":
+                meta["story_url"] = f"{storage.media_base(post_id)}/{nome}"
+            p.unlink(missing_ok=True)
+            subiu = True
+        except Exception:
+            print(tg.redact(traceback.format_exc()), file=sys.stderr)
+            if storage.required():
+                _apagar_sobras(post_id)
+                raise
+    if subiu:
+        _log("Story do Reel no armazenamento externo")
+
+
 def _subir_reel(post_id, out, meta):
     """Sobe o reel.mp4 para o armazenamento externo e guarda a URL em meta['reel_url']; se falhar, ele fica no GitHub."""
     meta.pop("reel_url", None)
@@ -599,20 +677,44 @@ def cmd_reel(args):
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
         if args.enviar:
             _log("enviando o Reel ao Telegram")
-            reel_local, baixou = out / "reel.mp4", False
+            baixados = []
+            reel_local = out / "reel.mp4"
             if not reel_local.exists() and meta.get("reel_url"):
                 storage.download_url(meta["reel_url"], reel_local)  # o vídeo está no armazenamento externo
-                baixou = True
+                baixados.append(reel_local)
             nota = "ℹ️ Não consegui montar a versão em texto animado; este é o carrossel em vídeo." if meta.get("reel_modo") == "slides" else ""
             from .revisao import formatar_avisos
             nota = (nota + "\n" + formatar_avisos(meta.get("revisao") or [])).strip()
             if str(meta.get("reel_narracao") or "").startswith("sem"):
                 nota = (nota + "\n🔇 " + meta["reel_narracao"]).strip()
+            if meta.get("story_erro"):
+                nota = (nota + "\n⚠️ Não consegui gerar o story deste Reel: " + str(meta["story_erro"])[:180]).strip()
+            # O story sobe para o KV e sai do repositório: baixa de novo só para a prévia do Telegram.
+            story_paths = []
+            for i in range(1, int(meta.get("stories") or 0) + 1):
+                p = next((x for x in (out / f"story{i}.mp4", out / f"story{i}.png") if x.exists()), None)
+                if p is None:
+                    for nome in (f"story{i}.mp4", f"story{i}.png"):
+                        url = meta.get("story_url") if (i == 1 and nome == "story1.mp4") else None
+                        url = url or raw_url(post_id, nome)
+                        destino = out / nome
+                        try:
+                            storage.download_url(url, destino)
+                        except Exception as e:
+                            print(f"[telegram] não consegui baixar o story {i} ({tg.redact(e)})", flush=True)
+                            continue
+                        baixados.append(destino)
+                        p = destino
+                        break
+                if p:
+                    story_paths.append(p)
+                else:
+                    nota = (nota + f"\n⚠️ Não consegui preparar a prévia do story {i}; ele pode não ter sido gerado.").strip()
             try:
-                tg.send_reel_for_approval(post_id, reel_local, reel_caption(meta), nota)
+                tg.send_reel_for_approval(post_id, reel_local, reel_caption(meta), nota, story_paths)
             finally:
-                if baixou:
-                    reel_local.unlink(missing_ok=True)
+                for p in baixados:
+                    p.unlink(missing_ok=True)
             return
         if meta.get("status") == "rejected":
             raise RuntimeError(f"O post {post_id} foi rejeitado; não criei o Reel.")
@@ -637,6 +739,15 @@ def cmd_reel(args):
             for p in baixados:  # os slides baixados não voltam para o repositório
                 p.unlink(missing_ok=True)
         meta["reel_status"], meta["reel_modo"] = "pending", usado
+        roteiro_story = None
+        rr = out / "reel_roteiro.json"
+        if rr.exists():
+            try:
+                roteiro_story = (json.loads(rr.read_text(encoding="utf-8")) or {}).get("roteiro")
+            except Exception:
+                roteiro_story = None
+        if _montar_story_reel(out, post_id, meta, roteiro_story):
+            _subir_story_reel(post_id, out, meta)
         _subir_reel(post_id, out, meta)
         meta_file.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         _log("Reel pronto")
@@ -674,6 +785,8 @@ def cmd_reel_direto(args):
                 "variant": d["variant"], "topic": d["topic"], "caption": d["caption"], "slides": 0, "stories": 0,
                 "pillar": d["pillar"], "angle": d["angle"], "reel_status": "pending", "reel_modo": "direto",
                 "reel_formato": d["formato"], "reel_origem": d["origem"], "reel_estilo": estilo, "reel_narracao": narr, "revisao": avisos_rev}
+        if _montar_story_reel(out, post_id, meta, usado):
+            _subir_story_reel(post_id, out, meta)
         _subir_reel(post_id, out, meta)
         (out / "post.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         save_history(d["topic"], etapa, d["theme"], {"variant": d["variant"], "pillar": d["pillar"], "angle": d["angle"],
@@ -708,8 +821,15 @@ def cmd_storage_test(_args):
 
 
 def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
-    """Publica (re) ou descarta (rr) o Reel de um post. O estado do Reel é separado do estado do post."""
+    """Publica só o Reel (re), o Reel com story (rs) ou descarta (rr). Estado do Reel é separado do post."""
     from .instagram import permalink, publish_reel
+    if action not in ("re", "rs", "rr"):
+        print(f"[reel] ação desconhecida: {action!r}")
+        if cb_id:
+            tg.answer(cb_id, "Ação desconhecida.")
+        _report(chat, msg, f"⚠️ Ação {action} não é válida para o Reel {post_id}.")
+        return
+    com_stories = action == "rs"
     meta_file = QUEUE / post_id / "post.json"
     if not meta_file.exists():
         print(f"[reel] post {post_id} NÃO existe em queue/")
@@ -719,7 +839,7 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
         return
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
     state = meta.get("reel_status")
-    if action == "re" and meta.get("status") == "pending":
+    if action in ("re", "rs") and meta.get("status") == "pending":
         if cb_id:
             tg.answer(cb_id, "Aprove o post antes.")
         _report(chat, msg, f"ℹ️ O carrossel {post_id} ainda está pendente.\n"
@@ -748,7 +868,7 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
                            f"({', '.join(motivos)}).\nUse 🎞 Criar Reel novamente para gerar um Reel com a chamada nova.")
         return
     if cb_id:
-        tg.answer(cb_id, "Publicando o Reel...")
+        tg.answer(cb_id, "Publicando o Reel..." + (" e o story" if com_stories else ""))
     if not meta.get("reel_url") and not (QUEUE / post_id / "reel.mp4").exists():
         _report(chat, msg, f"⚠️ O arquivo reel.mp4 do post {post_id} não está no repositório (espere um instante e tente de novo).")
         return
@@ -772,7 +892,7 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
         _save_meta(meta_file, meta)
         print(f"[reel] FALHA ao publicar: {e}")
         _report(chat, msg, f"⚠️ Falha ao publicar o Reel de {post_id}:\n{str(e)[:700]}\n\n"
-                           f"Se o Instagram não mostra o Reel, tente de novo: Actions → Aprovar post → informe {post_id} e a ação re.")
+                           f"Se o Instagram não mostra o Reel, tente de novo: Actions → Aprovar post → informe {post_id} e escolha rs (Reel + story) ou re (só o Reel).")
         return
     meta["reel_status"], meta["reel_media_id"] = "published", media_id
     _save_meta(meta_file, meta)
@@ -781,7 +901,23 @@ def process_reel(action, post_id, chat=None, msg=None, cb_id=None):
     except Exception as e:
         print(f"[reel] Reel publicado, mas não consegui o link: {e}")
         link = ""
-    _report(chat, msg, f"✅ Reel do post {post_id} publicado!" + (f"\n{link}" if link else ""))
+    report = f"✅ Reel do post {post_id} publicado!" + (f"\n{link}" if link else "")
+    # O story só sai quando a pessoa escolheu "Reel + story" (rs).
+    if com_stories:
+        story_n = int(meta.get("stories") or 0)
+        if story_n <= 0:
+            report += "\n⚠️ Este Reel não tem story; publiquei só o vídeo."
+        elif meta.get("stories_published"):
+            report += f"\nℹ️ Story {meta['stories_published']}/{story_n} já estava publicado."
+        else:
+            done, notes = publish_stories(post_id, story_n)
+            meta["stories_published"] = done
+            _save_meta(meta_file, meta)
+            report += (f"\n🎬 Stories: {done}/{story_n} publicados" if done == story_n
+                       else f"\n⚠️ Story: {done}/{story_n} publicado")
+            if notes:
+                report += "\n" + "\n".join(notes)
+    _report(chat, msg, report)
 
 
 def _process_dispatch(action, post_id, chat, msg, cb_id):
@@ -863,7 +999,7 @@ def process_action(action, post_id, chat=None, msg=None, retry=False, cb_id=None
         return
     if action in ("gn", "gr"):
         return _process_dispatch(action, post_id, chat, msg, cb_id)
-    if action in ("re", "rr"):
+    if action in ("re", "rs", "rr"):
         return process_reel(action, post_id, chat, msg, cb_id)
     from .instagram import permalink, publish_carousel
     meta_file = QUEUE / post_id / "post.json"
@@ -1028,7 +1164,7 @@ def cmd_poll(_args):
                     tg.dismiss(chat, msg.get("message_id"), cb_id=cb.get("id"))
                 except Exception as e:
                     print(f"[poll] falha ao remover os botoes na hora do toque {uid}: {e}")
-                if action not in ("ap", "po", "rj", "re", "rr", "gn", "gr"):
+                if action not in ("ap", "po", "rj", "rs", "re", "rr", "gn", "gr"):
                     print(f"[poll] ação desconhecida: {action!r}")
                 else:
                     process_action(action, post_id, chat, msg.get("message_id"), cb_id=cb.get("id"))
@@ -1093,7 +1229,7 @@ def main():
     sub.add_parser("poll")
     sub.add_parser("storage-test")
     rd_ = sub.add_parser("reel-direto"); rd_.add_argument("--etapa", choices=["topo", "meio", "fundo"], default="topo"); rd_.add_argument("--tema"); rd_.add_argument("--modelo")
-    ap_ = sub.add_parser("approve"); ap_.add_argument("--post-id", required=True); ap_.add_argument("--action", choices=["ap", "po", "rj", "re", "rr"], default="ap")
+    ap_ = sub.add_parser("approve"); ap_.add_argument("--post-id", required=True); ap_.add_argument("--action", choices=["ap", "po", "rj", "rs", "re", "rr"], default="ap")
     r_ = sub.add_parser("reel"); r_.add_argument("--post-id", required=True); r_.add_argument("--enviar", action="store_true"); r_.add_argument("--modo", choices=["texto", "slides"], default="texto")
     p = sub.add_parser("preview"); p.add_argument("--mock", action="store_true"); p.add_argument("--funnel", choices=["topo", "meio", "fundo", "leve"]); p.add_argument("--theme", choices=THEMES); p.add_argument("--variant", type=int, choices=[0, 1, 2]); p.add_argument("--story", choices=list(STORY_FORMATS) + ["all"])
     args = ap.parse_args()

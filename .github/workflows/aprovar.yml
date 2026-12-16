@@ -11,7 +11,7 @@ on:
         required: true
         default: "ap"
         type: choice
-        options: ["ap", "po", "rj", "re", "rr"]   # ap = post + stories | po = só o post | rj = rejeitar | re = publicar o Reel | rr = descartar o Reel
+        options: ["ap", "po", "rj", "rs", "re", "rr"]   # ap = post + stories | po = só o post | rj = rejeitar | rs = Reel + story | re = só o Reel | rr = descartar o Reel
 permissions:
   contents: write
 concurrency:

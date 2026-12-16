@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from pathlib import Path
 
 import requests
 
@@ -99,21 +100,35 @@ def send_for_approval(post_id, paths, caption_full, funnel, theme="", story_vide
     return _call("sendMessage", json={"chat_id": chat_id(), "text": text, "reply_markup": kb})
 
 
-def send_reel_for_approval(post_id, video_path, caption_full, nota=""):
-    """Manda o Reel pronto (vídeo + legenda) com os botões Publicar / Descartar."""
-    note = _album("video", [video_path])
-    kb = {"inline_keyboard": [[{"text": "🎞 Publicar Reel", "callback_data": f"re:{post_id}"},
-                               {"text": "🗑 Descartar", "callback_data": f"rr:{post_id}"}]]}
-    text = f"🎞 Reel do post {post_id} (vídeo acima)\n\n{caption_full}"
+def send_reel_for_approval(post_id, video_path, caption_full, nota="", story_paths=None):
+    """Manda o Reel e o story que o acompanha, com botões para aprovar os dois, só o Reel ou descartar."""
+    stories = [Path(p) for p in (story_paths or []) if p]
+    videos = [p for p in stories if str(p).lower().endswith((".mp4", ".mov", ".webm"))]
+    fotos = [p for p in stories if p not in videos]
+    notes = [_album("video", [video_path]), _album("video", videos), _album("photo", fotos)]
+    notes = "\n".join(n for n in notes if n)
+    n = len(stories)
+    if n:
+        first = [{"text": f"✅ Aprovar Reel + {'story' if n == 1 else 'stories'}", "callback_data": f"rs:{post_id}"}]
+    else:
+        first = [{"text": "✅ Publicar Reel", "callback_data": f"re:{post_id}"}]
+    kb = {"inline_keyboard": [
+        first,
+        [{"text": "🎞 Só o Reel", "callback_data": f"re:{post_id}"},
+         {"text": "❌ Descartar", "callback_data": f"rr:{post_id}"}],
+    ]}
+    stories_note = (f"\n\n🎬 + {n} {'story em vídeo' if n == 1 else 'stories em vídeo'} (acima)" if n else "")
+    text = f"🎞 Reel do post {post_id} (vídeo acima){stories_note}\n\n{caption_full}"
     if nota:
         text += f"\n\n{nota}"
-    if note:
-        text += f"\n\n{note}"
+    if notes:
+        text += f"\n\n{notes}\nO Reel foi salvo mesmo assim; você pode aprovar normalmente."
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if repo:
         kb["inline_keyboard"].append([{"text": "🛠 Plano B: publicar pelo GitHub",
                                        "url": f"https://github.com/{repo}/actions/workflows/aprovar.yml"}])
-        text += f"\n\nSe o botão não funcionar: abra o plano B, informe o número {post_id} e escolha a ação re."
+        text += (f"\n\nSe o botão não funcionar: abra o plano B, informe o número {post_id} e escolha "
+                 f"a ação rs (Reel + story) ou re (só o Reel).")
     return _call("sendMessage", json={"chat_id": chat_id(), "text": redact(text)[:4000], "reply_markup": kb})
 
 

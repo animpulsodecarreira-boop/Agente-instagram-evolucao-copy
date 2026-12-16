@@ -390,8 +390,9 @@ def story_teaser(s, T):
     body = f"<div class='ss h' data-fit>{html.escape(clean(s.get('body')))}</div>" if clean(s.get("body")) else ""
     arrow = ("<svg class='arrow' viewBox='0 0 160 160'><path d='M80 20 L80 120 M36 78 L80 124 L124 78' fill='none' "
              f"stroke='{AMBER}' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    hint = html.escape(clean(s.get("hint")) or "Novo no feed")
     inner = (f"<div class='st' data-fit>{words_html(title)}</div>{body}"
-             f"<div class='hint h'>{arrow}<span>Novo no feed</span></div>")
+             f"<div class='hint h'>{arrow}<span>{hint}</span></div>")
     blank, typ = 0.3, 2.2
     steps = [("words(0)", blank)] + [(f"words({max(1, round(nw * i / 5))})", typ / 5) for i in range(1, 6)]
     base = f"words({nw});show('.ss');"
