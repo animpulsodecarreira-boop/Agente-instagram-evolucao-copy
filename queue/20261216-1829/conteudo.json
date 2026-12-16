@@ -1,0 +1,46 @@
+{
+  "topic": "Como conduzir os primeiros 3 minutos da entrevista",
+  "funnel": "meio",
+  "theme": "claro",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Por que tanta gente perde o rumo nos primeiros 3 minutos?",
+      "body": "A entrevista mal começou e a conversa já parece confusa. O motivo quase sempre é o mesmo."
+    },
+    {
+      "kind": "list",
+      "title": "O roteiro que usamos nos bastidores da consultoria",
+      "items": [
+        "1. Alinhar o momento atual em uma frase",
+        "2. Conectar com o que a vaga pede hoje",
+        "3. Confirmar se a história bate com seu perfil"
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "Passo 1: Resuma seu momento em uma frase",
+      "body": "Em vez de contar sua história desde o estágio, diga direto: onde você atua hoje e qual desafio domina com segurança. Isso acalma a conversa logo de cara.",
+      "highlight": "Quem tenta explicar tudo no início acaba não dizendo nada."
+    },
+    {
+      "kind": "content",
+      "title": "Passo 2: Entregue o que a vaga quer ouvir",
+      "body": "Destaque apenas a experiência que resolve a dor daquela empresa específica. O recrutador não busca um resumo cronológico; ele busca encaixe imediato.",
+      "highlight": "Foque no projeto recente que prova sua capacidade."
+    },
+    {
+      "kind": "content",
+      "title": "Passo 3: Mantenha coerência com seu perfil",
+      "body": "No diagnóstico com clientes, notamos que o susto do recrutador acontece quando a fala contradiz o perfil público. O que você diz na tela precisa ser a mesma história contada por escrito.",
+      "highlight": "Coerência gera confiança imediata."
+    },
+    {
+      "kind": "cta",
+      "title": "Conhece alguém com entrevista marcada esta semana?",
+      "body": "Compartilhe este passo a passo com quem está em preparação para falar com recrutadores.",
+      "show_link": false
+    }
+  ]
+}

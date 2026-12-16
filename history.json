@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como transformar o histórico de experiências em conquistas reais no LinkedIn",
-    "funnel": "fundo",
-    "theme": "azul",
-    "variant": 1,
-    "format": "comparativo",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a mandar DM com a palavra {kw}",
-    "keyword": "QUERO",
-    "cover": "Contar o seu trabalho é como tentar explicar um filme inteiro listando só os créditos finais",
-    "opener": "Escrever sobre o próprio histórico profissional sem parecer apenas uma lista de tarefas antigas exige mudar o foco para ",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Sua experiência resumida a uma lista de tarefas ou a conquistas reais?",
-    "pillar": "linkedin",
-    "angle": "experiências e conquistas"
-  },
-  {
     "topic": "Como usar palavras-chave estratégicas no LinkedIn para ser encontrado por quem contrata",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1541,5 +1524,22 @@
     "angle": "avaliar uma proposta",
     "reel_formato": "lista",
     "cover": "3 erros ao avaliar uma proposta de trabalho"
+  },
+  {
+    "topic": "Como conduzir os primeiros 3 minutos da entrevista",
+    "funnel": "meio",
+    "theme": "claro",
+    "variant": 0,
+    "format": "passo_a_passo",
+    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
+    "cta": "convidar a mandar para alguém que está passando pela mesma situação",
+    "keyword": "PERFIL",
+    "cover": "Por que tanta gente perde o rumo nos primeiros 3 minutos?",
+    "opener": "A tela liga, o recrutador dá boa tarde e faz aquela primeira pergunta aberta. Três minutos depois, você sente que falou ",
+    "story_format": "pergunta",
+    "story_mode": "acompanha",
+    "story_title": "Qual pergunta no início da entrevista mais trava você hoje?",
+    "pillar": "entrevista",
+    "angle": "primeiros minutos da conversa"
   }
 ]
