@@ -1151,6 +1151,42 @@
      "total": 93
     }
    }
+  },
+  "2026-12-16": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 56,
+      "NON_FOLLOWER": 216
+     },
+     "total": 271
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 17,
+      "REEL": 271,
+      "STORY": 25
+     },
+     "total": 271
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 33,
+      "NON_FOLLOWER": 61
+     },
+     "total": 93
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 7,
+      "REEL": 91,
+      "STORY": 13
+     },
+     "total": 93
+    }
+   }
   }
  },
  "midias": {
@@ -4801,7 +4837,23 @@
     "topic": "Tamanho e formato do currículo para clareza na candidatura",
     "variant": 1
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-16T17:29:07+0000",
+     "idade": 2.16,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2375,
+      "likes": 1,
+      "reach": 62,
+      "reels_skip_rate": 82.9,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 82
+     }
+    }
+   ],
    "media_id": "18005419938013762",
    "permalink": "https://www.instagram.com/reel/Dg7lAJJtj8L/",
    "post_id": "20261214-0721",
@@ -4826,6 +4878,25 @@
    "post_id": "20261215-0731",
    "publicado_em": "2026-12-15T13:16:51+0000",
    "tipo": "carrossel"
+  },
+  "20261216-0701:reel": {
+   "atributos": {
+    "angle": "foto, banner e primeira impressão",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "linkedin",
+    "reel_formato": "pare",
+    "theme": "geometrico",
+    "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
+    "variant": 1
+   },
+   "coletas": [],
+   "media_id": "17958567765339780",
+   "permalink": "https://www.instagram.com/reel/DhAtxtSo2ib/",
+   "post_id": "20261216-0701",
+   "publicado_em": "2026-12-16T13:31:07+0000",
+   "tipo": "reel"
   }
  },
  "versao": 1
