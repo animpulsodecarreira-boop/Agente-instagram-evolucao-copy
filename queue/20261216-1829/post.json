@@ -1,6 +1,6 @@
 {
   "id": "20261216-1829",
-  "status": "pending",
+  "status": "published",
   "funnel": "meio",
   "theme": "claro",
   "variant": 0,
@@ -12,5 +12,8 @@
   "story_mode": "acompanha",
   "pillar": "entrevista",
   "angle": "primeiros minutos da conversa",
-  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261216-1829"
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261216-1829",
+  "publish_started_at": "2026-12-16T19:43:21-03:00",
+  "media_id": "18003573636106074",
+  "stories_published": 1
 }
