@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de usar uma foto escura no LinkedIn",
+  "destaque": "foto escura",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Use boa luz no rosto",
+    "fala": "Mostre o seu rosto com clareza para facilitar a conexão imediata.",
+    "apoio": "Fundo limpo e boa iluminação natural."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "O topo gera confiança rápida",
+    "fala": "A imagem principal define se a pessoa continua lendo o seu perfil.",
+    "apoio": "Primeira impressão conta muito na rede."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Atualize a imagem agora",
+    "fala": "Troque a imagem atual por uma foto recente e bem iluminada.",
+    "apoio": ""
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

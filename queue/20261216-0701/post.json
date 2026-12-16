@@ -1,0 +1,25 @@
+{
+  "id": "20261216-0701",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 1,
+  "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
+  "caption": "A sua imagem principal no LinkedIn diz muito antes de qualquer texto. Salve este post e mande para quem precisa melhorar o perfil.\n\n#posicionamentoprofissional #linkedin #carreira #recolocacao #transicaodecarreira",
+  "slides": 0,
+  "stories": 0,
+  "pillar": "linkedin",
+  "angle": "foto, banner e primeira impressão",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pare",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-lite-tts)",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261216-0701/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261216-0701/reel.mp4"
+}

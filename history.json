@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Habilidades transferíveis na transição de carreira e reposicionamento profissional",
-    "funnel": "meio",
-    "theme": "claro",
-    "variant": 0,
-    "format": "mini_aula",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "convidar a comentar a dúvida para virar tema de um próximo post",
-    "keyword": "AJUDA",
-    "cover": "A sensação de estar recomeçando do zero na carreira",
-    "opener": "Sentir que a experiência anterior perde o valor ao buscar uma nova direção costuma travar o recomeço. A verdade é que os",
-    "story_format": "checklist",
-    "story_mode": "paralela",
-    "story_title": "Coisas que levamos de um emprego para o outro",
-    "pillar": "transicao",
-    "angle": "habilidades transferíveis"
-  },
-  {
     "topic": "Mitos engraçados sobre a segunda-feira",
     "funnel": "leve",
     "theme": "azul",
@@ -1555,5 +1538,15 @@
     "angle": "lacunas no histórico",
     "reel_formato": "antes_de",
     "cover": "Antes de enviar o currículo com lacunas, confira 3 coisas"
+  },
+  {
+    "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "foto, banner e primeira impressão",
+    "reel_formato": "pare",
+    "cover": "Pare de usar uma foto escura no LinkedIn"
   }
 ]
