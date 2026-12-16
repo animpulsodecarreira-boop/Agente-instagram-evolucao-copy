@@ -9,9 +9,9 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 | experiências e conquistas | 5 | 2026-12-14 |
 | mensagens a recrutadores | 5 | 2026-12-13 |
 | palavras-chave | 5 | 2026-12-11 |
+| rede de contatos | 5 | 2026-12-16 |
 | título e Sobre | 5 | 2026-12-15 |
 | foto, banner e primeira impressão | 4 | 2026-12-11 |
-| rede de contatos | 4 | 2026-12-10 |
 
 ## Currículo e candidatura
 

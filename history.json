@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Negociação e limites: como avaliar uma proposta de trabalho com segurança",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 2,
-    "format": "mito_verdade",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a comentar a palavra-chave {kw}",
-    "keyword": "CHECK",
-    "cover": "Cuidado ao responder uma proposta de trabalho no impulso",
-    "opener": "A vontade de encerrar logo uma etapa de processos seletivos faz muita gente dizer sim antes da hora.",
-    "story_format": "riscar",
-    "story_mode": "acompanha",
-    "story_title": "Pedir prazo para avaliar proposta",
-    "pillar": "negociacao",
-    "angle": "avaliar uma proposta"
-  },
-  {
     "topic": "segunda-feira de manhã e os estilos de sobrevivência",
     "funnel": "leve",
     "theme": "claro",
@@ -1562,5 +1545,22 @@
     "angle": null,
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: fale sobre você"
+  },
+  {
+    "topic": "Bastidores de como transformamos a sua rede de contatos e posicionamento no LinkedIn",
+    "funnel": "meio",
+    "theme": "claro",
+    "variant": 2,
+    "format": "bastidor",
+    "hook": "comparação inesperada entre duas coisas",
+    "cta": "convidar a salvar para revisar quando precisar",
+    "keyword": "QUERO",
+    "cover": "Mudar de carreira é como organizar uma mudança de casa",
+    "opener": "Mudar de rumo na carreira parece uma tarefa enorme quando você olha para tudo ao mesmo tempo. A gente ajuda a simplifica",
+    "story_format": "teaser",
+    "story_mode": "paralela",
+    "story_title": "Mudar de carreira é como organizar uma mudança de casa",
+    "pillar": "linkedin",
+    "angle": "rede de contatos"
   }
 ]

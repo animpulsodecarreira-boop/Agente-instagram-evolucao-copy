@@ -1,0 +1,34 @@
+{
+  "topic": "Bastidores de como transformamos a sua rede de contatos e posicionamento no LinkedIn",
+  "funnel": "meio",
+  "theme": "claro",
+  "keyword": "QUERO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Mudar de carreira é como organizar uma mudança de casa",
+      "body": "Você olha para caixas acumuladas e não sabe por onde começar a arrumar."
+    },
+    {
+      "kind": "content",
+      "title": "Primeiro passo: olhar para o que já existe",
+      "body": "Antes de escrever qualquer linha nova, a gente olha para a sua trajetória real. Sem inventar personagem nem usar palavras difíceis."
+    },
+    {
+      "kind": "content",
+      "title": "Segundo passo: alinhar o topo do perfil",
+      "body": "O seu título e o resumo precisam contar quem você é hoje e para onde quer ir. É a vitrine que faz alguém decidir ler o resto."
+    },
+    {
+      "kind": "content",
+      "title": "Terceiro passo: ativar a sua rede de contatos",
+      "body": "Ajustamos a forma como você interage e conversa com quem já está na sua rede, gerando conexões reais e diálogos que fazem sentido."
+    },
+    {
+      "kind": "cta",
+      "title": "Quer ver como esse método funciona na prática?",
+      "body": "Salve este post para revisar o passo a passo quando for organizar o seu perfil.",
+      "show_link": false
+    }
+  ]
+}
