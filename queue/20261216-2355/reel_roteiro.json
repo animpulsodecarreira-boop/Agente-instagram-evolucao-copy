@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O erro nº 1 ao mandar mensagem para recrutadores",
+  "destaque": "erro",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Pedir emprego logo no primeiro contato",
+    "fala": "Mandar link de vaga e pedir trabalho logo no primeiro contato afasta qualquer pessoa.",
+    "apoio": "Evite texto longo logo no início da conversa."
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Falta contexto sobre quem é você",
+    "fala": "Quem recebe a mensagem não sabe qual é a sua área ou o seu momento.",
+    "apoio": "Mensagens genéricas acabam ignoradas na caixa de entrada."
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Mostre o seu valor antes de perguntar",
+    "fala": "Apresente uma solução sua para a empresa antes de falar em vaga.",
+    "apoio": "Foque em criar uma conexão real antes de enviar o currículo."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

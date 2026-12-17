@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Coisas que ninguém avisa na primeira semana de um trabalho novo",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 0,
-    "format": "primeira_semana",
-    "hook": "pergunta bem-humorada que gera identificação",
-    "cta": "pedir para comentar qual opção ou time a pessoa é",
-    "keyword": "CHECK",
-    "cover": "Quem foi que inventou que a primeira semana de trabalho é só sorrisos?",
-    "opener": "A sensação de estrear em um lugar novo sempre mistura aquela curiosidade boa com o frio na barriga de não saber nem onde",
-    "story_format": "checklist",
-    "story_mode": "acompanha",
-    "story_title": "Sobrevivendo aos primeiros dias",
-    "pillar": "leve_carreira",
-    "angle": null
-  },
-  {
     "topic": "Desenvolvimento e aprendizado contínuo através da prática",
     "funnel": "topo",
     "theme": "escuro",
@@ -1534,5 +1517,15 @@
     "angle": "palavras-chave",
     "reel_formato": "mito",
     "cover": "Colocar qualquer palavra no LinkedIn ajuda a achar vaga? Mito"
+  },
+  {
+    "topic": "Erros comuns ao mandar mensagens para recrutadores no LinkedIn",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "mensagens a recrutadores",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 ao mandar mensagem para recrutadores"
   }
 ]
