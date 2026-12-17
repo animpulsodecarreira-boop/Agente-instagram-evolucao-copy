@@ -39,12 +39,12 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
+| o que fazer nas primeiras semanas | 3 | 2026-12-17 |
 | reorganizar a rotina de busca | 3 | 2026-12-14 |
 | reposicionar a experiência anterior | 3 | 2026-12-13 |
 | como contar a história da transição | 2 | 2026-12-04 |
 | habilidades transferíveis | 2 | 2026-12-02 |
 | lidar com a ansiedade da busca | 2 | 2026-12-09 |
-| o que fazer nas primeiras semanas | 2 | 2026-12-02 |
 
 ## Rotina, produtividade e foco
 

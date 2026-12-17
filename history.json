@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Desenvolvimento e aprendizado contínuo através da prática",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 0,
-    "format": "tres_sinais",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "fazer uma pergunta que a pessoa responde nos comentários (ex.: qual é a sua maior dúvida sobre o tema?)",
-    "keyword": "TITULO",
-    "cover": "Você sente que estuda muito, mas na hora de colocar em prática trava?",
-    "opener": "Acumular horas de cursos e leituras sem colocar a mão na massa costuma dar uma falsa sensação de progresso. A verdade é ",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Você sente que estuda muito, mas na hora de colocar em prática trava?",
-    "pillar": "aprendizado",
-    "angle": "aprender fazendo"
-  },
-  {
     "topic": "Quarta feira, semana praticamente encerrada",
     "funnel": "leve",
     "theme": "azul",
@@ -1527,5 +1510,22 @@
     "angle": "mensagens a recrutadores",
     "reel_formato": "erro",
     "cover": "O erro nº 1 ao mandar mensagem para recrutadores"
+  },
+  {
+    "topic": "Transição e recolocação de carreira nas primeiras semanas",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "format": "tres_sinais",
+    "hook": "pergunta direta que gera identificação",
+    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
+    "keyword": "TITULO",
+    "cover": "Você começou a buscar emprego e já não sabe por onde começar?",
+    "opener": "Quarta-feira, 10h da manhã. Você abre a aba de vagas, olha para o seu histórico profissional e sente que precisa mudar t",
+    "story_format": "chat",
+    "story_mode": "paralela",
+    "story_title": "Planejando o dia",
+    "pillar": "transicao",
+    "angle": "o que fazer nas primeiras semanas"
   }
 ]

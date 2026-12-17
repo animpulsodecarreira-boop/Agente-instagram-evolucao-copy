@@ -1,0 +1,48 @@
+{
+  "topic": "Transição e recolocação de carreira nas primeiras semanas",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Você começou a buscar emprego e já não sabe por onde começar?",
+      "body": "As primeiras semanas de recolocação costumam ser um mar de dúvidas."
+    },
+    {
+      "kind": "content",
+      "title": "Abriu dez abas de vagas diferentes",
+      "body": "Por exemplo: você salva vagas de três áreas distintas no mesmo dia, achando que precisa abraçar o mundo para ter chance.",
+      "highlight": "Falta de foco esgota a energia."
+    },
+    {
+      "kind": "content",
+      "title": "Mudou o currículo cinco vezes hoje",
+      "body": "Por exemplo: cada artigo que você lê na internet parece trazer uma regra nova e urgente para o seu documento.",
+      "highlight": "Mexer demais gera insegurança."
+    },
+    {
+      "kind": "content",
+      "title": "Esperava um retorno rápido",
+      "body": "Por exemplo: mandou os primeiros cadastros e já fica atualizando a caixa de entrada a cada dez minutos.",
+      "highlight": "O mercado tem o tempo dele."
+    },
+    {
+      "kind": "check",
+      "title": "O que fazer no lugar disso",
+      "items": [
+        "Defina uma única direção clara para o momento",
+        "Ajuste sua trajetória principal com calma",
+        "Organize blocos de horário para a busca",
+        "Avise pessoas próximas que está no mercado"
+      ],
+      "note": "A clareza no seu perfil profissional atrai olhares certos."
+    },
+    {
+      "kind": "cta",
+      "title": "Guarde este passo a passo",
+      "body": "Toque no ícone de salvar para consultar essas dicas na hora de organizar sua nova fase profissional.",
+      "show_link": false
+    }
+  ]
+}
