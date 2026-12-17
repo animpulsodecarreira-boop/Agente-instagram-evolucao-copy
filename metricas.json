@@ -1187,6 +1187,42 @@
      "total": 93
     }
    }
+  },
+  "2026-12-17": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 54,
+      "NON_FOLLOWER": 194
+     },
+     "total": 246
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 18,
+      "REEL": 242,
+      "STORY": 30
+     },
+     "total": 246
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 36,
+      "NON_FOLLOWER": 55
+     },
+     "total": 90
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 9,
+      "REEL": 84,
+      "STORY": 25
+     },
+     "total": 90
+    }
+   }
   }
  },
  "midias": {
@@ -4672,6 +4708,19 @@
       "total_interactions": 1,
       "views": 33
      }
+    },
+    {
+     "em": "2026-12-17T13:38:57+0000",
+     "idade": 8.0,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 10,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 33
+     }
     }
    ],
    "media_id": "18175837873422824",
@@ -4752,6 +4801,21 @@
       "total_interactions": 2,
       "views": 82
      }
+    },
+    {
+     "em": "2026-12-17T13:38:57+0000",
+     "idade": 6.96,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2200,
+      "likes": 1,
+      "reach": 58,
+      "reels_skip_rate": 82.4,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 82
+     }
     }
    ],
    "media_id": "18103048331119271",
@@ -4817,6 +4881,21 @@
       "total_interactions": 3,
       "views": 31
      }
+    },
+    {
+     "em": "2026-12-17T13:38:57+0000",
+     "idade": 6.0,
+     "metricas": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 2679,
+      "likes": 2,
+      "reach": 26,
+      "reels_skip_rate": 84.6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 3,
+      "views": 31
+     }
     }
    ],
    "media_id": "17946297687386535",
@@ -4852,6 +4931,21 @@
       "total_interactions": 2,
       "views": 82
      }
+    },
+    {
+     "em": "2026-12-17T13:38:57+0000",
+     "idade": 3.0,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2360,
+      "likes": 1,
+      "reach": 62,
+      "reels_skip_rate": 83.1,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 83
+     }
     }
    ],
    "media_id": "18005419938013762",
@@ -4872,7 +4966,21 @@
     "topic": "Como reescrever o título e o Sobre do LinkedIn para atrair olhares certos",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-17T13:38:57+0000",
+     "idade": 2.02,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 17
+     }
+    }
+   ],
    "media_id": "18097666019668159",
    "permalink": "https://www.instagram.com/p/Dg-HYguERVv/",
    "post_id": "20261215-0731",
@@ -4897,6 +5005,25 @@
    "post_id": "20261216-0701",
    "publicado_em": "2026-12-16T13:31:07+0000",
    "tipo": "reel"
+  },
+  "20261216-1829:carrossel": {
+   "atributos": {
+    "angle": "primeiros minutos da conversa",
+    "format": "passo_a_passo",
+    "funnel": "meio",
+    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
+    "pillar": "entrevista",
+    "reel_formato": null,
+    "theme": "claro",
+    "topic": "Como conduzir os primeiros 3 minutos da entrevista",
+    "variant": 0
+   },
+   "coletas": [],
+   "media_id": "18003573636106074",
+   "permalink": "https://www.instagram.com/p/DhBtE-4DovB/",
+   "post_id": "20261216-1829",
+   "publicado_em": "2026-12-16T22:43:58+0000",
+   "tipo": "carrossel"
   }
  },
  "versao": 1
