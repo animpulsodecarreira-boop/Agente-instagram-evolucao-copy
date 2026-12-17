@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Colocar qualquer palavra no LinkedIn ajuda a achar vaga? Mito",
+  "destaque": "Mito",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Qualquer termo genérico atrai quem contrata",
+    "fala": "Achar que termos soltos trazem visualização é um erro comum de quem busca recolocação.",
+    "apoio": "Termos vagos"
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "O recrutador busca termos específicos da área",
+    "fala": "Quem busca profissionais usa o vocabulário técnico exato do cargo desejado.",
+    "apoio": "Busca exata"
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Use termos reais da sua profissão",
+    "fala": "Coloque no seu perfil as palavras que sua função realmente exige no dia a dia.",
+    "apoio": "Termos da sua área"
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

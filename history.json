@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como usar palavras-chave estratégicas no LinkedIn para ser encontrado por quem contrata",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 2,
-    "format": "erro_correcao",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
-    "keyword": "PERFIL",
-    "cover": "Por que seu perfil no LinkedIn fica invisível para quem busca profissionais?",
-    "opener": "Muitas pessoas acumulam experiências incríveis, mas usam termos internos que o mercado de fora simplesmente não conhece ",
-    "story_format": "nota",
-    "story_mode": "paralela",
-    "story_title": "Papo reto",
-    "pillar": "linkedin",
-    "angle": "palavras-chave"
-  },
-  {
     "topic": "Coisas que ninguém avisa na primeira semana de um trabalho novo",
     "funnel": "leve",
     "theme": "claro",
@@ -1541,5 +1524,15 @@
     "story_title": "Qual pergunta no início da entrevista mais trava você hoje?",
     "pillar": "entrevista",
     "angle": "primeiros minutos da conversa"
+  },
+  {
+    "topic": "Palavras-chave no LinkedIn",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "palavras-chave",
+    "reel_formato": "mito",
+    "cover": "Colocar qualquer palavra no LinkedIn ajuda a achar vaga? Mito"
   }
 ]
