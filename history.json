@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Abordagem a recrutadores e posicionamento no LinkedIn através de caso hipotético",
-    "funnel": "fundo",
-    "theme": "claro",
-    "variant": 1,
-    "format": "caso_hipotetico",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "CHECK",
-    "cover": "Enviar mensagens longas para recrutadores afasta mais do que aproxima",
-    "opener": "Achar que uma mensagem cheia de detalhes técnicos sobre a carreira vai prender a atenção de quem contrata logo na primei",
-    "story_format": "teaser",
-    "story_mode": "paralela",
-    "story_title": "Enviar mensagens longas para recrutadores afasta mais do que aproxima",
-    "pillar": "linkedin",
-    "angle": "mensagens a recrutadores"
-  },
-  {
     "topic": "Sinais de que o LinkedIn está invisível",
     "funnel": "topo",
     "theme": "azul",
@@ -1520,5 +1503,15 @@
     "angle": "perguntas difíceis",
     "reel_formato": "antes_depois",
     "cover": "Perguntas difíceis em entrevistas: veja a diferença"
+  },
+  {
+    "topic": "Tamanho ideal do resumo profissional no currículo",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "pillar": "curriculo",
+    "angle": "resumo profissional",
+    "reel_formato": "pov",
+    "cover": "POV: você escreve um resumo longo no currículo"
   }
 ]

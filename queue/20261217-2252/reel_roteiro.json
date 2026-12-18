@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você escreve um resumo longo no currículo",
+  "destaque": "longo",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Ninguem lê um texto longo no inicio",
+    "fala": "Quem avalia o documento perde o interesse em blocos grandes de texto",
+    "apoio": "Texto longo cansa a leitura"
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Resuma sua trajetoria em tres linhas diretas",
+    "fala": "Escreva somente o essencial sobre sua carreira de forma bem direta",
+    "apoio": "Use frases curtas"
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "Sua principal experiencia ganha destaque imediato",
+    "fala": "Na prática o leitor encontra o seu ponto forte logo de cara",
+    "apoio": "Foco no que importa"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

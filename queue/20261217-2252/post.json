@@ -1,0 +1,33 @@
+{
+  "id": "20261217-2252",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 2,
+  "topic": "Tamanho ideal do resumo profissional no currículo",
+  "caption": "Um resumo direto no currículo facilita a leitura de quem avalia o seu histórico. Salve este post para consultar depois.\n\n#curriculo #transicaodecarreira #recolocacaoprofissional #mercadodetrabalho #dicasdecarreira",
+  "slides": 0,
+  "pillar": "curriculo",
+  "angle": "resumo profissional",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pov",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz Orus (gemini-3.8-flash-tts)",
+  "revisao": [
+    "cena 1: “Ninguem” não está no dicionário (sugestões: ninguém, ginguem, xinguem)",
+    "cena 2: “trajetoria” não está no dicionário (sugestões: trajetória)",
+    "cena 2: “tres” não está no dicionário (sugestões: três, teres, trás)",
+    "cena 3: “experiencia” não está no dicionário (sugestões: experiência, experiencial)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/reel.mp4"
+}
