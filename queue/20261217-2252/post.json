@@ -10,7 +10,7 @@
   "slides": 0,
   "pillar": "curriculo",
   "angle": "resumo profissional",
-  "reel_status": "pending",
+  "reel_status": "published",
   "reel_modo": "direto",
   "reel_formato": "pov",
   "reel_origem": "gemini",
@@ -29,5 +29,8 @@
   "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252",
   "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/story1.mp4",
   "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/reel_capa.png",
-  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/reel.mp4"
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261217-2252/reel.mp4",
+  "reel_publish_started_at": "2026-12-18T09:59:50-03:00",
+  "reel_media_id": "17997435369060849",
+  "stories_published": 1
 }
