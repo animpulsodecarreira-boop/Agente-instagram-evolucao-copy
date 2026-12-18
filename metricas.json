@@ -1223,6 +1223,42 @@
      "total": 90
     }
    }
+  },
+  "2026-12-18": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 53,
+      "NON_FOLLOWER": 187
+     },
+     "total": 238
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 18,
+      "REEL": 231,
+      "STORY": 36
+     },
+     "total": 238
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 38,
+      "NON_FOLLOWER": 46
+     },
+     "total": 84
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 10,
+      "REEL": 72,
+      "STORY": 32
+     },
+     "total": 84
+    }
+   }
   }
  },
  "midias": {
@@ -4721,6 +4757,19 @@
       "total_interactions": 1,
       "views": 33
      }
+    },
+    {
+     "em": "2026-12-18T13:12:25+0000",
+     "idade": 8.98,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 10,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 33
+     }
     }
    ],
    "media_id": "18175837873422824",
@@ -4816,6 +4865,21 @@
       "total_interactions": 2,
       "views": 82
      }
+    },
+    {
+     "em": "2026-12-18T13:12:25+0000",
+     "idade": 7.94,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2200,
+      "likes": 1,
+      "reach": 58,
+      "reels_skip_rate": 82.4,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 82
+     }
     }
    ],
    "media_id": "18103048331119271",
@@ -4896,6 +4960,21 @@
       "total_interactions": 3,
       "views": 31
      }
+    },
+    {
+     "em": "2026-12-18T13:12:25+0000",
+     "idade": 6.99,
+     "metricas": {
+      "comments": 1,
+      "ig_reels_avg_watch_time": 2679,
+      "likes": 2,
+      "reach": 26,
+      "reels_skip_rate": 84.6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 3,
+      "views": 31
+     }
     }
    ],
    "media_id": "17946297687386535",
@@ -4946,6 +5025,21 @@
       "total_interactions": 2,
       "views": 83
      }
+    },
+    {
+     "em": "2026-12-18T13:12:25+0000",
+     "idade": 3.98,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2360,
+      "likes": 1,
+      "reach": 62,
+      "reels_skip_rate": 83.1,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 83
+     }
     }
    ],
    "media_id": "18005419938013762",
@@ -4978,6 +5072,19 @@
       "shares": 0,
       "total_interactions": 0,
       "views": 17
+     }
+    },
+    {
+     "em": "2026-12-18T13:12:25+0000",
+     "idade": 3.0,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 18
      }
     }
    ],
@@ -5024,6 +5131,44 @@
    "post_id": "20261216-1829",
    "publicado_em": "2026-12-16T22:43:58+0000",
    "tipo": "carrossel"
+  },
+  "20261216-2355:reel": {
+   "atributos": {
+    "angle": "mensagens a recrutadores",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "linkedin",
+    "reel_formato": "erro",
+    "theme": "geometrico",
+    "topic": "Erros comuns ao mandar mensagens para recrutadores no LinkedIn",
+    "variant": 2
+   },
+   "coletas": [],
+   "media_id": "18136867210823359",
+   "permalink": "https://www.instagram.com/reel/DhDzHsYsxwD/",
+   "post_id": "20261216-2355",
+   "publicado_em": "2026-12-17T18:15:29+0000",
+   "tipo": "reel"
+  },
+  "20261217-2252:reel": {
+   "atributos": {
+    "angle": "resumo profissional",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "curriculo",
+    "reel_formato": "pov",
+    "theme": "azul",
+    "topic": "Tamanho ideal do resumo profissional no currículo",
+    "variant": 2
+   },
+   "coletas": [],
+   "media_id": "17997435369060849",
+   "permalink": "https://www.instagram.com/reel/DhFz15CJ-IN/",
+   "post_id": "20261217-2252",
+   "publicado_em": "2026-12-18T13:00:17+0000",
+   "tipo": "reel"
   }
  },
  "versao": 1
