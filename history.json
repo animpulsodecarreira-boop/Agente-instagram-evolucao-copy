@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Quarta feira, semana praticamente encerrada",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 1,
-    "format": "domingo_segunda",
-    "hook": "observação engraçada do dia a dia no trabalho",
-    "cta": "convidar a marcar ou mandar para um colega que se identifica",
-    "keyword": "AJUDA",
-    "cover": "A famosa quarta-feira com cheirinho de sexta",
-    "opener": "Existe um fenômeno inexplicável chamado quarta-feira que faz a gente jurar que a semana praticamente acabou, mesmo com u",
-    "story_format": "nota",
-    "story_mode": "paralela",
-    "story_title": "Sobre a quarta-feira",
-    "pillar": "leve_mundo",
-    "angle": null
-  },
-  {
     "topic": "Abordagem a recrutadores e posicionamento no LinkedIn através de caso hipotético",
     "funnel": "fundo",
     "theme": "claro",
@@ -1527,5 +1510,15 @@
     "story_title": "Planejando o dia",
     "pillar": "transicao",
     "angle": "o que fazer nas primeiras semanas"
+  },
+  {
+    "topic": "Como responder perguntas difíceis em entrevistas de emprego",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "entrevista",
+    "angle": "perguntas difíceis",
+    "reel_formato": "antes_depois",
+    "cover": "Perguntas difíceis em entrevistas: veja a diferença"
   }
 ]

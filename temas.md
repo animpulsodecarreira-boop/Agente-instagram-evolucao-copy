@@ -29,10 +29,10 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 | Ângulo | Vezes | Última vez |
 |---|---|---|
 | como falar de uma saída ou lacuna | 3 | 2026-12-15 |
+| perguntas difíceis | 3 | 2026-12-17 |
 | primeiros minutos da conversa | 3 | 2026-12-16 |
 | 'fale sobre você' | 2 | 2026-12-09 |
 | acompanhamento depois da entrevista | 2 | 2026-12-07 |
-| perguntas difíceis | 2 | 2026-12-04 |
 | perguntas para fazer ao recrutador | 2 | 2026-12-08 |
 
 ## Transição e recolocação de carreira

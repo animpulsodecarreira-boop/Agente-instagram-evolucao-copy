@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Perguntas difíceis em entrevistas: veja a diferença",
+  "destaque": "perguntas difíceis",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Eu não sei lidar bem com prazos",
+    "fala": "Mostre o que você aprendeu com uma falha passada sem inventar desculpas.",
+    "antes": "Eu não tenho defeitos profissionais",
+    "apoio": "Fale de um erro real e superado"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Eu saí porque a empresa não pagava bem",
+    "fala": "Explique sua saída buscando novos desafios de forma profissional e direta.",
+    "antes": "Eu odiava meu chefe anterior",
+    "apoio": "Foque no futuro e no aprendizado"
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
