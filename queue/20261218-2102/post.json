@@ -1,0 +1,29 @@
+{
+  "id": "20261218-2102",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 0,
+  "topic": "Como transformar a descrição de experiências no LinkedIn para gerar clareza e atrair oportunidades",
+  "caption": "Escrever o histórico profissional exige foco nas entregas reais e não em listas longas de tarefas. Salve este post para consultar quando for atualizar seu perfil.\n\n#transicaodecarreira #recolocacao #linkedin #posicionamentoprofissional #curriculo #carreira",
+  "slides": 0,
+  "pillar": "linkedin",
+  "angle": "experiências e conquistas",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "resposta_rapida",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261218-2102",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261218-2102/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261218-2102/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261218-2102/reel.mp4"
+}

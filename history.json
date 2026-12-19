@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Sinais de que o LinkedIn está invisível",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 2,
-    "pillar": "linkedin",
-    "angle": null,
-    "reel_formato": "lista",
-    "cover": "3 sinais de que seu LinkedIn está invisível"
-  },
-  {
     "topic": "Transição e recolocação de carreira e o diagnóstico gratuito do LinkedIn",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1513,5 +1503,15 @@
     "angle": "resumo profissional",
     "reel_formato": "pov",
     "cover": "POV: você escreve um resumo longo no currículo"
+  },
+  {
+    "topic": "Como transformar a descrição de experiências no LinkedIn para gerar clareza e atrair oportunidades",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "linkedin",
+    "angle": "experiências e conquistas",
+    "reel_formato": "resposta_rapida",
+    "cover": "Como descrever suas experiências antigas no LinkedIn?"
   }
 ]

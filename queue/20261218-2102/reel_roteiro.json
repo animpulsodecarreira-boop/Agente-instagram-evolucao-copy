@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como descrever suas experiências antigas no LinkedIn?",
+  "destaque": "experiências",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Foque no problema que você resolveu",
+    "fala": "Mostre sempre o problema real que você resolveu em cada cargo anterior.",
+    "apoio": "Destaque o impacto prático do seu trabalho."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Recrutador busca o que você produziu",
+    "fala": "Quem lê o perfil quer saber exatamente o que você produziu na rotina.",
+    "apoio": "Evite apenas listar tarefas operacionais sem contexto."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Use verbos fortes e dados reais",
+    "fala": "Use verbos fortes de ação e traga números que comprovem suas entregas.",
+    "apoio": "Exemplo: liderou equipe de cinco pessoas e reduziu prazos."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
