@@ -1,0 +1,29 @@
+{
+  "id": "20261219-2041",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 2,
+  "topic": "Sinais de confusao no titulo e Sobre do LinkedIn",
+  "caption": "Ajustar o topo do seu perfil ajuda quem lê a entender sua trajetória de forma rápida. Salve este post para conferir depois ou mande para quem precisa saber.\n\n#transicaodecarreira #recolocacaoprofissional #linkedin #marcapessoal #carreira #curriculo",
+  "slides": 0,
+  "pillar": "linkedin",
+  "angle": "título e Sobre",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "antes_de",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2041",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2041/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2041/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2041/reel.mp4"
+}

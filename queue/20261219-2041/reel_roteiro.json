@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de mexer no seu perfil, confira 3 coisas",
+  "destaque": "perfil",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Veja se o seu cargo está claro",
+    "fala": "Mostre exatamente o que você faz logo de cara no topo da página.",
+    "apoio": "Evite termos vagos no seu titulo profissional atual."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Confira se o resumo fala com pessoas",
+    "fala": "Escreva a sua trajetória em frases simples sem usar termos difíceis.",
+    "apoio": "O texto precisa ser lido com facilidade em segundos."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Teste se a sua meta aparece",
+    "fala": "Deixe evidente qual tipo de oportunidade você busca no momento.",
+    "apoio": "Quem chega precisa saber como pode contar com você."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}

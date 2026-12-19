@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Sexta feira pós meio dia",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 1,
-    "format": "pergunta",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
-    "keyword": "QUERO",
-    "cover": "Pare de tentar produzir algo útil na sexta-feira após o meio-dia",
-    "opener": "A sensação de que o relógio emperrou logo depois do almoço é universal. Tentar render algo produtivo nesse momento costu",
-    "story_format": "chat",
-    "story_mode": "paralela",
-    "story_title": "Sexta-feira, 14h",
-    "pillar": "linkedin",
-    "angle": null
-  },
-  {
     "topic": "topo",
     "funnel": "fundo",
     "theme": "claro",
@@ -1506,5 +1489,15 @@
     "story_title": "Aviso oficial: recomeçar a rota profissional no meio do caminho não significa ap",
     "pillar": "leve_carreira",
     "angle": "recomeçar não é voltar à estaca zero"
+  },
+  {
+    "topic": "Sinais de confusao no titulo e Sobre do LinkedIn",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "título e Sobre",
+    "reel_formato": "antes_de",
+    "cover": "Antes de mexer no seu perfil, confira 3 coisas"
   }
 ]
