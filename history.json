@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Transição e recolocação de carreira e o diagnóstico gratuito do LinkedIn",
-    "funnel": "fundo",
-    "theme": "geometrico",
-    "variant": 0,
-    "format": "oferta",
-    "hook": "número concreto + promessa moderada (sem garantir resultado)",
-    "cta": "convidar a comentar {kw} para receber o diagnóstico",
-    "keyword": "AJUDA",
-    "cover": "3 passos para organizar as primeiras semanas de recolocação",
-    "opener": "Voltar ao mercado ou mudar de direção profissional costuma trazer aquela sensação de não saber por onde começar a arruma",
-    "story_format": "pergunta",
-    "story_mode": "acompanha",
-    "story_title": "Qual está sendo o seu maior desafio nas primeiras semanas de busca por um novo trabalho?",
-    "pillar": "transicao",
-    "angle": "o que fazer nas primeiras semanas"
-  },
-  {
     "topic": "Sexta feira pós meio dia e hábitos de recarga",
     "funnel": "leve",
     "theme": "claro",
@@ -1513,5 +1496,15 @@
     "angle": "experiências e conquistas",
     "reel_formato": "resposta_rapida",
     "cover": "Como descrever suas experiências antigas no LinkedIn?"
+  },
+  {
+    "topic": "Como alinhar prazos no fim da entrevista para acompanhar sem ansiedade",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "entrevista",
+    "angle": "acompanhamento depois da entrevista",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: você tem alguma pergunta?"
   }
 ]

@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: você tem alguma pergunta?",
+  "destaque": "alguma pergunta",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Se você tem interesse no processo",
+    "fala": "Ele quer ver seu interesse real e entender suas expectativas com as etapas.",
+    "apoio": "E se você entendeu o andamento da vaga."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Pergunte prazos e próximos passos",
+    "fala": "Pergunte quando pretendem fechar a etapa para você organizar seu acompanhamento com calma.",
+    "apoio": "Assim você sabe o momento de enviar mensagem."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Dizer que não tem dúvidas",
+    "fala": "E lembre de não sair calado sem saber quando haverá um retorno.",
+    "apoio": "Ou perguntar quando começará no novo cargo."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
