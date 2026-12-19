@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Sexta feira pós meio dia e hábitos de recarga",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 2,
-    "format": "descanso",
-    "hook": "exagero de brincadeira (deixe claro que é brincadeira)",
-    "cta": "perguntar o que a pessoa vai fazer no fim de semana",
-    "keyword": "QUERO",
-    "cover": "Aviso oficial: após o meio-dia de sexta, o cérebro oficialmente desconecta de qualquer assunto sério",
-    "opener": "A sensação de ver o ponteiro passar do meio-dia na sexta-feira deveria ser considerada um dos melhores momentos da seman",
-    "story_format": "pergunta",
-    "story_mode": "acompanha",
-    "story_title": "Qual é a primeira coisa que você faz assim que o relógio marca meio-dia de sexta-feira?",
-    "pillar": "leve_fora",
-    "angle": null
-  },
-  {
     "topic": "Sexta feira pós meio dia",
     "funnel": "topo",
     "theme": "escuro",
@@ -1506,5 +1489,22 @@
     "angle": "acompanhamento depois da entrevista",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: você tem alguma pergunta?"
+  },
+  {
+    "topic": "Recomeçar não é voltar à estaca zero",
+    "funnel": "leve",
+    "theme": "azul",
+    "variant": 1,
+    "format": "pergunta_leve",
+    "hook": "observação engraçada do dia a dia no trabalho",
+    "cta": "convidar a salvar para ver depois com calma",
+    "keyword": "PERFIL",
+    "cover": "Aviso oficial: recomeçar a rota profissional no meio do caminho não significa apagar tudo o que você já viveu",
+    "opener": "Sempre que a gente pensa em mudar de caminho, parece que está jogando fora todo o tempo investido até aqui. Como se cada",
+    "story_format": "teaser",
+    "story_mode": "paralela",
+    "story_title": "Aviso oficial: recomeçar a rota profissional no meio do caminho não significa ap",
+    "pillar": "leve_carreira",
+    "angle": "recomeçar não é voltar à estaca zero"
   }
 ]

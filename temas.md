@@ -129,10 +129,10 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 |---|---|---|
 | comemorar pequenas vitórias | 1 | 2026-11-28 |
 | mudar de ideia sobre a carreira | 1 | 2026-11-21 |
+| recomeçar não é voltar à estaca zero | 1 | 2026-12-19 |
 | cada um tem o seu ritmo | 0 | - |
 | comparar-se com os outros | 0 | - |
 | não ter tudo resolvido | 0 | - |
-| recomeçar não é voltar à estaca zero | 0 | - |
 
 ## Fora da bolha: hobbies e fim de semana
 

@@ -1,0 +1,34 @@
+{
+  "topic": "Recomeçar não é voltar à estaca zero",
+  "funnel": "leve",
+  "theme": "azul",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Aviso oficial: recomeçar a rota profissional no meio do caminho não significa apagar tudo o que você já viveu",
+      "body": "Uma reflexão rápida para o seu fim de semana."
+    },
+    {
+      "kind": "content",
+      "title": "A gente cresce achando que mudar de ideia é dar dois passos para trás",
+      "body": "Como se cada escolha anterior precisasse ser anulada para a nova fazer sentido."
+    },
+    {
+      "kind": "content",
+      "title": "Mas a verdade é que a experiência não some só porque você trocou de direção",
+      "body": "Tudo o que você aprendeu até aqui vai com você, mesmo que o título mude."
+    },
+    {
+      "kind": "content",
+      "title": "Recomeçar é só aplicar o que você já sabe em um lugar que combina mais com quem você é hoje",
+      "body": "Você não está no zero. Você está na melhor versão da sua própria bagagem."
+    },
+    {
+      "kind": "cta",
+      "title": "Salva este post para lembrar disso sempre que o medo de mudar de rumo aparecer",
+      "body": "Manda para aquela pessoa que está repensando os passos agora.",
+      "show_link": false
+    }
+  ]
+}
