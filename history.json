@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Tamanho do currículo",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 0,
-    "pillar": "curriculo",
-    "angle": null,
-    "reel_formato": "mito",
-    "cover": "Currículo grande impressiona mais? Mito"
-  },
-  {
     "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1492,5 +1482,22 @@
     "angle": "rede de contatos",
     "reel_formato": "pare",
     "cover": "Pare de ignorar quem visita seu perfil"
+  },
+  {
+    "topic": "Como lidar com distrações no dia a dia",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "format": "comparativo",
+    "hook": "afirmação contraintuitiva que quebra uma crença comum",
+    "cta": "fazer uma pergunta curta sobre o tema, sem oferecer nada em troca (ex.: qual é a sua maior dúvida sobre o tema?)",
+    "keyword": "CHECK",
+    "cover": "Foco não é força de vontade. É proteger o seu ambiente.",
+    "opener": "Três abas de e-mail abertas, duas conversas paralelas no chat e uma planilha pela metade.",
+    "story_format": "digitar",
+    "story_mode": "acompanha",
+    "story_title": "Você não perde a concentração do nada: você deixa portas abertas",
+    "pillar": "produtividade",
+    "angle": "como lidar com distrações"
   }
 ]

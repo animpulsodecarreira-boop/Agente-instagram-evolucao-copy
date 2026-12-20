@@ -1,0 +1,41 @@
+{
+  "topic": "Como lidar com distrações no dia a dia",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Foco não é força de vontade. É proteger o seu ambiente.",
+      "body": "Quem tenta vencer cada interrupção no puro esforço mental cansa antes do almoço. A diferença está no método."
+    },
+    {
+      "kind": "versus",
+      "title": "A reação diante das notificações",
+      "left": "Deixa abas e avisos apitando e tenta ignorar na marra, dividindo a atenção o dia todo.",
+      "left_label": "JEITO EXAUSTIVO",
+      "right": "Fecha mensageiros, silencia alertas e define dois blocos fixos para responder tudo.",
+      "right_label": "JEITO EFICIENTE"
+    },
+    {
+      "kind": "versus",
+      "title": "A chegada de uma nova tarefa urgente",
+      "left": "Para imediatamente o que estava fazendo para resolver o pedido que acabou de entrar.",
+      "left_label": "JEITO EXAUSTIVO",
+      "right": "Anota a demanda em uma lista rápida e termina a entrega atual antes de mudar de foco.",
+      "right_label": "JEITO EFICIENTE"
+    },
+    {
+      "kind": "content",
+      "title": "O cérebro precisa de trilhos, não de vigilância",
+      "body": "Toda vez que você alterna entre uma planilha, um e-mail e uma mensagem, gasta energia para se situar de novo. Reduzir as decisões de interrupção poupa sua mente para o que exige raciocínio real.",
+      "highlight": "Menos trocas de tela geram entregas melhores."
+    },
+    {
+      "kind": "cta",
+      "title": "Qual distração mais quebra o seu ritmo hoje?",
+      "body": "As mensagens no chat da empresa, o celular perto da mesa ou a tentação de abrir várias abas de uma vez?",
+      "show_link": false
+    }
+  ]
+}
