@@ -1,22 +1,5 @@
 [
   {
-    "topic": "topo",
-    "funnel": "fundo",
-    "theme": "claro",
-    "variant": 2,
-    "format": "comparativo",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "convidar a mandar DM com a palavra {kw}",
-    "keyword": "PERFIL",
-    "cover": "Olhar para o topo do perfil e não saber o que colocar ali",
-    "opener": "Ficar encarando o topo do perfil sem saber se o cargo antigo ainda faz sentido ou se a nova direção está clara costuma t",
-    "story_format": "digitar",
-    "story_mode": "acompanha",
-    "story_title": "Abrir o perfil no LinkedIn e ficar encarando a linha do topo sem saber o que escrever",
-    "pillar": "linkedin",
-    "angle": null
-  },
-  {
     "topic": "Tamanho do currículo",
     "funnel": "topo",
     "theme": "azul",
@@ -1499,5 +1482,15 @@
     "angle": "título e Sobre",
     "reel_formato": "antes_de",
     "cover": "Antes de mexer no seu perfil, confira 3 coisas"
+  },
+  {
+    "topic": "Avaliação da rede de contatos sobre o perfil no LinkedIn",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "linkedin",
+    "angle": "rede de contatos",
+    "reel_formato": "pare",
+    "cover": "Pare de ignorar quem visita seu perfil"
   }
 ]

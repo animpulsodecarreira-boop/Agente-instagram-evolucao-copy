@@ -1,0 +1,31 @@
+{
+  "id": "20261219-2232",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 0,
+  "topic": "Avaliação da rede de contatos sobre o perfil no LinkedIn",
+  "caption": "Sua rede de contatos avalia cada detalhe do seu perfil no LinkedIn. Salve este post para lembrar de olhar suas visitas com mais atenção.\n\n#transicaodecarreira #recolocacao #linkedin #posicionamentoprofissional #networking #carreira",
+  "slides": 0,
+  "pillar": "linkedin",
+  "angle": "rede de contatos",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pare",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 1: “Acesse” não está no dicionário (sugestões: acesso, cesse, avesse)",
+    "cena 3: “contato” não está no dicionário (sugestões: contacto, contrato, contado)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2232",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2232/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2232/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261219-2232/reel.mp4"
+}

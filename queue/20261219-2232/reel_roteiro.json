@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de ignorar quem visita seu perfil",
+  "destaque": "visita",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Olhe quem viu sua página hoje",
+    "fala": "Acompanhe sempre as pessoas que passaram pela sua página durante a semana.",
+    "apoio": "Acesse a aba de quem viu seu perfil no LinkedIn."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Eles formam opinião sobre você",
+    "fala": "Quem chega até ali avalia suas informações e decide se vai interagir.",
+    "apoio": "A primeira impressão conta muito para conexões profissionais."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Mande uma mensagem para alguém",
+    "fala": "Inicie uma conversa simples com um contato que apareceu nas suas notificações.",
+    "apoio": "Puxe assunto sobre um tema de interesse comum."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}
