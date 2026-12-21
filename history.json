@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 1,
-    "format": "checklist",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a seguir o perfil para a próxima dica",
-    "keyword": "TITULO",
-    "cover": "Cuidar da rede de contatos é como regar uma planta ou deixar secar",
-    "opener": "Olhar para a lista de conexões e perceber que a maioria é formada por pessoas com quem você nunca trocou uma palavra ger",
-    "story_format": "riscar",
-    "story_mode": "paralela",
-    "story_title": "Mensagem para contato",
-    "pillar": "linkedin",
-    "angle": "rede de contatos"
-  },
-  {
     "topic": "Como falar de uma lacuna ou saída da empresa na entrevista de emprego",
     "funnel": "topo",
     "theme": "escuro",
@@ -1499,5 +1482,15 @@
     "story_title": "Você não perde a concentração do nada: você deixa portas abertas",
     "pillar": "produtividade",
     "angle": "como lidar com distrações"
+  },
+  {
+    "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "pillar": "linkedin",
+    "angle": "foto, banner e primeira impressão",
+    "reel_formato": "lista",
+    "cover": "3 erros na primeira impressão do seu perfil"
   }
 ]

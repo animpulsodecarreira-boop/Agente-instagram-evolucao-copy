@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 erros na primeira impressão do seu perfil",
+  "destaque": "primeira impressão",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Foto escura ou muito antiga",
+    "fala": "Uma imagem escura ou desatualizada afasta quem visita sua página profissional.",
+    "apoio": "Dificulta o reconhecimento rápido."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Banner cinza sem nenhuma informação",
+    "fala": "O espaço de fundo vazio desperdiça uma chance valiosa de comunicação.",
+    "apoio": "Parece perfil abandonado."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Título confuso que não explica nada",
+    "fala": "Quem chega precisa entender sua especialidade logo nos primeiros segundos de leitura.",
+    "apoio": "Deixa o visitante sem saber o que você faz."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}
