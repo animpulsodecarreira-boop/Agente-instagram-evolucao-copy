@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Alinhar expectativas salariais e de prazos com segurança",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 0,
-    "pillar": "negociacao",
-    "angle": "alinhar expectativas",
-    "reel_formato": "pare",
-    "cover": "Pare de aceitar prazos sem negociar antes"
-  },
-  {
     "topic": "Mitos sobre o titulo e o Sobre do LinkedIn",
     "funnel": "topo",
     "theme": "azul",
@@ -1485,5 +1475,15 @@
     "angle": "mensagens a recrutadores",
     "reel_formato": "mito",
     "cover": "Mandar textão para recrutador é o maior erro"
+  },
+  {
+    "topic": "Conquistas em vez de tarefas no currículo",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": null,
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 no currículo"
   }
 ]

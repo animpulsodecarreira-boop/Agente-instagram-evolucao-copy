@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "banco",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O erro nº 1 no currículo",
+  "destaque": "erro",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Listar tarefas em vez de conquistas",
+    "fala": "Em vez de tarefas, escreva o que mudou com o seu trabalho.",
+    "apoio": ""
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Ninguém vê o que você mudou",
+    "fala": "Sem resultado, o recrutador não entende o seu impacto.",
+    "apoio": ""
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Mostre o resultado do seu trabalho",
+    "fala": "Use fatos que você consegue comprovar, sem inventar números.",
+    "apoio": "Sem inventar números: use fatos que você pode comprovar."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}
