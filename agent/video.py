@@ -10,8 +10,23 @@ from .config import MUSIC_DIR, STORY_SECONDS
 EXTS = {".mp3", ".m4a", ".wav", ".aac"}
 
 
-def tracks():
-    return sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in EXTS) if MUSIC_DIR.exists() else []
+def tracks(kind=None):
+    """Lista trilhas de música.
+
+    kind='voice' -> prefere camas de voz (para Reel narrado); cai para as demais se não houver.
+    kind='bg'    -> prefere trilhas normais (sem 'cama_de_voz'); cai para as demais se não houver.
+    None         -> todas.
+    """
+    if not MUSIC_DIR.exists():
+        return []
+    all_ = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in EXTS)
+    if kind == "voice":
+        voz = [p for p in all_ if "cama_de_voz" in p.stem.lower()]
+        return voz or all_
+    if kind == "bg":
+        bg = [p for p in all_ if "cama_de_voz" not in p.stem.lower()]
+        return bg or all_
+    return all_
 
 
 def _duration(path):
@@ -25,6 +40,17 @@ def _duration(path):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True, text=True)
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
+
+
+def _pick_track(candidates, seed, seconds):
+    """Escolhe uma faixa compatível com a duração pedida (prefere 15s p/ curtos, 30s p/ longos)."""
+    if not candidates:
+        return None
+    want = "15s" if seconds <= 16 else "30s"
+    bucket = [p for p in candidates if f"_{want}_" in p.stem.lower() or p.stem.lower().endswith(f"_{want}")]
+    pool = bucket or candidates
+    n = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
+    return pool[n % len(pool)]
 
 
 def make_story_video(clip, out: Path, seed: str, seconds: int = STORY_SECONDS):
@@ -45,11 +71,10 @@ def make_story_video(clip, out: Path, seed: str, seconds: int = STORY_SECONDS):
     lines.append(f"file '{frames[-1][0].resolve()}'")  # o concat exige repetir o último quadro
     lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    ts = tracks()
+    track = _pick_track(tracks("bg"), seed, seconds)
     n = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst)]
-    if ts:
-        track = ts[n % len(ts)]
+    if track:
         dur = _duration(track)
         start = (n // 7 % max(1, int(dur - seconds))) if dur > seconds + 1 else 0
         cmd += ["-ss", str(start), "-t", str(seconds), "-i", str(track)]
@@ -109,10 +134,9 @@ def make_reel_video(slides, out: Path, seed: str):
     for p, d in zip(slides, durs):
         cmd += ["-loop", "1", "-framerate", "30", "-t", f"{d:.3f}", "-i", str(p)]
     cmd += ["-f", "lavfi", "-i", f"color=c=0xE8A33D:s={REEL_W}x10:r=30:d={total:.3f}"]  # barra de progresso
-    ts = tracks()
+    track = _pick_track(tracks("bg"), seed, total)
     h = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
-    if ts:
-        track = ts[h % len(ts)]
+    if track:
         dur = _duration(track)
         start = (h // 7 % max(1, int(dur - total))) if dur > total + 1 else 0
         cmd += ["-ss", str(start), "-t", f"{total:.3f}", "-i", str(track)]
@@ -160,11 +184,10 @@ def make_reel_from_frames(frames, out: Path, seed: str, fade_in: float = 0.3, an
     lines.append(f"file '{frames[-1][0].resolve()}'")  # o concat exige repetir o último quadro
     lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    ts = tracks()
+    track = _pick_track(tracks("voice" if voz else "bg"), seed, total)
     h = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst)]
-    if ts:
-        track = ts[h % len(ts)]
+    if track:
         dur = _duration(track)
         if dur > total + 1:
             start = h // 7 % max(1, int(dur - total))
