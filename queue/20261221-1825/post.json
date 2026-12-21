@@ -1,6 +1,6 @@
 {
   "id": "20261221-1825",
-  "status": "pending",
+  "status": "published",
   "funnel": "topo",
   "theme": "geometrico",
   "variant": 2,
@@ -12,5 +12,8 @@
   "story_mode": "paralela",
   "pillar": "linkedin",
   "angle": "palavras-chave",
-  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261221-1825"
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261221-1825",
+  "publish_started_at": "2026-12-21T18:43:16-03:00",
+  "media_id": "17975356697961237",
+  "stories_published": 1
 }
