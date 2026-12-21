@@ -1331,6 +1331,42 @@
      "total": 92
     }
    }
+  },
+  "2026-12-21": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 52,
+      "NON_FOLLOWER": 188
+     },
+     "total": 238
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 18,
+      "REEL": 231,
+      "STORY": 36
+     },
+     "total": 238
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 40,
+      "NON_FOLLOWER": 52
+     },
+     "total": 92
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 9,
+      "REEL": 77,
+      "STORY": 36
+     },
+     "total": 92
+    }
+   }
   }
  },
  "midias": {
@@ -5410,7 +5446,23 @@
     "topic": "Tamanho ideal do resumo profissional no currículo",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-21T04:39:18+0000",
+     "idade": 2.65,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 27399,
+      "likes": 0,
+      "reach": 14,
+      "reels_skip_rate": 81.3,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 21
+     }
+    }
+   ],
    "media_id": "17997435369060849",
    "permalink": "https://www.instagram.com/reel/DhFz15CJ-IN/",
    "post_id": "20261217-2252",
