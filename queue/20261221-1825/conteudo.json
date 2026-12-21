@@ -1,0 +1,36 @@
+{
+  "topic": "Por que 3 adjetivos no seu título podem afastar quem procura você",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Por que 3 adjetivos no seu título podem afastar quem procura você?",
+      "body": "O campo de busca do LinkedIn funciona de um jeito simples. Entender isso melhora suas chances de aparecer nas pesquisas certas."
+    },
+    {
+      "kind": "content",
+      "title": "Ninguém pesquisa por pessoas motivadas",
+      "body": "Quem contrata abre a barra de pesquisa e procura ferramentas, processos e metodologias da área. Termos como apaixonado por desafios ocupam espaço útil sem entregar critério técnico.",
+      "highlight": "Busca profissional pede termo técnico."
+    },
+    {
+      "kind": "content",
+      "title": "Onde a busca realmente lê o seu perfil",
+      "body": "O título principal, o campo Sobre e as descrições dos cargos recentes concentram o peso da busca. Distribuir os termos do seu trabalho nesses espaços traz relevância real.",
+      "highlight": "Contexto vale mais que lista solta."
+    },
+    {
+      "kind": "quote",
+      "title": "Palavra-chave não é enfeite: é o vocabulário real da sua rotina de trabalho.",
+      "body": "Substitua adjetivos de autoavaliação por nomes de sistemas, escopos de projeto e áreas de atuação."
+    },
+    {
+      "kind": "cta",
+      "title": "Conhece alguém revisando o perfil para buscar emprego?",
+      "body": "Envie este post no aviãozinho para quem está nessa fase. Revisar esses termos ajuda a abrir conversas certas no mercado.",
+      "show_link": false
+    }
+  ]
+}

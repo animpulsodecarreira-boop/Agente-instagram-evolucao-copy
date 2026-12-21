@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Mitos sobre o titulo e o Sobre do LinkedIn",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 1,
-    "format": "mito_verdade",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
-    "keyword": "AJUDA",
-    "cover": "Voce ja travou na hora de escrever o seu titulo e o resumo no LinkedIn?",
-    "opener": "Escrever sobre si mesmo no LinkedIn costuma gerar aquela duvida sobre soar arrogante ou simples demais. A verdade e que ",
-    "story_format": "checklist",
-    "story_mode": "paralela",
-    "story_title": "Como esta sua relacao com a segunda-feira?",
-    "pillar": "linkedin",
-    "angle": "título e Sobre"
-  },
-  {
     "topic": "Como organizar o topo do perfil para gerar conversas reais com recrutadores",
     "funnel": "meio",
     "theme": "geometrico",
@@ -1485,5 +1468,22 @@
     "angle": null,
     "reel_formato": "erro",
     "cover": "O erro nº 1 no currículo"
+  },
+  {
+    "topic": "Por que 3 adjetivos no seu título podem afastar quem procura você",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "format": "pergunta",
+    "hook": "número concreto + promessa moderada (sem garantir resultado)",
+    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
+    "keyword": "AJUDA",
+    "cover": "Por que 3 adjetivos no seu título podem afastar quem procura você?",
+    "opener": "Abra o seu perfil e olhe para a linha logo abaixo do seu nome.",
+    "story_format": "nota",
+    "story_mode": "paralela",
+    "story_title": "Nota mental da semana",
+    "pillar": "linkedin",
+    "angle": "palavras-chave"
   }
 ]
