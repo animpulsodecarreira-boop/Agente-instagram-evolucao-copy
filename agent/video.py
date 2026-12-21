@@ -2,6 +2,7 @@
 import hashlib
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -31,13 +32,18 @@ def tracks(kind=None):
 
 def _duration(path):
     """Duração da faixa em segundos. Usa o ffprobe; se ele não existir (ffmpeg do plano B), lê a duração pelo ffmpeg."""
-    try:
-        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1",
-                            str(path)], capture_output=True, text=True)
-        return float(r.stdout.strip())
-    except (FileNotFoundError, ValueError):
-        pass
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True, text=True)
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        try:
+            r = subprocess.run([ffprobe, "-v", "error", "-show_entries", "format=duration",
+                                "-of", "default=nk=1:nw=1", str(path)], capture_output=True, text=True)
+            return float(r.stdout.strip())
+        except (FileNotFoundError, ValueError):
+            pass
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return 0.0
+    r = subprocess.run([ffmpeg, "-hide_banner", "-i", str(path)], capture_output=True, text=True)
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr or "")
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
 
