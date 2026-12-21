@@ -1,0 +1,32 @@
+{
+  "id": "20261220-2240",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 0,
+  "topic": "Abordagem a recrutadores no LinkedIn",
+  "caption": "Mensagens longas costumam ser ignoradas na rotina corrida de quem contrata. Salve para lembrar da prÃ³xima vez ou mande para quem precisa saber.\n\n#transicaodecarreira #recolocacaoprofissional #mercadodetrabalho #carreira #entrevista #dicasdelinkedin",
+  "slides": 0,
+  "pillar": "linkedin",
+  "angle": "mensagens a recrutadores",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "mito",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "gancho: “textão” não está no dicionário (sugestões: texto)",
+    "cena 1: “contato” não está no dicionário (sugestões: contacto, contrato, contado)",
+    "cena 2: “pido” não está no dicionário (sugestões: sido, ido, tido)",
+    "legenda: “xima” não está no dicionário (sugestões: cima, rima, lima)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261220-2240",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261220-2240/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261220-2240/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261220-2240/reel.mp4"
+}

@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Mandar textão para recrutador é o maior erro",
+  "destaque": "recrutador",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Enviar histÃ³ria longa atrai a atenÃ§Ã£o",
+    "fala": "Contar toda a sua trajetÃ³ria logo no primeiro contato cansa quem precisa ler",
+    "apoio": "Mensagem longa"
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "Recrutador bate o olho e decide rÃ¡pido",
+    "fala": "Eles leem de relance e buscam direto o que resolve a vaga aberta",
+    "apoio": "Leitura veloz"
+   },
+   {
+    "rotulo": "NA PRÃTICA",
+    "texto": "Vá direto ao ponto na mensagem",
+    "fala": "Diga quem vocÃª Ã© e por que a vaga combina com seu perfil",
+    "apoio": "Mensagem curta"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

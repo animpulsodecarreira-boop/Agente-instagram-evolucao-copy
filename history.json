@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como falar de uma lacuna ou saída da empresa na entrevista de emprego",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 2,
-    "format": "antes_depois",
-    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
-    "cta": "convidar a comentar a palavra-chave {kw}",
-    "keyword": "CHECK",
-    "cover": "Por que a pergunta sobre a lacuna no currículo causa tanto medo?",
-    "opener": "Explicar uma saída inesperada ou um tempo longe do mercado costuma gerar aquele frio na barriga antes da entrevista. A t",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Bastidores",
-    "pillar": "entrevista",
-    "angle": "como falar de uma saída ou lacuna"
-  },
-  {
     "topic": "Alinhar expectativas salariais e de prazos com segurança",
     "funnel": "topo",
     "theme": "claro",
@@ -1492,5 +1475,15 @@
     "angle": "foto, banner e primeira impressão",
     "reel_formato": "lista",
     "cover": "3 erros na primeira impressão do seu perfil"
+  },
+  {
+    "topic": "Abordagem a recrutadores no LinkedIn",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "pillar": "linkedin",
+    "angle": "mensagens a recrutadores",
+    "reel_formato": "mito",
+    "cover": "Mandar textão para recrutador é o maior erro"
   }
 ]
