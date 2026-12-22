@@ -1,0 +1,47 @@
+{
+  "topic": "Comunicação e presença no trabalho: checklist para reuniões produtivas",
+  "funnel": "topo",
+  "theme": "azul",
+  "keyword": "QUERO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Antes de entrar na sua próxima reunião de trabalho:",
+      "body": "Faça este teste rápido para saber se a conversa vai render ou apenas roubar o seu tempo."
+    },
+    {
+      "kind": "check",
+      "title": "Checklist de presença e foco",
+      "items": [
+        "O objetivo cabe em uma única frase",
+        "Sua presença é realmente necessária",
+        "Há uma decisão pendente para resolver",
+        "O encerramento define donos e prazos"
+      ],
+      "note": "Se faltarem dois ou mais itens, o encontro corre sério risco de virar enrolação."
+    },
+    {
+      "kind": "content",
+      "title": "O objetivo precisa caber em uma linha",
+      "body": "Se ninguém consegue explicar o propósito da chamada em poucas palavras, cada um fala sobre o que quer. A reunião acaba sem direcionamento e com a sensação de tempo jogado fora.",
+      "highlight": "Encontro produtivo começa com um combinado muito claro."
+    },
+    {
+      "kind": "content",
+      "title": "Presença indispensável ou apenas cortesia?",
+      "body": "Muitas vezes aceitamos convites apenas por hábito, para ouvir o que uma mensagem rápida resolveria. Ficar calado em chamadas onde você não opina só cansa e atrasa o seu trabalho real.",
+      "highlight": "Vale perguntar antes qual contribuição esperam de você."
+    },
+    {
+      "kind": "content",
+      "title": "Reunião sem dono do prazo não resolve nada",
+      "body": "Os minutos finais devem ser usados para bater o martelo: o que precisa ser feito, quem assume e até quando. Sem isso, a sensação é de conversa solta e o assunto volta na outra semana."
+    },
+    {
+      "kind": "cta",
+      "title": "Comunicação mais segura na rotina",
+      "body": "Saber conduzir suas conversas protege seu foco e reforça sua postura profissional. Siga o perfil para acompanhar as próximas dicas práticas de carreira.",
+      "show_link": false
+    }
+  ]
+}

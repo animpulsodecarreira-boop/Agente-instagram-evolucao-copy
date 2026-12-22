@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Foto, banner e primeira impressão no LinkedIn",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 1,
-    "format": "mini_aula",
-    "hook": "número concreto + promessa moderada (sem garantir resultado)",
-    "cta": "fazer uma pergunta que a pessoa responde nos comentários (ex.: qual é a sua maior dúvida sobre o tema?)",
-    "keyword": "PERFIL",
-    "cover": "3 segundos para a primeira impressão no LinkedIn",
-    "opener": "Abrir o perfil e dar de cara com aquela foto antiga ou com o fundo azul padrão do LinkedIn é mais comum do que parece. A",
-    "story_format": "pergunta",
-    "story_mode": "paralela",
-    "story_title": "Qual foi a última vez que você atualizou a sua foto ou o banner do LinkedIn?",
-    "pillar": "linkedin",
-    "angle": "foto, banner e primeira impressão"
-  },
-  {
     "topic": "Como lidar com lacunas no histórico ao montar o currículo",
     "funnel": "meio",
     "theme": "azul",
@@ -1478,5 +1461,22 @@
     "angle": null,
     "reel_formato": "pov",
     "cover": "POV: você quer mudar de área"
+  },
+  {
+    "topic": "Comunicação e presença no trabalho: checklist para reuniões produtivas",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "format": "checklist",
+    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
+    "cta": "convidar a seguir o perfil para a próxima dica",
+    "keyword": "QUERO",
+    "cover": "Antes de entrar na sua próxima reunião de trabalho:",
+    "opener": "Quinta-feira, 15h. Você abre a agenda e vê três reuniões em sequência sem nenhuma linha de contexto no convite.",
+    "story_format": "checklist",
+    "story_mode": "acompanha",
+    "story_title": "Para encerrar qualquer reunião com foco:",
+    "pillar": "comunicacao",
+    "angle": "reuniões"
   }
 ]
