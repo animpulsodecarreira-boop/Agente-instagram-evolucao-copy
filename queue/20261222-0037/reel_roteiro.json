@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "banco",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você quer mudar de área",
+  "destaque": "mudar",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Você já tem habilidades que servem",
+    "fala": "Muitas habilidades que você já tem servem em outra área.",
+    "apoio": ""
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Liste o que você sabe fazer",
+    "fala": "Liste o que você faz bem, não só o seu cargo anterior.",
+    "apoio": "Pense nas tarefas, não só no cargo."
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "Seu perfil passa a contar essa ponte",
+    "fala": "Mostre no perfil como a sua experiência se conecta à nova área.",
+    "apoio": "Quem lê entende como sua experiência se conecta."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

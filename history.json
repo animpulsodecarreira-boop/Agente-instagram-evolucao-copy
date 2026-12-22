@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Título do LinkedIn com mais do que o cargo",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 0,
-    "pillar": "linkedin",
-    "angle": null,
-    "reel_formato": "pare",
-    "cover": "Pare de usar só o cargo no título"
-  },
-  {
     "topic": "Foto, banner e primeira impressão no LinkedIn",
     "funnel": "topo",
     "theme": "claro",
@@ -1478,5 +1468,15 @@
     "angle": "experiências e conquistas",
     "reel_formato": "antes_depois",
     "cover": "Seu histórico de trabalho diz o que você alcançou?"
+  },
+  {
+    "topic": "Mudar de área aproveitando habilidades",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "transicao",
+    "angle": null,
+    "reel_formato": "pov",
+    "cover": "POV: você quer mudar de área"
   }
 ]
