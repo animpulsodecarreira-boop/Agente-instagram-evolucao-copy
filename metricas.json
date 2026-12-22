@@ -1367,6 +1367,42 @@
      "total": 55
     }
    }
+  },
+  "2026-12-22": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 52,
+      "NON_FOLLOWER": 188
+     },
+     "total": 239
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 16,
+      "REEL": 231,
+      "STORY": 38
+     },
+     "total": 239
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 35,
+      "NON_FOLLOWER": 15
+     },
+     "total": 50
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 9,
+      "REEL": 28,
+      "STORY": 34
+     },
+     "total": 50
+    }
+   }
   }
  },
  "midias": {
@@ -5238,6 +5274,21 @@
       "total_interactions": 2,
       "views": 83
      }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 8.04,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2360,
+      "likes": 1,
+      "reach": 62,
+      "reels_skip_rate": 83.1,
+      "saved": 0,
+      "shares": 1,
+      "total_interactions": 2,
+      "views": 83
+     }
     }
    ],
    "media_id": "18005419938013762",
@@ -5323,6 +5374,19 @@
       "total_interactions": 0,
       "views": 19
      }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 7.05,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 19
+     }
     }
    ],
    "media_id": "18097666019668159",
@@ -5377,6 +5441,21 @@
     {
      "em": "2026-12-21T15:57:40+0000",
      "idade": 5.1,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 3733,
+      "likes": 0,
+      "reach": 13,
+      "reels_skip_rate": 50,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 16
+     }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 6.04,
      "metricas": {
       "comments": 0,
       "ig_reels_avg_watch_time": 3733,
@@ -5447,6 +5526,19 @@
       "total_interactions": 1,
       "views": 27
      }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 5.66,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 9,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 27
+     }
     }
    ],
    "media_id": "18003573636106074",
@@ -5497,6 +5589,21 @@
       "total_interactions": 0,
       "views": 13
      }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 4.84,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2210,
+      "likes": 0,
+      "reach": 11,
+      "reels_skip_rate": 90,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 13
+     }
     }
    ],
    "media_id": "18136867210823359",
@@ -5532,6 +5639,21 @@
       "total_interactions": 0,
       "views": 21
      }
+    },
+    {
+     "em": "2026-12-22T14:29:19+0000",
+     "idade": 4.06,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 27399,
+      "likes": 0,
+      "reach": 14,
+      "reels_skip_rate": 81.3,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 21
+     }
     }
    ],
    "media_id": "17997435369060849",
@@ -5539,6 +5661,44 @@
    "post_id": "20261217-2252",
    "publicado_em": "2026-12-18T13:00:17+0000",
    "tipo": "reel"
+  },
+  "20261221-1631:reel": {
+   "atributos": {
+    "angle": null,
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "curriculo",
+    "reel_formato": "erro",
+    "theme": "azul",
+    "topic": "Conquistas em vez de tarefas no currículo",
+    "variant": 1
+   },
+   "coletas": [],
+   "media_id": "18067933904802809",
+   "permalink": "https://www.instagram.com/reel/DhOPVROyEb0/",
+   "post_id": "20261221-1631",
+   "publicado_em": "2026-12-21T19:34:28+0000",
+   "tipo": "reel"
+  },
+  "20261221-1825:carrossel": {
+   "atributos": {
+    "angle": "palavras-chave",
+    "format": "pergunta",
+    "funnel": "topo",
+    "hook": "número concreto + promessa moderada (sem garantir resultado)",
+    "pillar": "linkedin",
+    "reel_formato": null,
+    "theme": "geometrico",
+    "topic": "Por que 3 adjetivos no seu título podem afastar quem procura você",
+    "variant": 2
+   },
+   "coletas": [],
+   "media_id": "17975356697961237",
+   "permalink": "https://www.instagram.com/p/DhOeKtcme9C/",
+   "post_id": "20261221-1825",
+   "publicado_em": "2026-12-21T21:43:48+0000",
+   "tipo": "carrossel"
   }
  },
  "versao": 1
