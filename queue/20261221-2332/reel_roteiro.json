@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Seu histórico de trabalho diz o que você alcançou?",
+  "destaque": "histórico",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Reduzi custos em vinte porcento no projeto",
+    "fala": "Mostre o resultado financeiro que a sua entrega gerou na empresa",
+    "antes": "Fazia controle de planilhas financeiras",
+    "apoio": "Use números reais"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": " liderei a equipe e aumentei as vendas",
+    "fala": "Destaque a liderança e o crescimento obtido com o time",
+    "antes": "Trabalhava na equipe comercial",
+    "apoio": "Foque no impacto"
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como organizar o topo do perfil para gerar conversas reais com recrutadores",
-    "funnel": "meio",
-    "theme": "geometrico",
-    "variant": 2,
-    "format": "passo_a_passo",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a mandar uma DM com a palavra {kw}",
-    "keyword": "QUERO",
-    "cover": "O que você coloca no topo da sua página importa menos do que a clareza",
-    "opener": "Olhar para aquela linha inicial da sua página profissional e não saber se o que está escrito realmente traduz a sua capa",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "O que você escreve bem no topo faz toda a diferença",
-    "pillar": "entrevista",
-    "angle": null
-  },
-  {
     "topic": "Título do LinkedIn com mais do que o cargo",
     "funnel": "topo",
     "theme": "escuro",
@@ -1485,5 +1468,15 @@
     "story_title": "Nota mental da semana",
     "pillar": "linkedin",
     "angle": "palavras-chave"
+  },
+  {
+    "topic": "Transformar experiências em conquistas reais no LinkedIn",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "pillar": "linkedin",
+    "angle": "experiências e conquistas",
+    "reel_formato": "antes_depois",
+    "cover": "Seu histórico de trabalho diz o que você alcançou?"
   }
 ]
