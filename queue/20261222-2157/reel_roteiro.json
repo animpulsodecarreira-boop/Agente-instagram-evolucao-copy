@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como fechar o dia de trabalho com clareza em vez de exaustão?",
+  "destaque": "clareza",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Liste três entregas reais",
+    "fala": "Anotar o que foi concluído de fato ajuda a visualizar o progresso real.",
+    "apoio": "Escreva o que saiu do papel."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Cansaço não é progresso",
+    "fala": "Trabalhar muito sem ver o resultado gera apenas sensação de estagnação.",
+    "apoio": "Diferencie volume de impacto."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Defina o foco de amanhã",
+    "fala": "Deixar a primeira tarefa pronta evita o desgaste mental na manhã seguinte.",
+    "apoio": "Escreva a prioridade no papel."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

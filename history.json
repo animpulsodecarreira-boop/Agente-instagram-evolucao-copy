@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Como lidar com lacunas no histórico ao montar o currículo",
-    "funnel": "meio",
-    "theme": "azul",
-    "variant": 2,
-    "format": "caso_hipotetico",
-    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
-    "cta": "convidar a responder o story do dia",
-    "keyword": "TITULO",
-    "cover": "Antes de esconder aquela pausa no currículo, leia isto",
-    "opener": "Ficar olhando para um ano sem registro formal no currículo costuma gerar aquela vontade de inventar qualquer justificati",
-    "story_format": "teaser",
-    "story_mode": "acompanha",
-    "story_title": "Antes de esconder aquela pausa no currículo, leia isto",
-    "pillar": "curriculo",
-    "angle": "lacunas no histórico"
-  },
-  {
     "topic": "Conquistas em vez de tarefas no currículo",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1478,5 +1461,15 @@
     "story_title": "Para encerrar qualquer reunião com foco:",
     "pillar": "comunicacao",
     "angle": "reuniões"
+  },
+  {
+    "topic": "Como fechar o dia de trabalho com clareza em vez de exaustão",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "produtividade",
+    "angle": "fechar o dia com clareza",
+    "reel_formato": "resposta_rapida",
+    "cover": "Como fechar o dia de trabalho com clareza em vez de exaustão?"
   }
 ]
