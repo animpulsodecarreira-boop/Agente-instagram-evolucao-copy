@@ -10,7 +10,7 @@
   "slides": 0,
   "pillar": "linkedin",
   "angle": "título e Sobre",
-  "reel_status": "pending",
+  "reel_status": "published",
   "reel_modo": "direto",
   "reel_formato": "pergunta_recrutador",
   "reel_origem": "gemini",
@@ -25,5 +25,8 @@
   "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261222-2359",
   "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261222-2359/story1.mp4",
   "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261222-2359/reel_capa.png",
-  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261222-2359/reel.mp4"
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261222-2359/reel.mp4",
+  "reel_publish_started_at": "2026-12-23T14:03:55-03:00",
+  "reel_media_id": "18111489578365748",
+  "stories_published": 1
 }
