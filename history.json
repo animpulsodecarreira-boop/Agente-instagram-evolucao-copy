@@ -1,15 +1,5 @@
 [
   {
-    "topic": "A postura nos primeiros minutos da entrevista de emprego",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 1,
-    "pillar": "entrevista",
-    "angle": "primeiros minutos da conversa",
-    "reel_formato": "antes_depois",
-    "cover": "Entrevista: veja a diferença no início"
-  },
-  {
     "topic": "Como organizar a rotina diaria de envio de curriculos e busca de emprego",
     "funnel": "topo",
     "theme": "claro",
@@ -1471,5 +1461,22 @@
     "angle": "título e Sobre",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: seu resumo precisa mesmo contar toda a sua história?"
+  },
+  {
+    "topic": "Mensagem de apresentação no envio de candidatura",
+    "funnel": "meio",
+    "theme": "claro",
+    "variant": 2,
+    "format": "caso_hipotetico",
+    "hook": "observação do dia a dia de quem procura emprego",
+    "cta": "convidar a seguir o perfil para ver os bastidores",
+    "keyword": "PERFIL",
+    "cover": "Imagine enviar dezenas de candidaturas e só receber silêncio",
+    "opener": "Um texto de apresentação de quatro parágrafos tem o mesmo destino de um e-mail sem assunto: quase ninguém lê até o fim.",
+    "story_format": "riscar",
+    "story_mode": "paralela",
+    "story_title": "Cobrança de prazo no trabalho",
+    "pillar": "curriculo",
+    "angle": "carta ou mensagem de apresentação"
   }
 ]

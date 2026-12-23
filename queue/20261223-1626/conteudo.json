@@ -1,0 +1,41 @@
+{
+  "topic": "Mensagem de apresentação no envio de candidatura",
+  "funnel": "meio",
+  "theme": "claro",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Imagine enviar dezenas de candidaturas e só receber silêncio",
+      "body": "Muitas vezes, a barreira acontece antes mesmo de abrirem o seu currículo em anexo."
+    },
+    {
+      "kind": "content",
+      "title": "O caso hipotético da Mariana",
+      "body": "Por exemplo: imagine Mariana, analista financeira. Ao se candidatar, ela colava um texto de quatro parágrafos repassando toda a sua formação e cada cargo ocupado.",
+      "highlight": "Quem recebia pulava o texto direto para o anexo ou desistia da leitura."
+    },
+    {
+      "kind": "content",
+      "title": "O que revimos no método",
+      "body": "Nos bastidores da consultoria, reduzimos a mensagem para três frases objetivas: a área de atuação, uma entrega de destaque recente e o convite para abrir o anexo.",
+      "highlight": "Currículo e perfil precisam contar a mesma história de forma direta."
+    },
+    {
+      "kind": "content",
+      "title": "A mudança no contato",
+      "body": "A mensagem passou a responder rápido a uma dúvida central: qual problema essa profissional resolve hoje? Poucos dias depois, vieram as primeiras respostas para entrevistas."
+    },
+    {
+      "kind": "quote",
+      "title": "A mensagem de apresentação serve para abrir a porta, não para contar o livro todo.",
+      "body": "A função dela é despertar interesse imediato para que a outra pessoa queira conhecer a sua história."
+    },
+    {
+      "kind": "cta",
+      "title": "Gostou deste bastidor?",
+      "body": "Siga o perfil da AN Impulso de Carreira para acompanhar como destravamos posicionamentos profissionais todos os dias.",
+      "show_link": false
+    }
+  ]
+}
