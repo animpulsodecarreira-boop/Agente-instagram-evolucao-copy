@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: seu resumo precisa mesmo contar toda a sua história?",
+  "destaque": "toda a sua história",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Seu texto serve para mostrar seu momento atual",
+    "fala": "A pessoa busca entender em segundos quem você é hoje profissionalmente.",
+    "apoio": "Foque no presente."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Resumo curto com foco no que você resolve",
+    "fala": "Mostre sua principal competência de forma direta logo nas primeiras linhas.",
+    "apoio": "Sem texto longo."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Escrever uma autobiografia sem foco na vaga",
+    "fala": "Ninguém tem tempo para ler parágrafos extensos sobre a sua infância.",
+    "apoio": "Evite excesso de detalhes pessoais."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

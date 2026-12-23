@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Conquistas em vez de tarefas no currículo",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 0,
-    "pillar": "curriculo",
-    "angle": null,
-    "reel_formato": "erro",
-    "cover": "O erro nº 1 no currículo"
-  },
-  {
     "topic": "A postura nos primeiros minutos da entrevista de emprego",
     "funnel": "topo",
     "theme": "escuro",
@@ -1471,5 +1461,15 @@
     "angle": "fechar o dia com clareza",
     "reel_formato": "resposta_rapida",
     "cover": "Como fechar o dia de trabalho com clareza em vez de exaustão?"
+  },
+  {
+    "topic": "Mitos sobre o titulo e o Sobre do LinkedIn",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "título e Sobre",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: seu resumo precisa mesmo contar toda a sua história?"
   }
 ]
