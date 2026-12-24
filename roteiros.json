@@ -237,6 +237,13 @@
    "angulo": "pedir ajuda ou indicação",
    "tema": "Pedir ajuda ou indicação profissional",
    "gancho_estilo": "pergunta direta que gera identificação"
+  },
+  {
+   "data": "2026-12-24",
+   "pillar": "aprendizado",
+   "angulo": "mentoria e troca",
+   "tema": "Desenvolvimento e aprendizado contínuo com mentoria",
+   "gancho_estilo": "erro comum que muita gente comete (sem acusar)"
   }
  ]
 }
