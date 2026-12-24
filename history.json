@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como contar a historia da transicao de carreira na entrevista",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 0,
-    "pillar": "transicao",
-    "angle": "como contar a história da transição",
-    "reel_formato": "pergunta_recrutador",
-    "cover": "A pergunta que todo recrutador faz: por que a mudanca de area"
-  },
-  {
     "topic": "Como transformar o histórico de experiências em conquistas reais no LinkedIn",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1478,5 +1468,15 @@
     "angle": "perguntas para fazer ao recrutador",
     "reel_formato": "antes_de",
     "cover": "Antes de encerrar a entrevista, faça estas perguntas"
+  },
+  {
+    "topic": "Avaliação da rede de contatos sobre o perfil no LinkedIn",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "rede de contatos",
+    "reel_formato": "pare",
+    "cover": "Pare de ignorar sua rede de contatos"
   }
 ]

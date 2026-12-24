@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de ignorar sua rede de contatos",
+  "destaque": "rede de contatos",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Envie uma mensagem direta e simples",
+    "fala": "Mande uma mensagem direta e simples para retomar o contato hoje mesmo",
+    "apoio": "Retome o contato com quem você já conhece."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "As pessoas lembram de quem aparece",
+    "fala": "Quem não é visto na rede acaba sendo esquecido por todos",
+    "apoio": "Presença constante gera lembrança natural."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Mande um olá para dois colegas",
+    "fala": "Envie um olá rápido para dois colegas antigos agora mesmo",
+    "apoio": "Resgate parcerias sem compromisso."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}
