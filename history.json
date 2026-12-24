@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como transformar o histórico de experiências em conquistas reais no LinkedIn",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 1,
-    "pillar": "linkedin",
-    "angle": "experiências e conquistas",
-    "reel_formato": "antes_de",
-    "cover": "Antes de atualizar o LinkedIn, confira 3 coisas"
-  },
-  {
     "topic": "Uso estratégico de palavras-chave no LinkedIn e a oferta do diagnóstico gratuito",
     "funnel": "fundo",
     "theme": "escuro",
@@ -1478,5 +1468,15 @@
     "angle": "rede de contatos",
     "reel_formato": "pare",
     "cover": "Pare de ignorar sua rede de contatos"
+  },
+  {
+    "topic": "Trabalhar no final do ano",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "pillar": "produtividade",
+    "angle": null,
+    "reel_formato": "lista",
+    "cover": "3 coisas que ninguém conta sobre trabalhar no natal"
   }
 ]

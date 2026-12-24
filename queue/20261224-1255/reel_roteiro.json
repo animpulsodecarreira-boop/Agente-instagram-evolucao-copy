@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 coisas que ninguém conta sobre trabalhar no natal",
+  "destaque": "trabalhar no natal",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Prazos apertados chegam juntos",
+    "fala": "Muitas empresas acumulam entregas urgentes bem na semana das festas.",
+    "apoio": "A demanda aumenta antes das férias coletivas."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Equipes ficam menores",
+    "fala": "Quem continua na ativa precisa cobrir colegas que já saíram.",
+    "apoio": "O volume de tarefas sobra para poucos."
+   },
+   {
+    "rotulo": "3",
+    "texto": "O ritmo cai muito",
+    "fala": "O foco desvia e fica difícil manter a mesma produção de antes.",
+    "apoio": "A concentração diminui com o clima de festa."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}
