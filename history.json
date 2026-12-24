@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Uso estratégico de palavras-chave no LinkedIn e a oferta do diagnóstico gratuito",
-    "funnel": "fundo",
-    "theme": "escuro",
-    "variant": 2,
-    "format": "oferta",
-    "hook": "observação do dia a dia de quem procura emprego",
-    "cta": "apontar o link na bio para o diagnóstico",
-    "keyword": "CHECK",
-    "cover": "Você acha que seu perfil está invisível no LinkedIn?",
-    "opener": "Passar horas ajustando o perfil profissional e perceber que ninguém visualiza a página é frustrante. Muitas vezes, o pro",
-    "story_format": "teaser",
-    "story_mode": "paralela",
-    "story_title": "Você acha que seu perfil está invisível no LinkedIn?",
-    "pillar": "linkedin",
-    "angle": "palavras-chave"
-  },
-  {
     "topic": "Como pedir ajuda ou indicação profissional sem parecer inconveniente",
     "funnel": "topo",
     "theme": "claro",
@@ -1478,5 +1461,22 @@
     "angle": null,
     "reel_formato": "lista",
     "cover": "3 coisas que ninguém conta sobre trabalhar no natal"
+  },
+  {
+    "topic": "Como adaptar o trecho do currículo para cada vaga usando exemplos práticos",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "format": "antes_depois",
+    "hook": "comparação inesperada entre duas coisas",
+    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
+    "keyword": "TITULO",
+    "cover": "Mandar o mesmo currículo para toda vaga é como usar chave de fenda em parafuso Philips",
+    "opener": "Um currículo cheio de termos genéricos funciona igual a uma gaveta de cabos antigos: tem de tudo, mas você nunca acha o ",
+    "story_format": "teaser",
+    "story_mode": "acompanha",
+    "story_title": "Copiar e colar o mesmo currículo em toda vaga reduz suas chances pela metade.",
+    "pillar": "curriculo",
+    "angle": "adaptar o currículo a cada vaga"
   }
 ]

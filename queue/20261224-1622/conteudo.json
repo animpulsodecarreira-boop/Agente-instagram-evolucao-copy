@@ -1,0 +1,37 @@
+{
+  "topic": "Como adaptar o trecho do currículo para cada vaga usando exemplos práticos",
+  "funnel": "topo",
+  "theme": "claro",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Mandar o mesmo currículo para toda vaga é como usar chave de fenda em parafuso Philips",
+      "body": "Não encaixa direito e você só gasta energia à toa."
+    },
+    {
+      "kind": "versus",
+      "title": "Veja como um trecho muda quando você ajusta o foco para a vaga",
+      "left": "Responsável por atendimento ao cliente, controle de planilhas e resolução de problemas diários da equipe.",
+      "left_label": "ANTES",
+      "right": "Atendimento a contas estratégicas com foco na redução de chamados em 25% e organização de fluxos de equipe.",
+      "right_label": "DEPOIS"
+    },
+    {
+      "kind": "content",
+      "title": "O texto genérico serve para todo mundo e não diz nada",
+      "body": "Falar que você faz controle de planilhas é vago. Quem lê não consegue imaginar você resolvendo o problema real daquela vaga específica."
+    },
+    {
+      "kind": "content",
+      "title": "Ajustar o trecho é traduzir o que você faz para a língua da vaga",
+      "body": "Olhe os requisitos do anúncio, pegue as palavras que eles usam e mostre onde você já fez aquilo na prática, sem inventar nada."
+    },
+    {
+      "kind": "cta",
+      "title": "Vai mandar um currículo hoje?",
+      "body": "Toque no ícone de salvamento para consultar este exemplo na hora de reescrever o seu texto.",
+      "show_link": false
+    }
+  ]
+}
