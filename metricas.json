@@ -1439,6 +1439,42 @@
      "total": 46
     }
    }
+  },
+  "2026-12-24": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 52,
+      "NON_FOLLOWER": 243
+     },
+     "total": 295
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 15,
+      "REEL": 290,
+      "STORY": 39
+     },
+     "total": 295
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 37,
+      "NON_FOLLOWER": 93
+     },
+     "total": 130
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 7,
+      "REEL": 114,
+      "STORY": 33
+     },
+     "total": 130
+    }
+   }
   }
  },
  "midias": {
@@ -5531,6 +5567,21 @@
       "total_interactions": 0,
       "views": 16
      }
+    },
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 8.03,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 3733,
+      "likes": 0,
+      "reach": 13,
+      "reels_skip_rate": 50,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 16
+     }
     }
    ],
    "media_id": "17958567765339780",
@@ -5607,6 +5658,19 @@
     {
      "em": "2026-12-23T14:12:35+0000",
      "idade": 6.64,
+     "metricas": {
+      "comments": 0,
+      "likes": 1,
+      "reach": 9,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "views": 27
+     }
+    },
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 7.65,
      "metricas": {
       "comments": 0,
       "likes": 1,
@@ -5696,6 +5760,21 @@
       "total_interactions": 0,
       "views": 13
      }
+    },
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 6.83,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2210,
+      "likes": 0,
+      "reach": 11,
+      "reels_skip_rate": 90,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 13
+     }
     }
    ],
    "media_id": "18136867210823359",
@@ -5761,6 +5840,21 @@
       "total_interactions": 0,
       "views": 21
      }
+    },
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 6.05,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 27399,
+      "likes": 0,
+      "reach": 14,
+      "reels_skip_rate": 81.3,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 21
+     }
     }
    ],
    "media_id": "17997435369060849",
@@ -5781,7 +5875,23 @@
     "topic": "Conquistas em vez de tarefas no currículo",
     "variant": 1
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 2.78,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 1761,
+      "likes": 0,
+      "reach": 9,
+      "reels_skip_rate": 77.8,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 10
+     }
+    }
+   ],
    "media_id": "18067933904802809",
    "permalink": "https://www.instagram.com/reel/DhOPVROyEb0/",
    "post_id": "20261221-1631",
@@ -5800,12 +5910,45 @@
     "topic": "Por que 3 adjetivos no seu título podem afastar quem procura você",
     "variant": 2
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-24T14:14:46+0000",
+     "idade": 2.69,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 25
+     }
+    }
+   ],
    "media_id": "17975356697961237",
    "permalink": "https://www.instagram.com/p/DhOeKtcme9C/",
    "post_id": "20261221-1825",
    "publicado_em": "2026-12-21T21:43:48+0000",
    "tipo": "carrossel"
+  },
+  "20261222-2359:reel": {
+   "atributos": {
+    "angle": "título e Sobre",
+    "format": null,
+    "funnel": "topo",
+    "hook": null,
+    "pillar": "linkedin",
+    "reel_formato": "pergunta_recrutador",
+    "theme": "escuro",
+    "topic": "Mitos sobre o titulo e o Sobre do LinkedIn",
+    "variant": 1
+   },
+   "coletas": [],
+   "media_id": "18111489578365748",
+   "permalink": "https://www.instagram.com/reel/DhTHwSoiMeI/",
+   "post_id": "20261222-2359",
+   "publicado_em": "2026-12-23T17:04:27+0000",
+   "tipo": "reel"
   }
  },
  "versao": 1
