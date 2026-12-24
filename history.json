@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como organizar a rotina diaria de envio de curriculos e busca de emprego",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 2,
-    "pillar": "produtividade",
-    "angle": "rotina de busca de emprego",
-    "reel_formato": "pov",
-    "cover": "POV: voce envia curriculos o dia todo sem retorno"
-  },
-  {
     "topic": "Como contar a historia da transicao de carreira na entrevista",
     "funnel": "topo",
     "theme": "azul",
@@ -1478,5 +1468,15 @@
     "story_title": "Cobrança de prazo no trabalho",
     "pillar": "curriculo",
     "angle": "carta ou mensagem de apresentação"
+  },
+  {
+    "topic": "Perguntas finais para o recrutador na entrevista",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "entrevista",
+    "angle": "perguntas para fazer ao recrutador",
+    "reel_formato": "antes_de",
+    "cover": "Antes de encerrar a entrevista, faça estas perguntas"
   }
 ]

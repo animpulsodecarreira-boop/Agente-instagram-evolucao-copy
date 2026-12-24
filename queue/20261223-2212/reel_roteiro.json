@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de encerrar a entrevista, faça estas perguntas",
+  "destaque": "entrevista",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Pergunte sobre os desafios da função",
+    "fala": "Descubra qual é o maior problema que a vaga precisa resolver agora.",
+    "apoio": "Entenda o que a empresa espera ver resolvido nos primeiros meses."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Questione sobre o ritmo do dia a dia",
+    "fala": "Saiba como a equipe lida com as demandas e as entregas diárias.",
+    "apoio": "Avalie se a rotina combina com a sua forma de trabalhar."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Confirme os próximos passos do processo",
+    "fala": "Pergunte qual é o prazo previsto para o retorno da equipe.",
+    "apoio": "Mostre interesse e saiba quando esperar uma resposta definitiva."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}
