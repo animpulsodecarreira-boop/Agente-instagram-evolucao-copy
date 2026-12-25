@@ -1,0 +1,41 @@
+{
+  "topic": "Diagnostico gratuito do LinkedIn focado na primeira impressao do perfil",
+  "funnel": "fundo",
+  "theme": "escuro",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Por que duas pessoas com a mesma experiencia recebem convites diferentes de recrutadores?",
+      "body": "A resposta raramente esta no curriculo."
+    },
+    {
+      "kind": "content",
+      "title": "Para quem e este diagnostico",
+      "body": "Para quem esta em transicao ou recolocacao e sente que o perfil do LinkedIn passa despercebido, mesmo com uma boa trajetoria profissional.",
+      "highlight": "Se o seu perfil nao reflete o seu valor, as pessoas certas nao te encontram."
+    },
+    {
+      "kind": "list",
+      "title": "O que voce recebe no diagnostico",
+      "items": [
+        "Analise da sua foto e do banner principal",
+        "Avaliacao de clareza do seu titulo profissional",
+        "Feedback sobre a impressao que o topo do perfil causa",
+        "Sugestoes praticas de ajuste sem enrolacao"
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "Como funciona na pratica",
+      "body": "Voce acessa o link na nossa bio, preenche os dados rapidos do seu perfil e recebe uma analisa direta e gratuita para entender onde ajustar a sua primeira impressao.",
+      "highlight": "Simples, rapido e focado em clareza."
+    },
+    {
+      "kind": "cta",
+      "title": "Quer saber como o mercado enxerga o seu perfil hoje?",
+      "body": "Acesse o link na bio e garanta o seu diagnostico gratuito do LinkedIn.",
+      "show_link": true
+    }
+  ]
+}

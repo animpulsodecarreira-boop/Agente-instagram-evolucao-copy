@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Mudar de ideia sobre a carreira no fim de semana",
-    "funnel": "leve",
-    "theme": "azul",
-    "variant": 0,
-    "format": "recomendacao",
-    "hook": "comparação inesperada entre duas situações",
-    "cta": "convidar a salvar para ler na segunda-feira",
-    "keyword": "PERFIL",
-    "cover": "Mudar de ideia no meio do caminho é como trocar de roupa no meio da rua: dá vergonha, mas depois passa",
-    "opener": "A gente passa anos defendendo uma escolha profissional só porque foi a primeira que deu certo, como quem defende um cort",
-    "story_format": "digitar",
-    "story_mode": "paralela",
-    "story_title": "A única certeza profissional que a gente tem é que o boleto chega todo mês",
-    "pillar": "leve_carreira",
-    "angle": "mudar de ideia sobre a carreira"
-  },
-  {
     "topic": "Tradutor sincero das frases de segunda-feira",
     "funnel": "leve",
     "theme": "claro",
@@ -1478,5 +1461,22 @@
     "angle": "alinhar expectativas",
     "reel_formato": "erro",
     "cover": "O erro nº 1 ao alinhar expectativas de prazos"
+  },
+  {
+    "topic": "Diagnostico gratuito do LinkedIn focado na primeira impressao do perfil",
+    "funnel": "fundo",
+    "theme": "escuro",
+    "variant": 0,
+    "format": "oferta",
+    "hook": "curiosidade que deixa a pessoa querendo saber o motivo",
+    "cta": "apontar o link na bio para o diagnóstico",
+    "keyword": "CHECK",
+    "cover": "Por que duas pessoas com a mesma experiencia recebem convites diferentes de recrutadores?",
+    "opener": "Voce pode ter dez anos de experiencia em uma area, mas se quem chega ao seu perfil ve um topo confuso, a impressao dura ",
+    "story_format": "pergunta",
+    "story_mode": "paralela",
+    "story_title": "Qual foi a ultima vez que voce olhou para a sua propria foto de perfil no LinkedIn?",
+    "pillar": "linkedin",
+    "angle": "foto, banner e primeira impressão"
   }
 ]
