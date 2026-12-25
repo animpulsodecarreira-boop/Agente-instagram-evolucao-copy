@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como pedir ajuda ou indicação profissional sem parecer inconveniente",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 0,
-    "pillar": "comunicacao",
-    "angle": "pedir ajuda ou indicação",
-    "reel_formato": "pare",
-    "cover": "Pare de pedir indicação sem contexto"
-  },
-  {
     "topic": "Tamanho ideal do resumo profissional no currículo",
     "funnel": "topo",
     "theme": "azul",
@@ -1478,5 +1468,15 @@
     "story_title": "Copiar e colar o mesmo currículo em toda vaga reduz suas chances pela metade.",
     "pillar": "curriculo",
     "angle": "adaptar o currículo a cada vaga"
+  },
+  {
+    "topic": "Aproveitar habilidades na transição de carreira sem começar do zero",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 1,
+    "pillar": "transicao",
+    "angle": "habilidades transferíveis",
+    "reel_formato": "mito",
+    "cover": "Começar do zero na nova carreira é o maior mito"
   }
 ]

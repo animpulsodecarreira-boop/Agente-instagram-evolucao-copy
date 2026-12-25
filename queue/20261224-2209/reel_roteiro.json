@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Começar do zero na nova carreira é o maior mito",
+  "destaque": "Mito",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Precisa zerar a carreira para mudar de área",
+    "fala": "Ninguém precisa jogar fora toda a sua trajetória anterior ao mudar de rumo profissional.",
+    "apoio": "Zerar o histórico profissional"
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "Sua bagagem serve para qualquer outra função",
+    "fala": "A experiência que você já acumulou continua tendo muito valor no novo mercado.",
+    "apoio": "Competências que viajam com você"
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Liste o que você já sabe fazer bem",
+    "fala": "Anote suas principais entregas e descubra quais delas se encaixam no seu novo objetivo.",
+    "apoio": "Inventário de competências reais"
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261224-2209",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 1,
+  "topic": "Aproveitar habilidades na transição de carreira sem começar do zero",
+  "caption": "Mudar de área não significa esquecer tudo o que você aprendeu até agora. Suas competências viajam com você para o próximo desafio. Salve este post para lembrar sempre que precisar e mande para quem está mudando de carreira.\n\n#transicaodecarreira #recolocacaoprofissional #mercadodetrabalho #carreira #desenvolvimentoprofissional",
+  "slides": 0,
+  "pillar": "transicao",
+  "angle": "habilidades transferíveis",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "mito",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 1: “zerar” não está no dicionário (sugestões: gerar, zelar, zebrar)",
+    "cena 1: “Zerar” não está no dicionário (sugestões: gerar, zelar, zebrar)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261224-2209",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261224-2209/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261224-2209/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261224-2209/reel.mp4"
+}
