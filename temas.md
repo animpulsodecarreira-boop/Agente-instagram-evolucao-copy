@@ -72,8 +72,8 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
+| alinhar expectativas | 2 | 2026-12-24 |
 | avaliar uma proposta | 2 | 2026-12-16 |
-| alinhar expectativas | 1 | 2026-11-17 |
 | benefícios além do salário | 1 | 2026-11-23 |
 | dizer não com educação | 1 | 2026-11-22 |
 | pedir tempo para decidir | 1 | 2026-12-05 |

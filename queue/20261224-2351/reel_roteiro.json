@@ -1,0 +1,30 @@
+{
+ "formato": "erro",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "O erro nº 1 ao alinhar expectativas de prazos",
+  "destaque": "erro",
+  "cenas": [
+   {
+    "rotulo": "O ERRO",
+    "texto": "Aceitar qualquer prazo sem olhar a agenda",
+    "fala": "Dizer sim para tudo sem verificar a sua agenda atual causa confusão.",
+    "apoio": "Cuidado com o impulso de agradar."
+   },
+   {
+    "rotulo": "POR QUE ATRAPALHA",
+    "texto": "Falta tempo para entregar o que foi pedido",
+    "fala": "O problema surge porque falta tempo real para concluir cada tarefa direito.",
+    "apoio": "A pressa gera retrabalho."
+   },
+   {
+    "rotulo": "CORRIJA ASSIM",
+    "texto": "Diga o que dá para entregar e quando",
+    "fala": "Na prática, informe a data exata e o volume possível de entrega.",
+    "apoio": "Negocie com base na sua capacidade real."
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

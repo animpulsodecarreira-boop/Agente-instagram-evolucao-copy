@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Tamanho ideal do resumo profissional no currículo",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 1,
-    "pillar": "curriculo",
-    "angle": "resumo profissional",
-    "reel_formato": "resposta_rapida",
-    "cover": "Pode colocar resumo longo? Resposta rápida"
-  },
-  {
     "topic": "Mudar de ideia sobre a carreira no fim de semana",
     "funnel": "leve",
     "theme": "azul",
@@ -1478,5 +1468,15 @@
     "angle": "habilidades transferíveis",
     "reel_formato": "mito",
     "cover": "Começar do zero na nova carreira é o maior mito"
+  },
+  {
+    "topic": "Alinhar expectativas salariais e de prazos com segurança",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "pillar": "negociacao",
+    "angle": "alinhar expectativas",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 ao alinhar expectativas de prazos"
   }
 ]
