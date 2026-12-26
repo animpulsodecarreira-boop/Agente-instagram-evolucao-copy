@@ -1511,6 +1511,42 @@
      "total": 132
     }
    }
+  },
+  "2026-12-26": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 52,
+      "NON_FOLLOWER": 254
+     },
+     "total": 308
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 14,
+      "REEL": 302,
+      "STORY": 40
+     },
+     "total": 308
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 36,
+      "NON_FOLLOWER": 98
+     },
+     "total": 134
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 6,
+      "REEL": 120,
+      "STORY": 32
+     },
+     "total": 134
+    }
+   }
   }
  },
  "midias": {
@@ -5839,6 +5875,21 @@
       "total_interactions": 0,
       "views": 13
      }
+    },
+    {
+     "em": "2026-12-26T13:36:36+0000",
+     "idade": 8.81,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 2210,
+      "likes": 0,
+      "reach": 11,
+      "reels_skip_rate": 90,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 13
+     }
     }
    ],
    "media_id": "18136867210823359",
@@ -5934,6 +5985,21 @@
       "total_interactions": 0,
       "views": 21
      }
+    },
+    {
+     "em": "2026-12-26T13:36:36+0000",
+     "idade": 8.03,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 27399,
+      "likes": 0,
+      "reach": 14,
+      "reels_skip_rate": 81.3,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 21
+     }
     }
    ],
    "media_id": "17997435369060849",
@@ -5973,6 +6039,21 @@
     {
      "em": "2026-12-25T14:12:02+0000",
      "idade": 3.78,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 1761,
+      "likes": 0,
+      "reach": 9,
+      "reels_skip_rate": 77.8,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 10
+     }
+    },
+    {
+     "em": "2026-12-26T13:36:36+0000",
+     "idade": 4.75,
      "metricas": {
       "comments": 0,
       "ig_reels_avg_watch_time": 1761,
@@ -6030,6 +6111,19 @@
       "total_interactions": 0,
       "views": 25
      }
+    },
+    {
+     "em": "2026-12-26T13:36:36+0000",
+     "idade": 4.66,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 25
+     }
     }
    ],
    "media_id": "17975356697961237",
@@ -6050,7 +6144,23 @@
     "topic": "Mitos sobre o titulo e o Sobre do LinkedIn",
     "variant": 1
    },
-   "coletas": [],
+   "coletas": [
+    {
+     "em": "2026-12-26T13:36:36+0000",
+     "idade": 2.86,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 4017,
+      "likes": 4,
+      "reach": 119,
+      "reels_skip_rate": 77,
+      "saved": 1,
+      "shares": 1,
+      "total_interactions": 6,
+      "views": 148
+     }
+    }
+   ],
    "media_id": "18111489578365748",
    "permalink": "https://www.instagram.com/reel/DhTHwSoiMeI/",
    "post_id": "20261222-2359",
