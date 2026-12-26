@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Mensagem para recrutador: veja a diferença",
+  "destaque": "Mensagem para recrutador",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Vi a vaga de compras e me candidatei",
+    "fala": "Aponte logo a vaga específica em que você já fez a candidatura.",
+    "antes": "Olá, tem alguma vaga para mim?",
+    "apoio": "Indique a vaga exata em que você se inscreveu."
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Tenho cinco anos de experiência no setor financeiro",
+    "fala": "Na prática, resuma sua bagagem principal para facilitar a leitura da mensagem.",
+    "antes": "Pode olhar meu perfil e me indicar?",
+    "apoio": "Diga sua área e tempo de atuação de forma direta."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

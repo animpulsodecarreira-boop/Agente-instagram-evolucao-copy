@@ -6,9 +6,9 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
+| mensagens a recrutadores | 8 | 2026-12-25 |
 | experiências e conquistas | 7 | 2026-12-21 |
 | foto, banner e primeira impressão | 7 | 2026-12-25 |
-| mensagens a recrutadores | 7 | 2026-12-20 |
 | palavras-chave | 7 | 2026-12-21 |
 | rede de contatos | 7 | 2026-12-24 |
 | título e Sobre | 7 | 2026-12-23 |

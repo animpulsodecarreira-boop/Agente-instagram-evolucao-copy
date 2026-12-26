@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Tradutor sincero das frases de segunda-feira",
-    "funnel": "leve",
-    "theme": "claro",
-    "variant": 1,
-    "format": "tradutor_corporativo",
-    "hook": "confissão leve ('ninguém fala, mas...')",
-    "cta": "pedir uma palavra que resuma a semana da pessoa",
-    "keyword": "TITULO",
-    "cover": "Ninguém fala, mas a segunda-feira tem seu próprio dialeto",
-    "opener": "Basta abrir a caixa de entrada nas primeiras horas da semana para perceber que ninguém fala exatamente o que está pensan",
-    "story_format": "riscar",
-    "story_mode": "acompanha",
-    "story_title": "Mensagem de segunda de manhã",
-    "pillar": "leve_mundo",
-    "angle": "segunda-feira"
-  },
-  {
     "topic": "Dizer não com educação no ambiente profissional",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1478,5 +1461,15 @@
     "story_title": "Qual foi a ultima vez que voce olhou para a sua propria foto de perfil no LinkedIn?",
     "pillar": "linkedin",
     "angle": "foto, banner e primeira impressão"
+  },
+  {
+    "topic": "Como escrever mensagem direta para recrutadores no LinkedIn",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "mensagens a recrutadores",
+    "reel_formato": "antes_depois",
+    "cover": "Mensagem para recrutador: veja a diferença"
   }
 ]
