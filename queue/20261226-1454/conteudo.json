@@ -1,0 +1,43 @@
+{
+  "topic": "O mistério do café que esfria na mesa de trabalho",
+  "funnel": "leve",
+  "theme": "claro",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Você é do time que toma o café quente ou do time que esquece ele na mesa?",
+      "body": "A xícara cheia que vira peça de museu ao longo da manhã."
+    },
+    {
+      "kind": "content",
+      "title": "Time café fumegante",
+      "body": "Você enche a xícara, dá o primeiro gole e a reunião começa. O café continua ali, intacto, virando uma experiência em temperatura ambiente.",
+      "highlight": "Nenhum gole extra foi dado."
+    },
+    {
+      "kind": "content",
+      "title": "Time micro-ondas a cada hora",
+      "body": "A sua rota diária inclui pelo menos três viagens até a cozinha para esquentar o mesmo café. É um ciclo infinito de aquecimento e esquecimento.",
+      "highlight": "O micro-ondas é sua segunda estação."
+    },
+    {
+      "kind": "content",
+      "title": "Time caneca térmica gigante",
+      "body": "Você percebeu a lógica da vida cedo e investiu em um recipiente que mantém o líquido quente por horas. Para você, café frio é questão de escolha.",
+      "highlight": "Zero drama térmico."
+    },
+    {
+      "kind": "content",
+      "title": "Time desapegado",
+      "body": "Para você, o café esfriou virou chá gelado. Você bebe do mesmo jeito, sem olhar para trás e sem reclamar da vida.",
+      "highlight": "Resiliência em forma de gole."
+    },
+    {
+      "kind": "cta",
+      "title": "De qual time você faz parte?",
+      "body": "Manda este post para aquele colega que também passa o dia esquecendo a xícara na mesa.",
+      "show_link": false
+    }
+  ]
+}

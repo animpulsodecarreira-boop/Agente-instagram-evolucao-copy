@@ -96,10 +96,10 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 |---|---|---|
 | abas abertas | 1 | 2026-11-29 |
 | o 'só mais um minutinho' | 1 | 2026-11-22 |
+| o café que esfria | 1 | 2026-12-26 |
 | o que a mesa diz sobre a pessoa | 1 | 2026-11-08 |
 | a lista de tarefas que nunca zera | 0 | - |
 | mensagem que poderia ser um e-mail | 0 | - |
-| o café que esfria | 0 | - |
 
 ## Descanso e recarga
 

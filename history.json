@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Aprender é só fazer cursos?",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 0,
-    "pillar": "aprendizado",
-    "angle": null,
-    "reel_formato": "mito",
-    "cover": "Aprender é só fazer cursos? Mito"
-  },
-  {
     "topic": "O clássico 'só mais um minutinho' antes de encarar o dia",
     "funnel": "leve",
     "theme": "azul",
@@ -1471,5 +1461,22 @@
     "angle": "'fale sobre você'",
     "reel_formato": "pov",
     "cover": "POV: você trava na pergunta fale sobre você"
+  },
+  {
+    "topic": "O mistério do café que esfria na mesa de trabalho",
+    "funnel": "leve",
+    "theme": "claro",
+    "variant": 2,
+    "format": "time_quiz",
+    "hook": "exagero de brincadeira (deixe claro que é brincadeira)",
+    "cta": "convidar a marcar ou mandar para um colega que se identifica",
+    "keyword": "TITULO",
+    "cover": "Você é do time que toma o café quente ou do time que esquece ele na mesa?",
+    "opener": "A xícara cheia de café que você colocou na mesa às nove da manhã continua exatamente no mesmo lugar, agora em temperatur",
+    "story_format": "teaser",
+    "story_mode": "acompanha",
+    "story_title": "Você é do time que toma o café quente ou do time que esquece ele na mesa?",
+    "pillar": "leve_rotina",
+    "angle": "o café que esfria"
   }
 ]
