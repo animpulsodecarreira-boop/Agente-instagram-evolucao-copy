@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Dizer não com educação no ambiente profissional",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 2,
-    "pillar": "negociacao",
-    "angle": "dizer não com educação",
-    "reel_formato": "lista",
-    "cover": "3 coisas que ninguém conta sobre dizer não"
-  },
-  {
     "topic": "Aprender é só fazer cursos?",
     "funnel": "topo",
     "theme": "escuro",
@@ -1471,5 +1461,15 @@
     "angle": "mensagens a recrutadores",
     "reel_formato": "antes_depois",
     "cover": "Mensagem para recrutador: veja a diferença"
+  },
+  {
+    "topic": "Como responder à pergunta fale sobre você na entrevista",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 2,
+    "pillar": "entrevista",
+    "angle": "'fale sobre você'",
+    "reel_formato": "pov",
+    "cover": "POV: você trava na pergunta fale sobre você"
   }
 ]

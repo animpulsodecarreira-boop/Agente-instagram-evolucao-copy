@@ -1,0 +1,29 @@
+{
+  "id": "20261225-2342",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "azul",
+  "variant": 2,
+  "topic": "Como responder à pergunta fale sobre você na entrevista",
+  "caption": "A pergunta fale sobre você parece simples mas costuma gerar dúvidas. Salve este roteiro para lembrar na próxima entrevista e mande para quem precisa.\n\n#entrevista #carreira #recrutamento #mercadodetrabalho #processoseletivo #profissional",
+  "slides": 0,
+  "pillar": "entrevista",
+  "angle": "'fale sobre você'",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pov",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "cena 3: “enrolação” não está no dicionário (sugestões: enrolarão)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261225-2342",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261225-2342/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261225-2342/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261225-2342/reel.mp4"
+}

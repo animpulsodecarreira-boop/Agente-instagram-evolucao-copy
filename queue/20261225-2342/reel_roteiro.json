@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você trava na pergunta fale sobre você",
+  "destaque": "trava",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Recrutador quer ouvir sua trajetória profissional",
+    "fala": "A melhor resposta resume sua trajetória profissional focada no que importa para a vaga",
+    "apoio": "Foque no trabalho atual e passado."
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Resuma sua carreira em três pontos fortes",
+    "fala": "Selecione apenas três realizações marcantes da sua carreira para contar na ordem certa",
+    "apoio": "Escolha fatos reais e recentes."
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "Sua fala mostra clareza e segurança imediata",
+    "fala": "Dessa forma sua fala transmite muita segurança durante toda a conversa com o recrutador",
+    "apoio": "Sem enrolação ou excesso de detalhes."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
