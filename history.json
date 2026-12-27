@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como responder perguntas difíceis em entrevistas de emprego",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 1,
-    "pillar": "entrevista",
-    "angle": "perguntas difíceis",
-    "reel_formato": "erro",
-    "cover": "O erro nº 1 em entrevistas difíceis"
-  },
-  {
     "topic": "Abordagem a recrutadores no LinkedIn",
     "funnel": "topo",
     "theme": "azul",
@@ -1464,5 +1454,22 @@
     "angle": "mentoria e troca",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: como você escolhe seus mentores"
+  },
+  {
+    "topic": "Currículo sem métricas inventadas",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "format": "mito_verdade",
+    "hook": "pergunta direta que gera identificação",
+    "cta": "fazer uma pergunta curta sobre o tema, sem oferecer nada em troca (ex.: qual é a sua maior dúvida sobre o tema?)",
+    "keyword": "AJUDA",
+    "cover": "Precisa mesmo inventar números no currículo para chamar atenção?",
+    "opener": "Sabe aquela linha do currículo onde todo mundo sente que precisa inventar um superindicador para impressionar? ",
+    "story_format": "digitar",
+    "story_mode": "acompanha",
+    "story_title": "Achar que só tem valor no currículo quem coloca número inventado.",
+    "pillar": "curriculo",
+    "angle": "conquistas sem inventar números"
   }
 ]

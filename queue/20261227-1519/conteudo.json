@@ -1,0 +1,48 @@
+{
+  "topic": "Currículo sem métricas inventadas",
+  "funnel": "topo",
+  "theme": "claro",
+  "keyword": "AJUDA",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Precisa mesmo inventar números no currículo para chamar atenção?",
+      "body": "A resposta curta é não. Vamos desatar os mitos sobre conquistas reais."
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 1: Sem porcentagens, seu trabalho parece menor",
+      "left": "Inventar que aumentou as vendas em 50 por cento sem base real.",
+      "left_label": "O MITO",
+      "right": "Explicar o processo que você organizou e o problema que resolveu na rotina.",
+      "right_label": "A VERDADE"
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 2: Só cargos de chefia têm conquistas para mostrar",
+      "left": "Acreditar que quem executa não gera impacto mensurável.",
+      "left_label": "O MITO",
+      "right": "Mostrar como a sua entrega reduziu retrabalho ou acelerou a equipe.",
+      "right_label": "A VERDADE"
+    },
+    {
+      "kind": "versus",
+      "title": "Mito 3: Se não couber na linha, a conquista não conta",
+      "left": "Resumir a trajetória a uma lista seca de tarefas e ferramentas.",
+      "left_label": "O MITO",
+      "right": "Descrever o antes e o depois do seu projeto com clareza e sem rodeios.",
+      "right_label": "A VERDADE"
+    },
+    {
+      "kind": "quote",
+      "title": "O que convence quem lê não é o tamanho do número, mas a clareza da sua história.",
+      "body": "O seu currículo e o seu LinkedIn ganham força quando contam o que você faz de fato, do seu jeito."
+    },
+    {
+      "kind": "cta",
+      "title": "Qual é a sua maior dúvida na hora de colocar conquistas no papel?",
+      "body": "Conta aqui nos comentários ou manda este post para quem está montando o currículo hoje.",
+      "show_link": false
+    }
+  ]
+}
