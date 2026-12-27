@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: como você escolhe seus mentores",
+  "destaque": "mentores",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Sua capacidade de buscar direcionamento",
+    "fala": "A empresa quer entender se você sabe pedir ajuda para crescer profissionalmente",
+    "apoio": "A troca de experiências acelera o seu desenvolvimento prático."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Busco quem já passou pelo desafio",
+    "fala": "Mostre que você procura profissionais com vivência real na sua área de atuação",
+    "apoio": "Foque no aprendizado contínuo e na troca de conhecimento entre pares."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Falar apenas de status ou fama",
+    "fala": "Não escolha alguém famoso apenas pelo nome sem gerar trocas reais de valor",
+    "apoio": "O foco deve ser a evolução técnica e comportamental no dia a dia."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}
