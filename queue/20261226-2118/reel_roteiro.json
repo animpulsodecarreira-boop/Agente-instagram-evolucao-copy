@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como contar a historia da transicao de carreira?",
+  "destaque": "historia",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Foque no que você já faz",
+    "fala": "Mostre sua trajetória anterior ligada ao seu próximo objetivo profissional.",
+    "apoio": "Conecte a experiência antiga com a nova."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Recrutador quer ver valor prático",
+    "fala": "Explicar motivos longos demais confunde quem avalia seu perfil agora.",
+    "apoio": "Vá direto ao ponto principal."
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Resuma a mudança em duas frases",
+    "fala": "Pratique a sua explicação para soar natural e segura na entrevista.",
+    "apoio": "Menos detalhes pessoais e mais foco profissional."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

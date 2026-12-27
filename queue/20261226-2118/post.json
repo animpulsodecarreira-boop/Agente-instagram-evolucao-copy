@@ -1,0 +1,29 @@
+{
+  "id": "20261226-2118",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 0,
+  "topic": "Como contar a historia da transicao de carreira",
+  "caption": "Explicar sua mudança de carreira de forma direta ajuda a gerar confiança em quem entrevista. Salve para revisar antes da sua próxima conversa.\n\n#transicaodecarreira #recolocacaoprofissional #entrevista #carreira #mercadodetrabalho",
+  "slides": 0,
+  "pillar": "transicao",
+  "angle": "como contar a história da transição",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "resposta_rapida",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "gancho: “transicao” não está no dicionário (sugestões: transição, transito, transita)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261226-2118",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261226-2118/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261226-2118/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261226-2118/reel.mp4"
+}
