@@ -1583,6 +1583,42 @@
      "total": 134
     }
    }
+  },
+  "2026-12-28": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 52,
+      "NON_FOLLOWER": 254
+     },
+     "total": 308
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 14,
+      "REEL": 302,
+      "STORY": 40
+     },
+     "total": 308
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 36,
+      "NON_FOLLOWER": 98
+     },
+     "total": 134
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 6,
+      "REEL": 120,
+      "STORY": 32
+     },
+     "total": 134
+    }
+   }
   }
  },
  "midias": {
