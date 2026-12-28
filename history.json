@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 1,
-    "pillar": "linkedin",
-    "angle": "rede de contatos",
-    "reel_formato": "pov",
-    "cover": "POV: você quer ser lembrado pela sua rede"
-  },
-  {
     "topic": "Como perguntar o resultado da entrevista sem parecer ansioso",
     "funnel": "topo",
     "theme": "claro",
@@ -1464,5 +1454,22 @@
     "angle": "palavras-chave",
     "reel_formato": "pare",
     "cover": "Pare de usar termos difíceis no seu perfil"
+  },
+  {
+    "topic": "Como escolher o que aprender sem se perder em cursos aleatórios",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "format": "mini_aula",
+    "hook": "afirmação contraintuitiva que quebra uma crença comum",
+    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
+    "keyword": "QUERO",
+    "cover": "Fazer mais um curso agora pode atrapalhar a sua carreira",
+    "opener": "...",
+    "story_format": "teaser",
+    "story_mode": "paralela",
+    "story_title": "Fazer mais um curso agora pode atrapalhar a sua carreira",
+    "pillar": "aprendizado",
+    "angle": "escolher o que aprender"
   }
 ]

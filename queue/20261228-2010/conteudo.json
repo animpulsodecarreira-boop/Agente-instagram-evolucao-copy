@@ -1,0 +1,44 @@
+{
+  "topic": "Como escolher o que aprender sem se perder em cursos aleatórios",
+  "funnel": "topo",
+  "theme": "escuro",
+  "keyword": "QUERO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Fazer mais um curso agora pode atrapalhar a sua carreira",
+      "body": "Aprender tudo ao mesmo tempo não mostra dedicação. Mostra falta de direção para quem avalia o seu perfil."
+    },
+    {
+      "kind": "quote",
+      "title": "Currículo não é carrinho de compras em dia de promoção",
+      "body": "Acumular certificados soltos só confunde quem tenta entender no que você realmente quer atuar."
+    },
+    {
+      "kind": "content",
+      "title": "A síndrome da mala de viagem cheia demais",
+      "body": "Tentar estudar todo software novo é como encher a mala com casaco de neve para passar o fim de semana na praia. O peso cansa e nada daquilo serve no momento certo.",
+      "highlight": "Volume não substitui utilidade real."
+    },
+    {
+      "kind": "content",
+      "title": "O mapa antes do combustível",
+      "body": "Ninguém abastece o carro sem saber para onde vai. Antes de pagar uma pós ou maratonar aulas gratuitas, olhe três vagas do seu interesse real e mapeie o que elas pedem em comum."
+    },
+    {
+      "kind": "list",
+      "title": "O filtro em 3 passos para escolher seu próximo estudo",
+      "items": [
+        "1. Olhe os requisitos que mais se repetem nas vagas que você quer",
+        "2. Escolha apenas uma lacuna prática para fechar no mês",
+        "3. Aplique o tema em um projeto real e mostre isso no perfil"
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Conhece alguém fazendo mil cursos ao mesmo tempo?",
+      "body": "Envie este post para quem está em busca de recolocação e precisa de foco para dar o próximo passo.",
+      "show_link": false
+    }
+  ]
+}
