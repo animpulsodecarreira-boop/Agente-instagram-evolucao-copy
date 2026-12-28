@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de usar termos difíceis no seu perfil",
+  "destaque": "termos difíceis",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Escreva do jeito que o mercado busca",
+    "fala": "Use as palavras exatas que quem contrata digita na barra de pesquisa.",
+    "apoio": "Troque siglas internas por nomes comuns."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Recrutadores buscam nomes simples de vagas",
+    "fala": "Ninguém pesquisa por jargões corporativos inventados dentro de uma única empresa.",
+    "apoio": "A busca automatizada prioriza termos diretos."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Troque três palavras difíceis do título",
+    "fala": "Abra seu perfil agora e ajuste os termos da sua função principal.",
+    "apoio": "Facilite a leitura rápida."
+   }
+  ],
+  "chamada": "Envia para quem precisa saber"
+ }
+}

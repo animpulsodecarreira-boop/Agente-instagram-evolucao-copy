@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Negociação de benefícios além do salário",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 0,
-    "format": "erro_correcao",
-    "hook": "comparação inesperada entre duas coisas",
-    "cta": "convidar a mandar o post para alguém que está buscando recolocação",
-    "keyword": "AJUDA",
-    "cover": "Olhar só o salário é como alugar casa sem ver o valor do condomínio",
-    "opener": "Uma oferta de dez mil reais pode render menos do que uma de oito.",
-    "story_format": "digitar",
-    "story_mode": "acompanha",
-    "story_title": "Em qualquer proposta de emprego, o valor da sua rotina também conta.",
-    "pillar": "negociacao",
-    "angle": "benefícios além do salário"
-  },
-  {
     "topic": "Como sua rede de contatos no LinkedIn avalia seu perfil",
     "funnel": "topo",
     "theme": "escuro",
@@ -1471,5 +1454,15 @@
     "angle": "networking sem constrangimento",
     "reel_formato": "antes_de",
     "cover": "Antes de mandar mensagem para um antigo colega, confira 3 coisas"
+  },
+  {
+    "topic": "Uso de termos técnicos e vocabulário da sua área no LinkedIn para ser encontrado",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "linkedin",
+    "angle": "palavras-chave",
+    "reel_formato": "pare",
+    "cover": "Pare de usar termos difíceis no seu perfil"
   }
 ]

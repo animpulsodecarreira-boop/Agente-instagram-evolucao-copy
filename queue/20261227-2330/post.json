@@ -1,0 +1,29 @@
+{
+  "id": "20261227-2330",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "variant": 1,
+  "topic": "Uso de termos técnicos e vocabulário da sua área no LinkedIn para ser encontrado",
+  "caption": "Use a linguagem certa no seu perfil do LinkedIn para ser achado mais rápido por quem contrata. Salve este post e mande para quem precisa ajustar o texto hoje.\n\n#transicaodecarreira #recolocacao #linkedin #curriculo #carreira #posicionamentoprofissional",
+  "slides": 0,
+  "pillar": "linkedin",
+  "angle": "palavras-chave",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pare",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261227-2330",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261227-2330/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261227-2330/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261227-2330/reel.mp4"
+}
