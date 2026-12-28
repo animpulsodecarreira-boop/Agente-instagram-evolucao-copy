@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de mandar mensagem para um antigo colega, confira 3 coisas",
+  "destaque": "mensagem",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Pergunte primeiro como a pessoa está",
+    "fala": "Mostre interesse genuíno pela rotina dela antes de falar de trabalho.",
+    "apoio": "Evite ir direto ao assunto profissional."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Lembre de algum momento bom juntos",
+    "fala": "Traga à memória um projeto ou uma situação que passaram na antiga empresa.",
+    "apoio": "Ajuda a quebrar o gelo de imediato."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Proponha um café sem cobrar favores",
+    "fala": "Chame para uma conversa leve apenas para colocar o papo em dia.",
+    "apoio": "Deixe claro que não há pedido escondido."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}

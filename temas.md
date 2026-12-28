@@ -62,11 +62,11 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 | Ângulo | Vezes | Última vez |
 |---|---|---|
 | mensagens objetivas | 2 | 2026-12-08 |
+| networking sem constrangimento | 2 | 2026-12-27 |
 | pedir ajuda ou indicação | 2 | 2026-12-13 |
 | reuniões | 2 | 2026-12-22 |
 | falar de conquistas sem exagero | 1 | 2026-12-06 |
 | feedback | 1 | 2026-12-02 |
-| networking sem constrangimento | 1 | 2026-11-30 |
 
 ## Negociação e limites
 

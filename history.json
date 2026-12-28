@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Abordagem a recrutadores no LinkedIn",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 2,
-    "pillar": "linkedin",
-    "angle": "mensagens a recrutadores",
-    "reel_formato": "antes_depois",
-    "cover": "Mensagem para recrutador: veja a diferença"
-  },
-  {
     "topic": "Negociação de benefícios além do salário",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1471,5 +1461,15 @@
     "story_title": "Achar que só tem valor no currículo quem coloca número inventado.",
     "pillar": "curriculo",
     "angle": "conquistas sem inventar números"
+  },
+  {
+    "topic": "Como retomar contato profissional sem parecer interesseiro",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "comunicacao",
+    "angle": "networking sem constrangimento",
+    "reel_formato": "antes_de",
+    "cover": "Antes de mandar mensagem para um antigo colega, confira 3 coisas"
   }
 ]
