@@ -1619,6 +1619,41 @@
      "total": 133
     }
    }
+  },
+  "2026-12-29": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 50,
+      "NON_FOLLOWER": 204
+     },
+     "total": 253
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 12,
+      "REEL": 244,
+      "STORY": 40
+     },
+     "total": 253
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 35,
+      "NON_FOLLOWER": 97
+     },
+     "total": 132
+    },
+    "superficie": {
+     "partes": {
+      "REEL": 120,
+      "STORY": 30
+     },
+     "total": 132
+    }
+   }
   }
  },
  "midias": {
@@ -6167,6 +6202,21 @@
       "total_interactions": 0,
       "views": 10
      }
+    },
+    {
+     "em": "2026-12-29T15:20:27+0000",
+     "idade": 7.82,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 1761,
+      "likes": 0,
+      "reach": 9,
+      "reels_skip_rate": 77.8,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 10
+     }
     }
    ],
    "media_id": "18067933904802809",
@@ -6252,6 +6302,19 @@
       "total_interactions": 0,
       "views": 25
      }
+    },
+    {
+     "em": "2026-12-29T15:20:27+0000",
+     "idade": 7.73,
+     "metricas": {
+      "comments": 0,
+      "likes": 0,
+      "reach": 6,
+      "saved": 0,
+      "shares": 0,
+      "total_interactions": 0,
+      "views": 25
+     }
     }
    ],
    "media_id": "17975356697961237",
@@ -6316,6 +6379,21 @@
       "shares": 1,
       "total_interactions": 6,
       "views": 148
+     }
+    },
+    {
+     "em": "2026-12-29T15:20:27+0000",
+     "idade": 5.93,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 3996,
+      "likes": 4,
+      "reach": 120,
+      "reels_skip_rate": 77.2,
+      "saved": 1,
+      "shares": 1,
+      "total_interactions": 6,
+      "views": 149
      }
     }
    ],
