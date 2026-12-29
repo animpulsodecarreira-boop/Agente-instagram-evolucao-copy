@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como perguntar o resultado da entrevista sem parecer ansioso",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 2,
-    "pillar": "entrevista",
-    "angle": "acompanhamento depois da entrevista",
-    "reel_formato": "pergunta_recrutador",
-    "cover": "Recrutador pergunta: tem alguma dúvida para nós"
-  },
-  {
     "topic": "Sinais de que seu título e Sobre do LinkedIn estão confusos para quem lê",
     "funnel": "topo",
     "theme": "azul",
@@ -1471,5 +1461,15 @@
     "story_title": "Fazer mais um curso agora pode atrapalhar a sua carreira",
     "pillar": "aprendizado",
     "angle": "escolher o que aprender"
+  },
+  {
+    "topic": "Tamanho e formato do currículo para clareza na candidatura",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "pillar": "curriculo",
+    "angle": "tamanho e formato",
+    "reel_formato": "lista",
+    "cover": "3 erros no currículo que afastam recrutadores"
   }
 ]

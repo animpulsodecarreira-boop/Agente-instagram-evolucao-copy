@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 erros no currículo que afastam recrutadores",
+  "destaque": "erros",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Documento com mais de duas páginas",
+    "fala": "Muitas folhas com texto longo cansam quem lê e tiram o foco do principal.",
+    "apoio": "Resuma a trajetória em páginas limpas."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Letras miúdas e sem espaçamento",
+    "fala": "Blocos densos de texto dificultam a leitura rápida e escondem suas principais vitórias.",
+    "apoio": "Use listas e respiro na folha."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Dados soltos sem ordem clara",
+    "fala": "Informações fora de ordem confundem o leitor sobre a sua real experiência recente.",
+    "apoio": "Coloque o histórico do mais recente ao mais antigo."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
