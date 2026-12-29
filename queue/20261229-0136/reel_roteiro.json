@@ -1,0 +1,30 @@
+{
+ "formato": "mito",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Enviar currículo o dia inteiro funciona? Mito",
+  "destaque": "Mito",
+  "cenas": [
+   {
+    "rotulo": "MITO",
+    "texto": "Ficar o dia todo enviando currículos",
+    "fala": "Passar o dia inteiro disparando currículos não traz o resultado esperado.",
+    "apoio": ""
+   },
+   {
+    "rotulo": "VERDADE",
+    "texto": "Constância organizada rende mais que volume",
+    "fala": "Manter uma rotina estruturada gera mais foco do que tentar abraçar o mundo.",
+    "apoio": "Defina horários fixos para pesquisa e envio."
+   },
+   {
+    "rotulo": "NA PRÁTICA",
+    "texto": "Separe duas horas para focar nisso",
+    "fala": "Na prática, reserve um bloco diário exclusivo para cuidar da sua recolocação.",
+    "apoio": ""
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}
