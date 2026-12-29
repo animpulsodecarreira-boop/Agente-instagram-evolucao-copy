@@ -1,0 +1,52 @@
+{
+  "topic": "Como explicar saída da empresa ou lacuna na entrevista",
+  "funnel": "topo",
+  "theme": "geometrico",
+  "keyword": "PERFIL",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 respostas sobre sua saída anterior que evitam climão na entrevista",
+      "body": "Falar sobre o fim de um ciclo não precisa virar um interrogatório desconfortável quando você ajusta o foco."
+    },
+    {
+      "kind": "versus",
+      "title": "Quando a saída foi por corte ou reestruturação",
+      "left": "A empresa cometeu vários erros de gestão, a diretoria se perdeu e sobrou para o meu setor inteiro no final do ano.",
+      "left_label": "EVITE",
+      "right": "Houve uma reestruturação estratégica que encerrou as operações da área. Orgulho-me dos projetos que entreguei até lá.",
+      "right_label": "FAÇA ASSIM"
+    },
+    {
+      "kind": "versus",
+      "title": "Quando você pediu demissão por desalinhamento",
+      "left": "O ambiente era tóxico, meu gestor não sabia liderar e eu não aguentava mais passar nervoso naquele lugar.",
+      "left_label": "EVITE",
+      "right": "Percebi que os objetivos da empresa seguiram um caminho diferente das minhas prioridades técnicas e decidi buscar novos desafios.",
+      "right_label": "FAÇA ASSIM"
+    },
+    {
+      "kind": "versus",
+      "title": "Quando houve uma pausa longa entre empregos",
+      "left": "O mercado está horrível, mandei centenas de currículos todos os dias e ninguém respondeu nada nesses oito meses.",
+      "left_label": "EVITE",
+      "right": "Usei esse período para cuidar de questões pessoais, reorganizar minhas prioridades e me capacitar para esta nova etapa.",
+      "right_label": "FAÇA ASSIM"
+    },
+    {
+      "kind": "list",
+      "title": "Três regras para conduzir essa resposta com tranquilidade",
+      "items": [
+        "Fale o fato de forma direta em no máximo duas frases.",
+        "Não traga mágoas antigas para a mesa de negociação.",
+        "Conecte o fim daquele ciclo com o motivo de estar ali hoje."
+      ]
+    },
+    {
+      "kind": "cta",
+      "title": "Quer dominar suas respostas nas entrevistas?",
+      "body": "Siga o perfil para acompanhar análises práticas e dicas diretas sobre comunicação profissional.",
+      "show_link": false
+    }
+  ]
+}

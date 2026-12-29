@@ -1,15 +1,5 @@
 [
   {
-    "topic": "O que colocar na mensagem de apresentação ao enviar o currículo",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 1,
-    "pillar": "curriculo",
-    "angle": "carta ou mensagem de apresentação",
-    "reel_formato": "antes_de",
-    "cover": "Antes de enviar seu currículo, confira 3 coisas"
-  },
-  {
     "topic": "Perguntas inteligentes para fazer ao recrutador no fim da entrevista",
     "funnel": "topo",
     "theme": "escuro",
@@ -1464,5 +1454,22 @@
     "angle": "rotina de busca de emprego",
     "reel_formato": "mito",
     "cover": "Enviar currículo o dia inteiro funciona? Mito"
+  },
+  {
+    "topic": "Como explicar saída da empresa ou lacuna na entrevista",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 2,
+    "format": "erro_correcao",
+    "hook": "número concreto + promessa moderada (sem garantir resultado)",
+    "cta": "convidar a seguir o perfil para a próxima dica",
+    "keyword": "PERFIL",
+    "cover": "3 respostas sobre sua saída anterior que evitam climão na entrevista",
+    "opener": "O recrutador pergunta: \"E por que você saiu do último emprego?\"",
+    "story_format": "nota",
+    "story_mode": "acompanha",
+    "story_title": "Nota rápida sobre lacunas",
+    "pillar": "entrevista",
+    "angle": "como falar de uma saída ou lacuna"
   }
 ]
