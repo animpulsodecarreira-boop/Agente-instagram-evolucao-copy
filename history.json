@@ -1,15 +1,5 @@
 [
   {
-    "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 0,
-    "pillar": "linkedin",
-    "angle": "foto, banner e primeira impressão",
-    "reel_formato": "resposta_rapida",
-    "cover": "Sua foto e banner passam confiança?"
-  },
-  {
     "topic": "Identificar quando a rotina engoliu as prioridades da semana",
     "funnel": "topo",
     "theme": "azul",
@@ -1471,5 +1461,15 @@
     "angle": "aprender fazendo",
     "reel_formato": "erro",
     "cover": "O erro nº 1 em aprender novos conhecimentos"
+  },
+  {
+    "topic": "Como lidar com lacunas no histórico ao montar o currículo",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 1,
+    "pillar": "curriculo",
+    "angle": "lacunas no histórico",
+    "reel_formato": "antes_depois",
+    "cover": "Lacunas no currículo: veja a diferença"
   }
 ]

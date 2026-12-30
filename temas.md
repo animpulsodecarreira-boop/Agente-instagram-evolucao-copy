@@ -18,10 +18,10 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 | Ângulo | Vezes | Última vez |
 |---|---|---|
 | conquistas sem inventar números | 4 | 2026-12-27 |
+| lacunas no histórico | 4 | 2026-12-30 |
 | tamanho e formato | 4 | 2026-12-29 |
 | adaptar o currículo a cada vaga | 3 | 2026-12-24 |
 | carta ou mensagem de apresentação | 3 | 2026-12-23 |
-| lacunas no histórico | 3 | 2026-12-16 |
 | resumo profissional | 3 | 2026-12-17 |
 
 ## Entrevistas e conversa com recrutador

@@ -1,0 +1,26 @@
+{
+ "formato": "antes_depois",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Lacunas no currículo: veja a diferença",
+  "destaque": "currículo",
+  "cenas": [
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Coloque o ano de início e fim nos cargos",
+    "fala": "Mostre os anos de entrada e saída em cada emprego para organizar o período.",
+    "antes": "Deixar anos soltos sem explicação",
+    "apoio": "Use apenas os anos"
+   },
+   {
+    "rotulo": "ANTES / DEPOIS",
+    "texto": "Resuma estudos ou projetos feitos no intervalo",
+    "fala": "Aponte cursos ou trabalhos temporários feitos na pausa para preencher o espaço.",
+    "antes": "Deixar um buraco em branco na linha do tempo",
+    "apoio": "Seja direto"
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
