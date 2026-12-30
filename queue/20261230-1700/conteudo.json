@@ -1,0 +1,44 @@
+{
+  "topic": "Lidar com a ansiedade da busca por emprego",
+  "funnel": "meio",
+  "theme": "azul",
+  "keyword": "TITULO",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Pare de tentar enviar dez currículos por dia para aliviar a ansiedade",
+      "body": "Isso só desgasta a sua energia."
+    },
+    {
+      "kind": "list",
+      "title": "O plano prático para buscar vaga sem pirar",
+      "items": [
+        "Defina blocos de tempo para a busca",
+        "Ajuste o foco da sua trajetória",
+        "Fale com pessoas que conhecem seu trabalho",
+        "Desligue as abas de vagas no fim do dia"
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "Separe uma hora por dia para o envio",
+      "body": "Ficar o dia inteiro com a aba de vagas aberta só aumenta a sensação de urgência e cansa a mente à toa."
+    },
+    {
+      "kind": "content",
+      "title": "Organize a sua história profissional",
+      "body": "Quando você sabe exatamente quais experiências destacar, fica mais fácil explicar sua trajetória sem medo nas conversas."
+    },
+    {
+      "kind": "content",
+      "title": "Use o perfil profissional para mostrar seu valor",
+      "body": "No LinkedIn, um resumo bem feito da sua trajetória faz o trabalho por você enquanto você descansa."
+    },
+    {
+      "kind": "cta",
+      "title": "Como foi a sua busca hoje?",
+      "body": "Responda o nosso story de hoje e conte como você lida com o ritmo da recolocação.",
+      "show_link": false
+    }
+  ]
+}

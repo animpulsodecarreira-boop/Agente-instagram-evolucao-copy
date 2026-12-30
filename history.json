@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Identificar quando a rotina engoliu as prioridades da semana",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 1,
-    "pillar": "produtividade",
-    "angle": "prioridades da semana",
-    "reel_formato": "lista",
-    "cover": "3 sinais de que suas prioridades sumiram"
-  },
-  {
     "topic": "topo",
     "funnel": "fundo",
     "theme": "geometrico",
@@ -1471,5 +1461,22 @@
     "angle": "lacunas no histórico",
     "reel_formato": "antes_depois",
     "cover": "Lacunas no currículo: veja a diferença"
+  },
+  {
+    "topic": "Lidar com a ansiedade da busca por emprego",
+    "funnel": "meio",
+    "theme": "azul",
+    "variant": 2,
+    "format": "passo_a_passo",
+    "hook": "alerta curto no imperativo (ex.: 'Pare de...', 'Antes de...')",
+    "cta": "convidar a responder o story do dia",
+    "keyword": "TITULO",
+    "cover": "Pare de tentar enviar dez currículos por dia para aliviar a ansiedade",
+    "opener": "Passar o dia inteiro atualizando a página de vagas parece produtivo, mas só esgota a sua paciência. A ansiedade da busca",
+    "story_format": "chat",
+    "story_mode": "paralela",
+    "story_title": "Procurando vaga",
+    "pillar": "transicao",
+    "angle": "lidar com a ansiedade da busca"
   }
 ]
