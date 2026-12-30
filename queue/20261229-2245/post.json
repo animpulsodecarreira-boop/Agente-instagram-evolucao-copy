@@ -1,0 +1,29 @@
+{
+  "id": "20261229-2245",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "escuro",
+  "variant": 0,
+  "topic": "Aprender uma nova habilidade aplicando no trabalho atual",
+  "caption": "Aprender de verdade acontece quando você coloca a mão na massa na sua rotina. Salve este post para lembrar disso e mande para quem precisa.\n\n#desenvolvimentoprofissional #aprendizado #carreira #estudos #pratica #crescimento",
+  "slides": 0,
+  "pillar": "aprendizado",
+  "angle": "aprender fazendo",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "erro",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261229-2245",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261229-2245/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261229-2245/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20261229-2245/reel.mp4"
+}

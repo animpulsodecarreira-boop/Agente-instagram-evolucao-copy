@@ -83,7 +83,7 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 
 | Ângulo | Vezes | Última vez |
 |---|---|---|
-| aprender fazendo | 1 | 2026-11-11 |
+| aprender fazendo | 2 | 2026-12-29 |
 | constância nos estudos | 1 | 2026-11-28 |
 | escolher o que aprender | 1 | 2026-12-28 |
 | mentoria e troca | 1 | 2026-12-26 |

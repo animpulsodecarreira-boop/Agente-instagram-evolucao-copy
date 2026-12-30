@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Perguntas inteligentes para fazer ao recrutador no fim da entrevista",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 2,
-    "pillar": "entrevista",
-    "angle": "perguntas para fazer ao recrutador",
-    "reel_formato": "pare",
-    "cover": "Pare de dizer que não tem dúvidas na entrevista"
-  },
-  {
     "topic": "A primeira impressão gerada pelo topo do perfil no LinkedIn",
     "funnel": "topo",
     "theme": "claro",
@@ -1471,5 +1461,15 @@
     "story_title": "Nota rápida sobre lacunas",
     "pillar": "entrevista",
     "angle": "como falar de uma saída ou lacuna"
+  },
+  {
+    "topic": "Aprender uma nova habilidade aplicando no trabalho atual",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 0,
+    "pillar": "aprendizado",
+    "angle": "aprender fazendo",
+    "reel_formato": "erro",
+    "cover": "O erro nº 1 em aprender novos conhecimentos"
   }
 ]
