@@ -1,0 +1,45 @@
+{
+  "topic": "Sinais de que suas prioridades da semana foram engolidas na busca por emprego",
+  "funnel": "topo",
+  "theme": "claro",
+  "keyword": "CHECK",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Sexta-feira à tarde e a sensação de não ter saído do lugar",
+      "body": "3 sinais claros de que as prioridades da sua semana foram engolidas pela pressa."
+    },
+    {
+      "kind": "content",
+      "title": "Sinal 1: Disparar currículos sem critério",
+      "body": "Você clica em vinte vagas antes do almoço. A sensação imediata é de dever cumprido, mas nenhuma mensagem foi personalizada para a oportunidade.",
+      "highlight": "Volume sem direção só gera cansaço."
+    },
+    {
+      "kind": "content",
+      "title": "Sinal 2: O dia inteiro reagindo a notificações",
+      "body": "Toca um alerta no celular e você interrompe tudo para conferir. No fim da tarde, a sua atenção ficou fragmentada em abas abertas e respostas urgentes."
+    },
+    {
+      "kind": "content",
+      "title": "Sinal 3: Adicionar cursos para adiar o contato",
+      "body": "Você se inscreve em mais uma aula curta na esperança de se sentir pronto. Estudo ajuda, mas não substitui a conversa real com pessoas do seu setor."
+    },
+    {
+      "kind": "check",
+      "title": "Checklist de foco para os próximos dias",
+      "items": [
+        "Definir até 2 metas concretas para a semana",
+        "Ter horários certos para checar anúncios",
+        "Revisar com calma uma candidatura por dia"
+      ],
+      "note": "Menos tarefas dispersas, mais clareza."
+    },
+    {
+      "kind": "cta",
+      "title": "Coloque a rotina a seu favor",
+      "body": "Salve este conteúdo para consultar no domingo à noite ao definir as prioridades dos seus próximos dias.",
+      "show_link": false
+    }
+  ]
+}

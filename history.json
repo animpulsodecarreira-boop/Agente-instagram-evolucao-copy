@@ -1,22 +1,5 @@
 [
   {
-    "topic": "Pausas e energia no trabalho",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 1,
-    "format": "pergunta",
-    "hook": "afirmação contraintuitiva que quebra uma crença comum",
-    "cta": "convidar a comentar a palavra-chave {kw}",
-    "keyword": "TITULO",
-    "cover": "Trabalhar sem parar o dia todo não prova que você é produtivo",
-    "opener": "Passar a tarde inteira encarando a tela sem levantar da cadeira parece dedicação. Na prática, costuma ser só cansaço acu",
-    "story_format": "teaser",
-    "story_mode": "paralela",
-    "story_title": "Trabalhar sem parar o dia todo não prova que você é produtivo",
-    "pillar": "produtividade",
-    "angle": "pausas e energia"
-  },
-  {
     "topic": "Como transformar o conteúdo de um curso em resultados reais no trabalho",
     "funnel": "topo",
     "theme": "azul",
@@ -1471,5 +1454,22 @@
     "angle": "dizer não com educação",
     "reel_formato": "resposta_rapida",
     "cover": "Como recusar uma demanda extra sem gerar conflito?"
+  },
+  {
+    "topic": "Sinais de que suas prioridades da semana foram engolidas na busca por emprego",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 2,
+    "format": "tres_sinais",
+    "hook": "observação do dia a dia de quem procura emprego",
+    "cta": "convidar a salvar para consultar na hora de aplicar a dica",
+    "keyword": "CHECK",
+    "cover": "Sexta-feira à tarde e a sensação de não ter saído do lugar",
+    "opener": "Você abre dez abas logo cedo, clica em candidaturas rápidas, lê três artigos e, às cinco da tarde, não sabe dizer exatam",
+    "story_format": "checklist",
+    "story_mode": "acompanha",
+    "story_title": "O que realmente move sua busca esta semana:",
+    "pillar": "produtividade",
+    "angle": "prioridades da semana"
   }
 ]
