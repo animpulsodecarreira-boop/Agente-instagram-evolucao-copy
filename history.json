@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Controlar a ansiedade durante a busca por emprego",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 0,
-    "pillar": "transicao",
-    "angle": "lidar com a ansiedade da busca",
-    "reel_formato": "mito",
-    "cover": "Procurar emprego todo dia reduz a ansiedade"
-  },
-  {
     "topic": "Pausas e energia no trabalho",
     "funnel": "topo",
     "theme": "claro",
@@ -1471,5 +1461,15 @@
     "angle": "feedback",
     "reel_formato": "pov",
     "cover": "POV: você recebe um feedback que pareceu pessoal"
+  },
+  {
+    "topic": "Dizer não com educação no ambiente profissional",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 1,
+    "pillar": "negociacao",
+    "angle": "dizer não com educação",
+    "reel_formato": "resposta_rapida",
+    "cover": "Como recusar uma demanda extra sem gerar conflito?"
   }
 ]

@@ -74,8 +74,8 @@ Quantas vezes cada ângulo de cada pilar já saiu. O robô sempre escolhe o meno
 |---|---|---|
 | alinhar expectativas | 2 | 2026-12-24 |
 | avaliar uma proposta | 2 | 2026-12-16 |
+| dizer não com educação | 2 | 2026-12-31 |
 | benefícios além do salário | 1 | 2026-11-23 |
-| dizer não com educação | 1 | 2026-11-22 |
 | pedir tempo para decidir | 1 | 2026-12-05 |
 | preparar a conversa sobre salário | 1 | 2026-12-06 |
 

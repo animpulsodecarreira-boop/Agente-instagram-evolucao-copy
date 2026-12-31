@@ -1,0 +1,30 @@
+{
+ "formato": "resposta_rapida",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Como recusar uma demanda extra sem gerar conflito?",
+  "destaque": "recusar",
+  "cenas": [
+   {
+    "rotulo": "RESPOSTA CURTA",
+    "texto": "Mostre prioridades e fatos atuais",
+    "fala": "Apresente sua lista de tarefas atuais para justificar a recusa com clareza.",
+    "apoio": "Exponha a agenda real do dia"
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Aceitar tudo prejudica entregas importantes",
+    "fala": "Aceitar novos pedidos sem limite compromete a qualidade do seu trabalho principal.",
+    "apoio": "Foque no prazo do projeto central"
+   },
+   {
+    "rotulo": "DICA",
+    "texto": "Ofereça outra data ou ajude a priorizar",
+    "fala": "Sugira um novo prazo viável ou ajude a escolher o que fazer primeiro.",
+    "apoio": "Mantenha o tom profissional sempre"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}
