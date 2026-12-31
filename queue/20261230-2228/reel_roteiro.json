@@ -1,0 +1,30 @@
+{
+ "formato": "pov",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "POV: você recebe um feedback que pareceu pessoal",
+  "destaque": "feedback",
+  "cenas": [
+   {
+    "rotulo": "A VIRADA",
+    "texto": "Avalie o processo e nao a pessoa",
+    "fala": "Separe o tom da voz do que realmente foi pedido no seu trabalho",
+    "apoio": "Separe a emocao do fato"
+   },
+   {
+    "rotulo": "FAÇA ISSO",
+    "texto": "Foque no comportamento apontado na conversa",
+    "fala": "Anote exatamente qual acao precisa de ajuste a partir de hoje",
+    "apoio": "Escreva a acao exata"
+   },
+   {
+    "rotulo": "DEPOIS",
+    "texto": "A conversa vira um plano de acao",
+    "fala": "Com isso sua energia fica focada em melhorar o que foi pedido",
+    "apoio": "Foco na solucao"
+   }
+  ],
+  "chamada": "Manda para quem precisa ver"
+ }
+}

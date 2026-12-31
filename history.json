@@ -1,22 +1,5 @@
 [
   {
-    "topic": "topo",
-    "funnel": "fundo",
-    "theme": "geometrico",
-    "variant": 2,
-    "format": "comparativo",
-    "hook": "pergunta direta que gera identificação",
-    "cta": "convidar a comentar {kw} para receber o diagnóstico",
-    "keyword": "PERFIL",
-    "cover": "Quem chega no seu perfil entende o que você faz?",
-    "opener": "Abriu o seu perfil no LinkedIn hoje e sentiu que o topo parece meio vazio ou confuso? Acontece muito de a gente focar na",
-    "story_format": "nota",
-    "story_mode": "acompanha",
-    "story_title": "Raio-x do perfil",
-    "pillar": "linkedin",
-    "angle": null
-  },
-  {
     "topic": "Controlar a ansiedade durante a busca por emprego",
     "funnel": "topo",
     "theme": "escuro",
@@ -1478,5 +1461,15 @@
     "story_title": "Procurando vaga",
     "pillar": "transicao",
     "angle": "lidar com a ansiedade da busca"
+  },
+  {
+    "topic": "Como lidar com o feedback no trabalho",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 0,
+    "pillar": "comunicacao",
+    "angle": "feedback",
+    "reel_formato": "pov",
+    "cover": "POV: você recebe um feedback que pareceu pessoal"
   }
 ]
