@@ -1725,6 +1725,42 @@
      "total": 12
     }
    }
+  },
+  "2027-01-01": {
+   "28": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 46,
+      "NON_FOLLOWER": 148
+     },
+     "total": 193
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 12,
+      "REEL": 181,
+      "STORY": 42
+     },
+     "total": 193
+    }
+   },
+   "7": {
+    "follow_type": {
+     "partes": {
+      "FOLLOWER": 25,
+      "NON_FOLLOWER": 1
+     },
+     "total": 26
+    },
+    "superficie": {
+     "partes": {
+      "CAROUSEL_CONTAINER": 1,
+      "REEL": 2,
+      "STORY": 24
+     },
+     "total": 26
+    }
+   }
   }
  },
  "midias": {
@@ -6513,6 +6549,21 @@
     {
      "em": "2026-12-31T14:49:02+0000",
      "idade": 7.91,
+     "metricas": {
+      "comments": 0,
+      "ig_reels_avg_watch_time": 3996,
+      "likes": 4,
+      "reach": 120,
+      "reels_skip_rate": 77.2,
+      "saved": 1,
+      "shares": 1,
+      "total_interactions": 6,
+      "views": 149
+     }
+    },
+    {
+     "em": "2027-01-01T15:15:50+0000",
+     "idade": 8.92,
      "metricas": {
       "comments": 0,
       "ig_reels_avg_watch_time": 3996,
