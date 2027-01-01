@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como responder à pergunta fale sobre você na entrevista",
-    "funnel": "topo",
-    "theme": "geometrico",
-    "variant": 0,
-    "pillar": "entrevista",
-    "angle": "'fale sobre você'",
-    "reel_formato": "antes_depois",
-    "cover": "Fale sobre você: veja a diferença"
-  },
-  {
     "topic": "Reposicionar a experiência anterior na busca por emprego",
     "funnel": "topo",
     "theme": "escuro",
@@ -1471,5 +1461,15 @@
     "angle": "resumo profissional",
     "reel_formato": "pergunta_recrutador",
     "cover": "Recrutador pergunta: qual o tamanho ideal do resumo"
+  },
+  {
+    "topic": "Como mostrar resultados práticos do que você aprendeu em cursos",
+    "funnel": "topo",
+    "theme": "geometrico",
+    "variant": 1,
+    "pillar": "aprendizado",
+    "angle": "transformar curso em resultado visível",
+    "reel_formato": "antes_de",
+    "cover": "Antes de listar um curso, confira 3 coisas"
   }
 ]

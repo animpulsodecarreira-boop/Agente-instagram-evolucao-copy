@@ -1,0 +1,30 @@
+{
+ "formato": "antes_de",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Antes de listar um curso, confira 3 coisas",
+  "destaque": "listar um curso",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Mostre um projeto feito com ele",
+    "fala": "Apresente uma tarefa real criada com as ferramentas que você acabou de aprender.",
+    "apoio": "Projetos provam domínio prático muito além do certificado."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Cite uma melhoria na sua rotina",
+    "fala": "Na prática, aponte um processo diário que você conseguiu agilizar com essa aula.",
+    "apoio": "Descreva o que ficou mais rápido ou organizado."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Destaque as ferramentas que usou",
+    "fala": "E lembre de citar os programas exatos manipulados durante os exercícios práticos.",
+    "apoio": "Ferramentas práticas chamam atenção para sua capacidade técnica."
+   }
+  ],
+  "chamada": "Salva para ver quando precisar"
+ }
+}
