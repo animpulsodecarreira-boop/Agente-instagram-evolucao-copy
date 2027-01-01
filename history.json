@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como transformar o conteúdo de um curso em resultados reais no trabalho",
-    "funnel": "topo",
-    "theme": "azul",
-    "variant": 2,
-    "pillar": "aprendizado",
-    "angle": "transformar curso em resultado visível",
-    "reel_formato": "erro",
-    "cover": "O erro que muita gente comete em cursos"
-  },
-  {
     "topic": "Como responder à pergunta fale sobre você na entrevista",
     "funnel": "topo",
     "theme": "geometrico",
@@ -1471,5 +1461,15 @@
     "story_title": "O que realmente move sua busca esta semana:",
     "pillar": "produtividade",
     "angle": "prioridades da semana"
+  },
+  {
+    "topic": "Tamanho ideal do resumo profissional no currículo",
+    "funnel": "topo",
+    "theme": "azul",
+    "variant": 0,
+    "pillar": "curriculo",
+    "angle": "resumo profissional",
+    "reel_formato": "pergunta_recrutador",
+    "cover": "Recrutador pergunta: qual o tamanho ideal do resumo"
   }
 ]

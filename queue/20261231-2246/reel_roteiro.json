@@ -1,0 +1,30 @@
+{
+ "formato": "pergunta_recrutador",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Recrutador pergunta: qual o tamanho ideal do resumo",
+  "destaque": "resumo",
+  "cenas": [
+   {
+    "rotulo": "O QUE ELE QUER SABER",
+    "texto": "Saber se você resolve o problema dele",
+    "fala": "O avaliador quer entender rapidamente se sua experiência atende à vaga aberta.",
+    "apoio": "Ir direto ao ponto essencial."
+   },
+   {
+    "rotulo": "COMO RESPONDER",
+    "texto": "Tres linhas com sua principal entrega",
+    "fala": "Na prática, use poucas linhas para mostrar sua principal habilidade e seu foco.",
+    "apoio": "Poucas linhas bem direcionadas."
+   },
+   {
+    "rotulo": "EVITE",
+    "texto": "Texto longo que parece uma biografia",
+    "fala": "Escreva de forma objetiva e fuja de parágrafos longos sobre sua vida toda.",
+    "apoio": "Sem contar a carreira inteira."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}
