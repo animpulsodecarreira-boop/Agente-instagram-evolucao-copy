@@ -1,0 +1,30 @@
+{
+ "formato": "pare",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "Pare de esconder seu passado na busca por emprego",
+  "destaque": "passado",
+  "cenas": [
+   {
+    "rotulo": "FAÇA ASSIM",
+    "texto": "Traga sua vivência antiga para a nova área",
+    "fala": "Aproveite tudo o que você já aprendeu para mostrar valor na nova função.",
+    "apoio": "Conecte habilidades antigas ao novo cargo."
+   },
+   {
+    "rotulo": "POR QUÊ",
+    "texto": "Toda bagagem profissional acelera o seu aprendizado",
+    "fala": "Quem muda de setor traz uma visão diferente e muito útil para a equipe.",
+    "apoio": "Empresas valorizam repertório variado."
+   },
+   {
+    "rotulo": "HOJE",
+    "texto": "Liste três tarefas que você fazia muito bem",
+    "fala": "Escreva agora três atividades de antes que servem para o seu objetivo atual.",
+    "apoio": "Escolha ações práticas e diretas."
+   }
+  ],
+  "chamada": "Segue para mais dicas de carreira"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20270101-2255",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "escuro",
+  "variant": 2,
+  "topic": "Reposicionar a experiência anterior na transição de carreira",
+  "caption": "Mudar de área não significa zerar sua história profissional. Use o que você já sabe para abrir portas. Salve este post e mande para quem precisa ler isso.\n\n#transicaodecarreira #recolocacaoprofissional #mercadodetrabalho #carreira #experienciaprofissional",
+  "slides": 0,
+  "pillar": "transicao",
+  "angle": "reposicionar a experiência anterior",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "pare",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-lite-tts",
+  "revisao": [
+    "legenda: “zerar” não está no dicionário (sugestões: gerar, zelar, zebrar)",
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2255",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2255/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2255/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2255/reel.mp4"
+}

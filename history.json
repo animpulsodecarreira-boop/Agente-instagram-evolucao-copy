@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Reposicionar a experiência anterior na busca por emprego",
-    "funnel": "topo",
-    "theme": "escuro",
-    "variant": 1,
-    "pillar": "transicao",
-    "angle": "reposicionar a experiência anterior",
-    "reel_formato": "pov",
-    "cover": "POV: sua experiência anterior parece não servir para a nova vaga"
-  },
-  {
     "topic": "Como adaptar o currículo para cada vaga",
     "funnel": "topo",
     "theme": "claro",
@@ -1471,5 +1461,15 @@
     "angle": "transformar curso em resultado visível",
     "reel_formato": "antes_de",
     "cover": "Antes de listar um curso, confira 3 coisas"
+  },
+  {
+    "topic": "Reposicionar a experiência anterior na transição de carreira",
+    "funnel": "topo",
+    "theme": "escuro",
+    "variant": 2,
+    "pillar": "transicao",
+    "angle": "reposicionar a experiência anterior",
+    "reel_formato": "pare",
+    "cover": "Pare de esconder seu passado na busca por emprego"
   }
 ]
