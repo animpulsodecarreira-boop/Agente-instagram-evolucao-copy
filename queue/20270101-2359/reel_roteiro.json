@@ -1,0 +1,30 @@
+{
+ "formato": "lista",
+ "origem": "gemini",
+ "estilo": "palco",
+ "roteiro": {
+  "gancho": "3 erros na postura nos primeiros minutos da entrevista",
+  "destaque": "erros",
+  "cenas": [
+   {
+    "rotulo": "1",
+    "texto": "Cruzar os braços logo na entrada",
+    "fala": "Manter os braços cruzados transmite fechamento para quem conduz a conversa inicial.",
+    "apoio": "Transmite fechamento para quem conduz a conversa inicial."
+   },
+   {
+    "rotulo": "2",
+    "texto": "Olhar direto para o celular na mesa",
+    "fala": "Deixar o aparelho visível tira o foco de quem está avaliando você.",
+    "apoio": "Tira o foco de quem está avaliando você."
+   },
+   {
+    "rotulo": "3",
+    "texto": "Falar rápido demais por puro nervosismo",
+    "fala": "Acelerar o ritmo das frases dificulta a compreensão da sua mensagem.",
+    "apoio": "Dificulta a compreensão da sua mensagem."
+   }
+  ],
+  "chamada": "Salva para consultar depois"
+ }
+}

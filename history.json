@@ -1,15 +1,5 @@
 [
   {
-    "topic": "Como adaptar o currículo para cada vaga",
-    "funnel": "topo",
-    "theme": "claro",
-    "variant": 2,
-    "pillar": "curriculo",
-    "angle": "adaptar o currículo a cada vaga",
-    "reel_formato": "pergunta_recrutador",
-    "cover": "Recrutador pergunta: por que este currículo?"
-  },
-  {
     "topic": "Uso de termos técnicos e vocabulário da sua área no LinkedIn para ser encontrado",
     "funnel": "fundo",
     "theme": "azul",
@@ -1471,5 +1461,15 @@
     "angle": "reposicionar a experiência anterior",
     "reel_formato": "pare",
     "cover": "Pare de esconder seu passado na busca por emprego"
+  },
+  {
+    "topic": "A postura nos primeiros minutos da entrevista de emprego",
+    "funnel": "topo",
+    "theme": "claro",
+    "variant": 0,
+    "pillar": "entrevista",
+    "angle": "primeiros minutos da conversa",
+    "reel_formato": "lista",
+    "cover": "3 erros na postura nos primeiros minutos da entrevista"
   }
 ]

@@ -1,0 +1,29 @@
+{
+  "id": "20270101-2359",
+  "status": "reel_only",
+  "saida": "reel_direto",
+  "funnel": "topo",
+  "theme": "claro",
+  "variant": 0,
+  "topic": "A postura nos primeiros minutos da entrevista de emprego",
+  "caption": "Os primeiros minutos definem o tom da conversa com o recrutador. Pequenas atitudes ajudam a manter a calma e a clareza. Salve este post para rever antes do próximo compromisso e mande para quem precisa saber disso.\n\n#entrevista #carreira #recrutador #trabalho #profissional",
+  "slides": 0,
+  "pillar": "entrevista",
+  "angle": "primeiros minutos da conversa",
+  "reel_status": "pending",
+  "reel_modo": "direto",
+  "reel_formato": "lista",
+  "reel_origem": "gemini",
+  "reel_estilo": "palco",
+  "reel_narracao": "voz gemini-3.8-flash-tts",
+  "revisao": [
+    "legenda: “post” não está no dicionário (sugestões: posto, posta, poste)"
+  ],
+  "stories": 1,
+  "story_format": "teaser",
+  "story_mode": "reel",
+  "media_base": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2359",
+  "story_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2359/story1.mp4",
+  "reel_capa_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2359/reel_capa.png",
+  "reel_url": "https://agente-instagram-copy-media.animpulsodecarreira.workers.dev/m/posts/20270101-2359/reel.mp4"
+}
